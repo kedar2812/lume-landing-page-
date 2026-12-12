@@ -59,7 +59,7 @@ export const HUBS = [
     title: "LUME compared, fairly",
     h1: "LUME next to the others, honestly.",
     description:
-      "LUME beside Privyr, TeleCRM, WATI, AiSensy and Interakt: what each one is built for, where the other is the better choice, and the sources for every claim.",
+      "LUME beside Privyr, TeleCRM, WATI, AiSensy, Interakt, Gallabox and DoubleTick: what each is for, when the other is the better choice, with sources.",
   },
   {
     path: "/guides",

@@ -295,4 +295,141 @@ export const tradeGuides: Article[] = [
     ],
     demo: "See LUME on your clinic's enquiries.",
   },
+  {
+    kind: "guide",
+    path: "/guides/whatsapp-business-app-setup",
+    name: "Set up the WhatsApp Business app",
+    title: "WhatsApp Business app setup for sales: 45 minutes",
+    description:
+      "Set up the WhatsApp Business app so it works for sales: greeting and away messages, quick replies, labels, catalogue and a link for your bio, with words to copy.",
+    h1: "Set up the WhatsApp Business app for sales",
+    lede: "The free app does more than most businesses ask of it. Give it 45 minutes and it will greet new people, cover your evenings, answer the usual questions in two taps, and show which chats are worth money.",
+    published: UPDATED,
+    updated: UPDATED,
+    blocks: [
+      { h2: "What should you set up first?" },
+      {
+        answer:
+          "Start with your profile and business hours, then a greeting message, an away message for evenings, five quick replies for your commonest questions, and labels for each stage of a sale. Last, put your WhatsApp link in your Instagram bio and on your website. It takes about 45 minutes altogether.",
+      },
+      { h2: "1. Your profile, so people trust the chat" },
+      {
+        ul: [
+          "Your logo or your shop front, and the business name people know.",
+          "The address, with the pin where the door really is.",
+          "Business hours. The away message can use them.",
+          "One line on what you do and for whom, in plain words.",
+        ],
+      },
+      { h2: "2. A greeting that asks something" },
+      {
+        p: "WhatsApp sends the greeting when someone writes for the first time, and again when a chat has been quiet for 14 days. Most greetings only say thank you, which ends the conversation. Ask one easy question instead.",
+      },
+      {
+        messages: [
+          {
+            when: "Greeting for a clinic or salon",
+            text: "Hello! Thank you for writing to [business]. Which treatment are you asking about, and is it for you or someone else? A person will reply by [time].",
+          },
+          {
+            when: "Greeting for classes or coaching",
+            text: "Hello! Thank you for writing to [institute]. Which class or exam is this for? You'll have the fees and timings within the hour.",
+          },
+          {
+            when: "Greeting for property or interiors",
+            text: "Hello! Thank you for writing to [business]. Which area are you looking at, and when would you like to move in? [Name] will reply today.",
+          },
+        ],
+      },
+      {
+        note: "Only promise a time you keep. A greeting that says “within the hour” and is followed by silence is worse than none.",
+      },
+      { h2: "3. An away message for the evening" },
+      {
+        p: "You can send it always, on a custom schedule, or outside your business hours. The last one suits most shops.",
+      },
+      {
+        messages: [
+          {
+            when: "Outside business hours",
+            text: "Hello! [Business] is closed now and opens at [time] tomorrow. Leave your question here and you'll have an answer by [time]. For prices and photos: [link].",
+          },
+        ],
+      },
+      { h2: "4. Quick replies for the same five questions" },
+      {
+        p: "You can save up to 50. Start with five: price, location, timings, how to book, how to pay. Give each a short word, then type **/** in a chat and pick it. [These follow-up messages](/guides/whatsapp-follow-up-messages) are ready to paste in.",
+      },
+      { h2: "5. Labels that show where the money is" },
+      {
+        p: "The app allows up to 20 labels. WhatsApp is gradually replacing them with lists, so yours may have the new name. Six are enough:",
+      },
+      {
+        table: {
+          head: ["Label", "Put it on a chat when"],
+          rows: [
+            ["New", "Nobody has answered yet"],
+            ["Waiting for them", "You've answered and the next move is theirs"],
+            ["Follow up", "You promised to write again"],
+            ["Visit or call booked", "There's a date"],
+            ["Customer", "They paid"],
+            ["Not now", "They said later. Write the month in your notes"],
+          ],
+        },
+      },
+      { h2: "6. A catalogue, if you sell things with a price" },
+      {
+        p: "Each item takes up to 10 photos or videos, and appears after WhatsApp has reviewed it. A service business can list its three or four most asked-for packages.",
+      },
+      { h2: "7. A link, so people can find the chat" },
+      {
+        p: "Make [your WhatsApp link and QR code](/tools/whatsapp-link-generator) with a first message already typed. Put it in your Instagram bio, on your website, on Google and at the counter, with different words in each place so you can tell where people came from.",
+      },
+      { h2: "What the app won't do" },
+      {
+        ul: [
+          "**Remind you.** A “Follow up” label doesn't ring on the day.",
+          "**Say who answered.** With several people on one number, replies aren't signed. [Here's how teams handle that](/guides/whatsapp-business-multiple-users).",
+          "**Reach everyone with a broadcast.** Only people who have saved your number receive a broadcast list.",
+          "**Count.** There's no list of where customers came from and how many paid.",
+        ],
+      },
+      {
+        p: "When two or more of those start to cost you sales, look at [the app beside the API](/guides/whatsapp-business-app-vs-api), or at [a lead list with WhatsApp inside](/whatsapp-lead-management).",
+      },
+    ],
+    faq: [
+      [
+        "Is the WhatsApp Business app free?",
+        "The app is free to download and use. The WhatsApp Business Platform, also called the API, is a separate product where Meta charges for certain messages.",
+      ],
+      [
+        "Can I use WhatsApp and WhatsApp Business on one phone?",
+        "Yes, with two different numbers. A number can be registered on one of the two apps at a time.",
+      ],
+      [
+        "Why isn't my greeting message being sent?",
+        "It goes to people writing for the first time or after 14 quiet days, so testing from a number you chatted with yesterday won't trigger it. Check the recipients setting and that the phone is online.",
+      ],
+      [
+        "How many quick replies can I save?",
+        "Up to 50. In daily use ten good ones beat fifty, because you'll remember their names.",
+      ],
+    ],
+    related: [
+      "/tools/whatsapp-link-generator",
+      "/guides/whatsapp-follow-up-messages",
+      "/guides/whatsapp-business-multiple-users",
+      "/guides/whatsapp-business-app-vs-api",
+    ],
+    sources: [
+      { label: "WhatsApp Help Center: greeting messages", url: "https://faq.whatsapp.com/501866148528310" },
+      { label: "WhatsApp Help Center: away messages", url: "https://faq.whatsapp.com/2565868990219715" },
+      { label: "WhatsApp Help Center: quick replies", url: "https://faq.whatsapp.com/1791149784551042" },
+      { label: "WhatsApp Help Center: labels", url: "https://faq.whatsapp.com/smbi/chats/how-to-use-labels" },
+      { label: "WhatsApp Help Center: broadcast lists", url: "https://faq.whatsapp.com/653415899610349" },
+      { label: "WhatsApp Help Center: catalogue", url: "https://faq.whatsapp.com/833697274483076" },
+    ],
+    demo: "When the app isn't enough, see LUME.",
+  },
 ];

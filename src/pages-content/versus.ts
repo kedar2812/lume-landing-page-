@@ -1,4 +1,5 @@
 import type { Versus } from "./types";
+import { moreVersus } from "./versus-more";
 
 const UPDATED = "2026-12-13";
 
@@ -345,7 +346,7 @@ export const versus: Versus[] = [
     ],
     related: [
       "/compare/aisensy-alternative",
-      "/compare/interakt-alternative",
+      "/compare/gallabox-alternative",
       "/whatsapp-crm",
       "/guides/whatsapp-coexistence",
     ],
@@ -458,6 +459,7 @@ export const versus: Versus[] = [
       ],
     ],
     related: [
+      "/compare/doubletick-alternative",
       "/compare/interakt-alternative",
       "/compare/wati-alternative",
       "/for/travel-agencies",
@@ -580,4 +582,5 @@ export const versus: Versus[] = [
     sources: [{ label: "Interakt pricing", url: "https://www.interakt.shop/pricing/" }],
     demo: "See your own leads in LUME.",
   },
+  ...moreVersus,
 ];

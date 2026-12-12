@@ -102,6 +102,7 @@ export const guides: Article[] = [
       ],
     ],
     related: [
+      "/guides/whatsapp-business-app-setup",
       "/guides/whatsapp-follow-up-messages",
       "/guides/whatsapp-business-multiple-users",
       "/whatsapp-lead-management",
