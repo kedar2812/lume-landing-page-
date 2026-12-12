@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { Rise, Scrub, Tilt } from "@/motion/scroll";
 import { AiMark } from "./Stage";
@@ -127,7 +128,8 @@ export function Ai() {
           />
           <p className={x.lede}>
             Start a run on the leads you choose and LUME AI talks to them on WhatsApp towards the goal you
-            set. Every conversation ends in one of four places, and you can see which at a glance.
+            set. Every conversation ends in one of four places, and you can see which at a glance.{" "}
+            <Link href="/lume-ai">How LUME AI works</Link>
           </p>
         </div>
 

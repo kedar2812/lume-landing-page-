@@ -116,6 +116,7 @@ export const moreIndustries: Industry[] = [
       ],
     ],
     related: [
+      "/guides/facebook-lead-ads-to-whatsapp",
       "/own-server",
       "/lead-management-software",
       "/guides/how-fast-to-reply-to-a-lead",

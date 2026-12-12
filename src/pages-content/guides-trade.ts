@@ -432,4 +432,146 @@ export const tradeGuides: Article[] = [
     ],
     demo: "When the app isn't enough, see LUME.",
   },
+  {
+    kind: "guide",
+    path: "/guides/facebook-lead-ads-to-whatsapp",
+    name: "Ad leads to WhatsApp",
+    title: "Facebook lead ads to WhatsApp: what works",
+    description:
+      "Two ways to get Facebook and Instagram ad leads talking on WhatsApp: lead forms or click-to-WhatsApp ads. What each costs you, what to send first, and when.",
+    h1: "From a Facebook ad to a WhatsApp conversation",
+    lede: "You pay for the lead the moment the form is sent. Whether it was worth it is decided in the hours after, and that's the part most campaigns leave to chance.",
+    published: UPDATED,
+    updated: UPDATED,
+    blocks: [
+      { h2: "How do you get Facebook ad leads on WhatsApp?" },
+      {
+        answer:
+          "There are two ways. A lead form collects a name and number inside Facebook or Instagram, and you write to the person on WhatsApp. A click-to-WhatsApp ad opens a chat, and they write to you. Forms give you details on everyone. Chats give you people ready to talk now.",
+      },
+      { h2: "Lead form or click to WhatsApp?" },
+      {
+        table: {
+          head: ["", "Lead form", "Click-to-WhatsApp ad"],
+          rows: [
+            ["Who writes first", "You do", "They do"],
+            [
+              "What you get",
+              "Name, number and your questions, from everyone who sends it",
+              "A chat, from those who press send",
+            ],
+            [
+              "The usual trouble",
+              "Numbers typed in a hurry, or people who forgot they asked",
+              "Chats that end at “price?”",
+            ],
+            [
+              "On the WhatsApp API",
+              "Your first message has to be an approved template",
+              "You can reply freely for 24 hours",
+            ],
+            [
+              "Suits",
+              "A considered purchase where you need details first",
+              "A quick question, a booking, a local business",
+            ],
+          ],
+        },
+      },
+      {
+        p: "If you aren't sure, run both for two weeks with the same budget, and count customers instead of leads.",
+      },
+      { h2: "Getting form leads out of Facebook" },
+      {
+        ol: [
+          "**By hand.** Download the file of leads and work through it. Fine for a few a day, if somebody really does it every morning.",
+          "**Through a connected tool.** Meta can pass each new lead to a CRM or an automation tool, with a delay of up to a few minutes. The tool then writes it to a sheet or sends it on.",
+          "**Into a Google Sheet the team shares.** The simplest shared list, and [this tracker](/guides/google-sheets-lead-tracker) gives it an owner and a next date.",
+        ],
+      },
+      { h2: "The first message" },
+      {
+        p: "Say who you are, remind them what they asked about, and ask one thing that's easy to answer.",
+      },
+      {
+        messages: [
+          {
+            when: "To a form lead, in the first few minutes",
+            text: "Hello [name], this is [your name] from [business]. You asked about [product] on Instagram just now. Are you looking for [option A] or [option B]?",
+          },
+          {
+            when: "To a form lead from yesterday",
+            text: "Hello [name], you filled in a form about [product] yesterday, and I'm sorry for the wait. Is it still useful? If so, when is a good time to talk today?",
+          },
+          {
+            when: "When a click-to-WhatsApp chat says only “price?”",
+            text: "Hello! [Product] starts at [price], and that includes [what's included]. Is it for [use A] or [use B]? I'll send the one that fits.",
+          },
+          {
+            when: "When they don't remember the form",
+            text: "No problem, [name]. The ad was about [product], from [business] in [area]. If it isn't for you, just say so and you won't hear from me again.",
+          },
+        ],
+      },
+      { h2: "What Meta charges for the messages" },
+      {
+        p: "This applies to numbers on the WhatsApp Business Platform, also called the API. When someone taps a click-to-WhatsApp ad on a phone and you answer within the customer service window, Meta opens a free window of up to 7 days. Messages you send them in it aren't charged. It doesn't open for ads tapped on a computer.",
+      },
+      {
+        p: "Outside that, template messages are charged by type and country. Since 1 October 2026, ordinary replies are charged too after the first 1,000 a month on each number. In the WhatsApp Business app itself, chats are free. [The two compared](/guides/whatsapp-business-app-vs-api).",
+      },
+      { h2: "Know which ad brought the customer" },
+      {
+        p: "Keep the campaign's name with every lead from the first day. Three weeks later, when some have paid, you'll want to know where they came from, and it's very hard to work out backwards. One column is enough: campaign. A second helps: the answer to your best question.",
+      },
+      {
+        table: {
+          head: ["Campaign", "Leads", "Answered the same day", "Customers"],
+          rows: [
+            ["Cheap leads", "120", "41", "2"],
+            ["Dearer leads", "38", "35", "6"],
+          ],
+          note: "An invented example. The cheaper campaign looks better until the last column.",
+        },
+      },
+      {
+        p: "In LUME, ad leads come in through a Google Sheet, a webhook from your automation tool, or a file. The campaign stays on the lead, so you can see which one brought customers. [How LUME handles WhatsApp leads](/whatsapp-lead-management).",
+      },
+    ],
+    faq: [
+      [
+        "How fast should I message a Facebook lead?",
+        "While they still remember filling in the form, which means minutes if you can. There's [research on reply speed](/guides/how-fast-to-reply-to-a-lead), with its limits explained.",
+      ],
+      [
+        "Can I message people who filled in my form on WhatsApp?",
+        "Ask for it on the form: say that you'll reply on WhatsApp, and link your privacy policy. Then write about what they asked for, and stop if they say so.",
+      ],
+      [
+        "Why do so many form leads never answer?",
+        "Forms fill in a name and number automatically, so some people send one almost without noticing. Add one question they have to think about, and expect fewer leads and better ones.",
+      ],
+      [
+        "Does LUME connect directly to Meta lead ads?",
+        "Not directly today. Leads come in through a Google Sheet, a webhook from a tool such as ManyChat, or a file you import.",
+      ],
+    ],
+    related: [
+      "/for/agencies",
+      "/guides/how-fast-to-reply-to-a-lead",
+      "/guides/whatsapp-follow-up-messages",
+      "/tools/missed-lead-calculator",
+    ],
+    sources: [
+      {
+        label: "Meta: WhatsApp pricing, including the free entry point window",
+        url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+      },
+      {
+        label: "Meta: retrieving leads from lead ads",
+        url: "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/retrieving",
+      },
+    ],
+    demo: "See where your ad leads go next.",
+  },
 ];

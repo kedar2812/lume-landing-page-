@@ -14,6 +14,8 @@ const KINDS = [
   "/guides/whatsapp-follow-up-messages",
   "/guides/google-sheets-lead-tracker",
   "/whatsapp-crm",
+  "/lume-ai",
+  "/uae",
   "/tools/missed-lead-calculator",
   "/tools/whatsapp-link-generator",
 ];

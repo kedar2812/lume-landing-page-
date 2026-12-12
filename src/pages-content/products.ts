@@ -1,3 +1,4 @@
+import { moreProducts } from "./products-more";
 import type { Article } from "./types";
 
 const UPDATED = "2026-12-13";
@@ -96,6 +97,7 @@ export const products: Article[] = [
       ],
     ],
     related: [
+      "/lume-ai",
       "/whatsapp-crm",
       "/guides/how-to-manage-whatsapp-leads",
       "/guides/whatsapp-business-multiple-users",
@@ -196,6 +198,7 @@ export const products: Article[] = [
       ],
     ],
     related: [
+      "/lume-ai",
       "/whatsapp-lead-management",
       "/compare/wati-alternative",
       "/guides/whatsapp-business-app-vs-api",
@@ -374,6 +377,7 @@ export const products: Article[] = [
       ],
     ],
     related: [
+      "/uae",
       "/guides/dpdp-act-lead-data",
       "/lead-management-software",
       "/for/clinics",
@@ -542,4 +546,5 @@ export const products: Article[] = [
       },
     ],
   },
+  ...moreProducts,
 ];

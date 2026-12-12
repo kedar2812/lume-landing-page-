@@ -21,6 +21,11 @@
   line-height: 1.45;
   color: var(--text-2);
 }
+.lede a {
+  color: var(--accent-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
 @media (max-width: 900px) {
   .head {
     grid-template-columns: 1fr;

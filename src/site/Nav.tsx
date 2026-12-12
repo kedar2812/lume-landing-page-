@@ -7,7 +7,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import s from "./nav.module.css";
 
 const LINKS = [
-  ["/#lume-ai", "LUME AI"],
+  ["/lume-ai", "LUME AI"],
   ["/whatsapp-lead-management", "WhatsApp"],
   ["/for", "Use cases"],
   ["/compare", "Compare"],
