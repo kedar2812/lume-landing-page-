@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieChoices } from "@/analytics/CookieCard";
 import { Rise, Scrub } from "@/motion/scroll";
 import { Band, Lift } from "./ClosingMotion";
 import s from "./closing.module.css";
@@ -110,6 +111,7 @@ export function Footer() {
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <a href="mailto:hello@lumecrm.in">hello@lumecrm.in</a>
+            <CookieChoices className={s.choices} />
           </nav>
         </div>
         <Lift className={s.word}>

@@ -78,6 +78,13 @@ export const enquirySchema = z
       .union([z.literal(""), z.enum(["<50", "50-200", "200-1000", "1000+"], { error: "Choose how many." })])
       .optional()
       .transform((v) => v || undefined),
+    // The website visit it came from (website analytics, spec 2026-12-12); anything else is dropped, never refused.
+    visit: z
+      .string()
+      .optional()
+      .transform((v) =>
+        v && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v : undefined,
+      ),
   })
   // The country is folded into the number: the licence dashboard keeps one full international number.
   .transform(({ country, ...d }, ctx) => {

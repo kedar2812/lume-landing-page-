@@ -106,6 +106,18 @@
 .docs a:hover {
   color: var(--accent-ink);
 }
+.choices {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.choices:hover {
+  color: var(--accent-ink);
+}
 /* The name, as wide as the page allows, with the mark exactly as it is. */
 .word {
   display: flex;

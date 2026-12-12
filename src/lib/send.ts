@@ -29,8 +29,12 @@ export async function fileWithLicence(d: Enquiry, env: Env = process.env): Promi
     return r.status;
   };
   try {
-    if (!d.need && !d.volume) return (await post(old)) === 201;
-    const status = await post({ ...old, need: d.need ?? null, volume: d.volume ?? null });
+    const extra = {
+      ...(d.need || d.volume ? { need: d.need ?? null, volume: d.volume ?? null } : {}),
+      ...(d.visit ? { visit: d.visit } : {}),
+    };
+    if (!Object.keys(extra).length) return (await post(old)) === 201;
+    const status = await post({ ...old, ...extra });
     if (status === 201) return true;
     if (status !== 400) return false;
     const folded = [

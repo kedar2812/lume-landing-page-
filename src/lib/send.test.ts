@@ -13,6 +13,7 @@ const BASE: Enquiry = {
   how: "Instagram, Website",
   need: undefined,
   volume: undefined,
+  visit: undefined,
 };
 const answers = (...status: number[]) => {
   const f = vi.fn();
@@ -99,5 +100,25 @@ describe("filing with the licence dashboard", () => {
     const f = answers(503);
     expect(await fileWithLicence({ ...BASE, need: "Replies go out late" }, ENV)).toBe(false);
     expect(f).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("the visit an enquiry came from (website analytics, spec 2026-12-12)", () => {
+  const VISIT = "8a3c9a0e-2b1d-4c6e-9f00-000000000011";
+  it("is checked, and blank or nonsense is dropped", () => {
+    const ok = { name: "A", business: "B", whatsapp: "98123 45678", teamSize: "1" };
+    expect(enquirySchema.parse({ ...ok, visit: VISIT }).visit).toBe(VISIT);
+    expect(enquirySchema.parse({ ...ok, visit: "" }).visit).toBeUndefined();
+    expect(enquirySchema.parse({ ...ok, visit: "not-a-visit" }).visit).toBeUndefined();
+  });
+  it("goes with the enquiry", async () => {
+    const f = answers(201);
+    expect(await fileWithLicence({ ...BASE, visit: VISIT }, ENV)).toBe(true);
+    expect(sent(f).visit).toBe(VISIT);
+  });
+  it("is left out when a dashboard that doesn't know it says no, and the enquiry still files", async () => {
+    const f = answers(400, 201);
+    expect(await fileWithLicence({ ...BASE, visit: VISIT }, ENV)).toBe(true);
+    expect(sent(f, 1).visit).toBeUndefined();
   });
 });

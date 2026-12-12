@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Host_Grotesk, Inter } from "next/font/google";
+import { Analytics } from "@/analytics/Analytics";
 import { ScrollBar } from "@/components/ScrollBar";
 import type { ReactNode } from "react";
 import { structuredData } from "@/lib/structured-data";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <ScrollBar />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }}

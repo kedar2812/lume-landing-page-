@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { COUNTRIES, DIAL, flagOf } from "@/lib/countries";
 import { TEAM_SIZES } from "@/lib/enquiry";
+import { track, visitId } from "@/analytics/client";
 import { Rise, Scrub } from "@/motion/scroll";
 import {
   EMPTY,
@@ -20,6 +21,9 @@ import s from "./enquire.module.css";
 import x from "./section.module.css";
 
 const LETTERS = "ABCDEFGH";
+/** The steps as website analytics names them (the dashboard's words: spec 2026-12-12). */
+const STEP_NAME: Record<string, string> = { teamSize: "team", you: "details" };
+const stepName = (i: number) => STEP_NAME[STEPS[i]!] ?? STEPS[i]!;
 
 /**
  * Book a demo in five short steps (owner, 2026-11-11: no long contact form; one simple question at a time, mostly
@@ -42,6 +46,13 @@ export function Enquire({
   const card = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
   const hop = useRef(0);
+  // Each step reached is told once (website analytics): the dashboard draws where people stop.
+  const reached = useRef(new Set<number>());
+  const reach = (i: number) => {
+    if (reached.current.has(i)) return;
+    reached.current.add(i);
+    track("form_step", { path: location.pathname, name: stepName(i), value: i + 1 });
+  };
   const step = STEPS[at]!;
   const shown = whatsapp.replace(/^91(\d{5})(\d{5})$/, "+91 $1 $2");
 
@@ -56,11 +67,14 @@ export function Enquire({
     touched.current = true;
     window.clearTimeout(hop.current);
     setDir(to > at ? 1 : -1);
-    setAt(Math.max(0, Math.min(STEPS.length - 1, to)));
+    const next = Math.max(0, Math.min(STEPS.length - 1, to));
+    if (next > at) reach(next);
+    setAt(next);
   };
   const tap = (id: string) => {
     if (step === "you") return;
     touched.current = true;
+    reach(at);
     const next = choose(step, a, id);
     setA(next);
     // One answer fits: go on by itself, after a beat long enough to see the choice land.
@@ -92,13 +106,18 @@ export function Enquire({
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
         // How long the page has been open: a bot posts within moments of loading it.
-        body: JSON.stringify(payload(a, Math.round(e.timeStamp))),
+        // The visit it came from (website analytics): the dashboard can then say how they found LUME.
+        body: JSON.stringify({ ...payload(a, Math.round(e.timeStamp)), visit: visitId() ?? "" }),
       });
       const body = (await r.json()) as {
         ok?: boolean;
         whatsapp?: string;
         errors?: YouErrors & { form?: string };
       };
+      track("form_submit", {
+        path: location.pathname,
+        name: body.ok ? "ok" : body.whatsapp ? "whatsapp" : "invalid",
+      });
       if (body.ok) {
         touched.current = true;
         return setState("sent");
@@ -106,6 +125,7 @@ export function Enquire({
       if (body.whatsapp) return go(body.whatsapp);
       setErrors(body.errors ?? { form: "That didn’t go through. Try again, or message LUME on WhatsApp." });
     } catch {
+      track("form_submit", { path: location.pathname, name: "network" });
       setErrors({ form: "LUME couldn’t reach its server. Try again, or message LUME on WhatsApp." });
     }
     setState("idle");
@@ -127,6 +147,7 @@ export function Enquire({
         autoComplete={auto}
         value={a[name]}
         onChange={(e) => setA({ ...a, [name]: e.target.value })}
+        onBlur={(e) => e.target.value.trim() && track("form_field", { path: location.pathname, name })}
         aria-invalid={errors[name] ? true : undefined}
         aria-describedby={errors[name] ? `demo-${name}-err` : undefined}
         data-first={first ? "" : undefined}
@@ -263,6 +284,10 @@ export function Enquire({
                               autoComplete="tel-national"
                               value={a.whatsapp}
                               onChange={(e) => setA({ ...a, whatsapp: e.target.value })}
+                              onBlur={(e) =>
+                                e.target.value.trim() &&
+                                track("form_field", { path: location.pathname, name: "whatsapp" })
+                              }
                               aria-invalid={errors.whatsapp ? true : undefined}
                               aria-describedby={errors.whatsapp ? "demo-whatsapp-err" : undefined}
                             />

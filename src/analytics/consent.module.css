@@ -1,0 +1,95 @@
+/* The analytics choice: a small glass card at the bottom left, never over the page's middle. */
+.card {
+  position: fixed;
+  z-index: 70;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(380px, calc(100vw - 32px));
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: var(--shadow-pop);
+  border: 0.5px solid var(--glass-line);
+  color: var(--text);
+  font-family: var(--ui);
+  animation: rise 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.card[data-leaving] {
+  animation: fall 0.26s ease-in both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes fall {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.text a {
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.actions button {
+  flex: 1;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.2s;
+}
+.actions button:active {
+  transform: scale(0.97);
+}
+.quiet {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.allow {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card[data-leaving] {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
