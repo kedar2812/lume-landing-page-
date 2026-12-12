@@ -1,6 +1,12 @@
+import { ALL, type Page } from "@/pages-content";
 import { QA } from "@/site/faq";
 
 export const dynamic = "force-static";
+
+const list = (kinds: Page["kind"][]) =>
+  ALL.filter((p) => kinds.includes(p.kind)).map(
+    (p) => `- [${p.h1}](https://lumecrm.in${p.path}): ${p.description}`,
+  );
 
 /** LUME in plain text for AI assistants (llmstxt.org): what it is, for whom, and where to read more. */
 export function GET(): Response {
@@ -16,6 +22,22 @@ export function GET(): Response {
     "- [Home](https://lumecrm.in/): what LUME does, LUME AI, WhatsApp Business inside LUME, calls booked on the calendar, the product, and booking a demo",
     "- [Privacy policy](https://lumecrm.in/privacy): what LUME reads from Google and Meta, how data is kept, and the website's own analytics",
     "- [Terms](https://lumecrm.in/terms)",
+    "",
+    "## What LUME is",
+    "",
+    ...list(["product", "template"]),
+    "",
+    "## Use cases by industry",
+    "",
+    ...list(["industry"]),
+    "",
+    "## LUME compared with other tools",
+    "",
+    ...list(["versus"]),
+    "",
+    "## Guides",
+    "",
+    ...list(["guide"]),
     "",
     "## Questions asked before every demo",
     "",

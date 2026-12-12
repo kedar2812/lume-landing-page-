@@ -2,9 +2,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { COUNTRIES, DIAL, flagOf } from "@/lib/countries";
-import { TEAM_SIZES } from "@/lib/enquiry";
+import { NEEDS, TEAM_SIZES } from "@/lib/enquiry";
 import { track, visitId } from "@/analytics/client";
 import { Rise, Scrub } from "@/motion/scroll";
+import { DEMO_START, FORM_TOUCHED } from "./nudge";
+import { hello, waLink } from "./whatsapp-link";
 import {
   EMPTY,
   QUESTIONS,
@@ -33,9 +35,15 @@ const stepName = (i: number) => STEP_NAME[STEPS[i]!] ?? STEPS[i]!;
  */
 export function Enquire({
   whatsapp,
+  heading = "See LUME on your own leads.",
+  message = hello(),
   go = (url: string) => window.location.assign(url),
 }: {
   whatsapp: string;
+  /** Each page asks in its own words ("See LUME on your clinic's enquiries."). */
+  heading?: string;
+  /** What WhatsApp opens with, already written. */
+  message?: string;
   go?: (url: string) => void;
 }) {
   const [a, setA] = useState<Answers>(EMPTY);
@@ -50,6 +58,7 @@ export function Enquire({
   const reached = useRef(new Set<number>());
   const reach = (i: number) => {
     if (reached.current.has(i)) return;
+    if (!reached.current.size) window.dispatchEvent(new Event(FORM_TOUCHED));
     reached.current.add(i);
     track("form_step", { path: location.pathname, name: stepName(i), value: i + 1 });
   };
@@ -62,6 +71,22 @@ export function Enquire({
     card.current?.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true });
   }, [at, state]);
   useEffect(() => () => window.clearTimeout(hop.current), []);
+  // The pop-up asked the first question: its answer is picked here, and the form opens on the second.
+  useEffect(() => {
+    const begin = (e: Event) => {
+      const need = String((e as CustomEvent).detail ?? "");
+      if (!(NEEDS as readonly string[]).includes(need)) return;
+      setA((was) => (was.need.includes(need) ? was : { ...was, need: [...was.need, need] }));
+      reach(0);
+      reach(1);
+      touched.current = true;
+      setDir(1);
+      setAt((was) => Math.max(was, 1));
+      document.getElementById("demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener(DEMO_START, begin);
+    return () => window.removeEventListener(DEMO_START, begin);
+  }, []);
 
   const move = (to: number) => {
     touched.current = true;
@@ -168,7 +193,7 @@ export function Enquire({
     <section id="demo" className={`${x.section} ${s.section}`} aria-labelledby="demo-h">
       <div className={`wrap ${s.split}`}>
         <div className={s.copy}>
-          <Scrub id="demo-h" className={x.h2} text="See LUME on your own leads." />
+          <Scrub id="demo-h" className={x.h2} text={heading} />
           <p className={x.lede}>
             Five short steps, mostly one tap each. LUME replies on WhatsApp to set up a demo shaped around how
             your team sells.
@@ -178,7 +203,7 @@ export function Enquire({
             <li>No payment details</li>
             <li>Your number is used only to reply</li>
           </ul>
-          <a className={s.wa} href={`https://wa.me/${whatsapp}`}>
+          <a className={s.wa} href={waLink(message, whatsapp)} data-track="Form: WhatsApp">
             <Image src="/brand/whatsapp-glyph-green.svg" alt="" width={22} height={22} />
             <span>
               Or message LUME on WhatsApp

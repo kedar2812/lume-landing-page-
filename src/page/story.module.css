@@ -1,0 +1,198 @@
+/* One enquiry told by the scroll: the window holds still while the messages arrive. */
+.story {
+  position: relative;
+  height: 320vh;
+  margin-top: clamp(40px, 6vw, 90px);
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+}
+.in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: clamp(28px, 6vw, 110px);
+  align-items: center;
+}
+.side {
+  display: grid;
+  gap: 28px;
+}
+.h2 {
+  font-size: clamp(2rem, 1rem + 3.6vw, 4.1rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.card {
+  max-width: 420px;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.who b,
+.who small {
+  display: block;
+}
+.who small {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.state {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-height: 24px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  animation: turn 420ms var(--ease) both;
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.dots {
+  list-style: none;
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+.dots li {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line-2);
+  transition: background 320ms var(--ease);
+}
+.dots li[data-on="true"] {
+  background: var(--accent);
+}
+.example {
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+}
+.phone {
+  display: flex;
+  flex-direction: column;
+  height: min(620px, 76svh);
+}
+.thread {
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 9px;
+  overflow: hidden;
+}
+.beat {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  animation: land 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.beat[data-on="false"] {
+  display: none;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+.note {
+  align-self: center;
+  max-width: 92%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: 12px;
+  font-weight: 550;
+  text-align: center;
+}
+.still {
+  height: auto;
+}
+.still .pin {
+  position: static;
+  height: auto;
+}
+.still .phone {
+  height: auto;
+}
+.still .beat,
+.still .state {
+  animation: none;
+}
+
+@media (max-width: 900px) {
+  .story {
+    height: 300vh;
+  }
+  .still {
+    height: auto;
+  }
+  .in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-content: center;
+    padding-top: 72px;
+  }
+  .side {
+    gap: 14px;
+  }
+  .h2 {
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 2.2rem);
+  }
+  .card {
+    max-width: none;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .example {
+    display: none;
+  }
+  .phone {
+    height: min(440px, 50svh);
+  }
+}
+/* A short window (a phone on its side): nothing is held still, the conversation simply reads. */
+@media (max-height: 520px) {
+  .story {
+    height: auto;
+  }
+  .pin {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+  .phone {
+    height: auto;
+  }
+  .beat[data-on="false"] {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beat,
+  .state {
+    animation: none;
+  }
+}

@@ -5,13 +5,17 @@ import { Cost } from "@/site/Cost";
 import { Faq, Footer, Own } from "@/site/Closing";
 import { Enquire } from "@/site/Enquire";
 import { Hero } from "@/site/Hero";
+import { Industries } from "@/site/Industries";
+import { MobileBar } from "@/site/MobileBar";
 import { Nav } from "@/site/Nav";
+import { QuickQuestion } from "@/site/QuickQuestion";
 import { Problem } from "@/site/Problem";
 import { Product } from "@/site/Product";
 import { Whatsapp } from "@/site/Whatsapp";
+import { hello, WHATSAPP } from "@/site/whatsapp-link";
+import { industries } from "@/pages-content";
+import { homeData } from "@/lib/structured-data";
 import { ThemeProvider } from "@/theme/ThemeProvider";
-
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP ?? "919764256655";
 
 /**
  * lumecrm.in, rebuilt from nothing (owner, 2026-11-11). The page argues in order: the problem, live (leads waiting
@@ -36,12 +40,16 @@ export default function Home() {
           <Whatsapp />
           <Calendar />
           <Product />
+          <Industries cards={industries.map(({ path, name, first }) => ({ path, name, first }))} />
           <Own />
           <Faq />
           <Enquire whatsapp={WHATSAPP} />
         </main>
         <Footer />
+        <MobileBar message={hello()} />
+        <QuickQuestion />
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeData()) }} />
     </ThemeProvider>
   );
 }

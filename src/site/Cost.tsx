@@ -68,22 +68,30 @@ function Dial({
  * The visitor's own sum: their leads, their reply rate, their customer's worth. Nothing here is LUME's claim about
  * anyone's business; the page only does the arithmetic, in the browser, and keeps none of it.
  */
-export function Cost() {
+export function Cost({ bare = false }: { bare?: boolean }) {
   const [leads, setLeads] = useState(300);
   const [sameDay, setSameDay] = useState(60);
   const [oneIn, setOneIn] = useState(10);
   const [worth, setWorth] = useState(25000);
   const r = leak({ leads, sameDay, oneIn, worth });
   return (
-    <section id="cost" className={`${x.section} ${s.section}`} aria-labelledby="cost-h">
+    <section
+      id="cost"
+      className={bare ? undefined : `${x.section} ${s.section}`}
+      aria-labelledby={bare ? undefined : "cost-h"}
+      aria-label={bare ? "The calculator" : undefined}
+    >
       <div className="wrap">
-        <div className={x.head}>
-          <Scrub id="cost-h" className={x.h2} text="Now do the sum on your own leads." />
-          <p className={x.lede}>
-            Move the four dials to your own numbers. The arithmetic happens in your browser, and LUME keeps
-            none of it.
-          </p>
-        </div>
+        {/* On the calculator's own page the page itself is the heading. */}
+        {!bare && (
+          <div className={x.head}>
+            <Scrub id="cost-h" className={x.h2} text="Now do the sum on your own leads." />
+            <p className={x.lede}>
+              Move the four dials to your own numbers. The arithmetic happens in your browser, and LUME keeps
+              none of it.
+            </p>
+          </div>
+        )}
         <Rise className={s.board}>
           <div className={s.dials}>
             <Dial

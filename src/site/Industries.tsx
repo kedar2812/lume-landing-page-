@@ -1,0 +1,79 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Scrub } from "@/motion/scroll";
+import { useReducedMotion } from "@/motion/useReducedMotion";
+import s from "./industries.module.css";
+
+type Card = { path: string; name: string; first: string };
+
+/**
+ * The same first message, in ten trades: a rail that travels sideways as the page scrolls down (computers), or by
+ * a swipe (phones, reduced motion, no script). Each card leads to that trade's own page.
+ */
+export function Industries({ cards }: { cards: Card[] }) {
+  const still = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLUListElement>(null);
+  const [room, setRoom] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -room]);
+
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    const measure = () => {
+      const wide = window.matchMedia("(min-width: 901px) and (min-height: 521px)").matches;
+      setRoom(wide && !still ? Math.max(0, el.scrollWidth - el.parentElement!.clientWidth) : 0);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [still]);
+
+  const held = room > 0;
+  return (
+    <section
+      ref={ref}
+      id="use-cases"
+      className={s.section}
+      data-held={held ? "" : undefined}
+      style={held ? { height: `calc(100vh + ${room}px)` } : undefined}
+      aria-labelledby="uses-h"
+    >
+      <div className={s.pin}>
+        <div className={`wrap ${s.head}`}>
+          <Scrub id="uses-h" className={s.h2} text="Every business hears it in its own words." />
+          <Link href="/for" className={s.all}>
+            All use cases
+          </Link>
+        </div>
+        <div className={s.window}>
+          <motion.ul ref={rail} className={s.rail} style={held ? { x } : undefined}>
+            {cards.map((c) => (
+              <li key={c.path}>
+                <Link href={c.path} className={s.card}>
+                  <span className={s.name}>{c.name}</span>
+                  <span className={s.bubble}>
+                    {c.first}
+                    <small>
+                      <Image src="/brand/whatsapp-glyph-green.svg" alt="" width={13} height={13} /> WhatsApp
+                    </small>
+                  </span>
+                  <span className={s.see}>See how LUME answers</span>
+                </Link>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+      </div>
+    </section>
+  );
+}

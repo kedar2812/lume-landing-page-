@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <noscript>
           <style>
             {
-              "[data-rise]{animation:none!important}[data-scrub] span{opacity:1!important}[data-tilt]{transform:none!important;opacity:1!important}"
+              "[data-rise]{animation:none!important}[data-scrub] span{opacity:1!important}[data-tilt]{transform:none!important;opacity:1!important}[data-story],[data-story] *{height:auto!important;max-height:none!important}[data-story]>*{position:static!important}"
             }
           </style>
         </noscript>

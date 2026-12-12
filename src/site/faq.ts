@@ -6,7 +6,7 @@ export const QA: [string, string][] = [
   ],
   [
     "How do my leads' WhatsApp replies come into LUME?",
-    "You connect the WhatsApp Business number you already use. Every reply a lead sends lands on that lead in LUME, your team answers from LUME, and the WhatsApp Business app keeps working on your phone. This goes live for each business once Meta approves LUME's WhatsApp connection, which is in review now. Meta's own charges for business messages apply to messages sent this way.",
+    "You connect the WhatsApp Business number you already use. Every reply a lead sends lands on that lead in LUME, your team answers from LUME, and the WhatsApp Business app keeps working on your phone. The connection is Meta's official one, and LUME's app is approved by Meta. Meta's own charges for business messages apply to messages sent this way, and LUME adds nothing to them.",
   ],
   [
     "What will LUME AI never do?",

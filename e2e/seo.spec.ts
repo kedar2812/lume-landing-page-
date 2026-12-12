@@ -7,7 +7,7 @@ test("the homepage names its one address and its sharing picture", async ({ page
   const og = await page.locator('meta[property="og:image"]').getAttribute("content");
   expect(og).toMatch(/opengraph-image/);
   await expect(page.getByText("Lead management with WhatsApp built in")).toBeVisible();
-  const ld = await page.locator('script[type="application/ld+json"]').textContent();
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join();
   expect(ld).toContain('"FAQPage"');
 });
 

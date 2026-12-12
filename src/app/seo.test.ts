@@ -6,7 +6,8 @@ vi.mock("next/font/google", () => ({
   Inter: () => ({ variable: "font-inter" }),
 }));
 import { NextRequest } from "next/server";
-import { structuredData } from "@/lib/structured-data";
+import { homeData, structuredData } from "@/lib/structured-data";
+import { ALL } from "@/pages-content";
 import { proxy } from "@/proxy";
 import { metadata } from "./layout";
 import { GET as llms } from "./llms.txt/route";
@@ -42,6 +43,15 @@ describe("search and sharing (website spec §8; SEO foundation 2026-12-12)", () 
       expect.arrayContaining([expect.objectContaining({ userAgent: "*", allow: "/", disallow: ["/api/"] })]),
     );
   });
+  it("lists every written page in the map and for AI assistants, and keeps questions on the page they belong to", async () => {
+    const map = sitemap().map((x) => x.url);
+    const text = await llms().text();
+    for (const p of ALL) {
+      expect(map).toContain(`https://lumecrm.in${p.path}`);
+      expect(text).toContain(`https://lumecrm.in${p.path}`);
+    }
+    expect(structuredData().map((x) => x["@type"])).not.toContain("FAQPage");
+  });
   it("keeps preview deployments out of search", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
@@ -53,7 +63,7 @@ describe("search and sharing (website spec §8; SEO foundation 2026-12-12)", () 
     expect(proxy(new NextRequest("https://lumecrm.in/privacy"), ev).headers.get("location")).toBeNull();
   });
   it("describes LUME as an organisation and software, with its questions, and never a price", () => {
-    const data = structuredData();
+    const data = [...structuredData(), ...homeData()];
     const json = JSON.stringify(data);
     const types = data.map((x) => x["@type"]);
     expect(types).toEqual(

@@ -1,0 +1,91 @@
+/* The one pop-up: a card in the corner, never over the middle of the page. */
+.card {
+  position: fixed;
+  z-index: 60;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: min(360px, calc(100vw - 24px));
+  padding: 22px 20px 20px;
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  animation: in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+.ask {
+  padding-right: 34px;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.why {
+  margin-top: 6px !important;
+  font-size: 0.95rem;
+  color: var(--text-2);
+}
+.picks {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+}
+.picks button {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 180ms var(--ease),
+    color 180ms var(--ease);
+}
+.picks button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+}
+.x:hover {
+  color: var(--text);
+}
+@media (max-width: 820px) {
+  .card {
+    right: 12px;
+    bottom: max(88px, calc(env(safe-area-inset-bottom) + 76px));
+  }
+}
+@media (max-height: 520px) {
+  .card {
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

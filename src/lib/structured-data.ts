@@ -15,8 +15,8 @@ const ORG = {
 };
 
 /**
- * What search engines and AI assistants read about LUME (schema.org): the organisation, the site, the software and
- * the questions asked before every demo. Never a price, and never a rating LUME doesn't show.
+ * What search engines and AI assistants read about LUME on every page (schema.org): the organisation and the site.
+ * Never a price, and never a rating LUME doesn't show.
  */
 export function structuredData(): Record<string, unknown>[] {
   return [
@@ -30,6 +30,12 @@ export function structuredData(): Record<string, unknown>[] {
       inLanguage: "en-IN",
       publisher: { "@id": `${SITE}/#organization` },
     },
+  ];
+}
+
+/** The homepage's own: the software, and the questions asked before every demo. */
+export function homeData(): Record<string, unknown>[] {
+  return [
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",

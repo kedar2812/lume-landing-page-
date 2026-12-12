@@ -6,6 +6,7 @@ import { Band, Lift } from "./ClosingMotion";
 import s from "./closing.module.css";
 import x from "./section.module.css";
 import { QA } from "./faq";
+import { guides, industries, products, versus } from "@/pages-content";
 
 const OWN = [
   "Every business runs its own LUME. Nothing is shared with any other.",
@@ -63,6 +64,14 @@ export function Faq() {
   );
 }
 
+/** Every page of the site, at the foot of every page. */
+const MAP: [string, { path: string; name: string }[]][] = [
+  ["LUME", products],
+  ["Use cases", industries],
+  ["Compare", versus],
+  ["Guides", guides],
+];
+
 /** The foot of every page: Google's Limited Use statement (as verified), the documents, the owner. */
 export function Footer() {
   return (
@@ -88,6 +97,20 @@ export function Footer() {
             <CookieChoices className={s.choices} />
           </nav>
         </div>
+        <nav aria-label="All pages" className={s.map}>
+          {MAP.map(([title, list]) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              <ul>
+                {list.map((p) => (
+                  <li key={p.path}>
+                    <Link href={p.path}>{p.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
         <Lift className={s.word}>
           <Image src="/lume-mark.png" alt="" width={2309} height={2485} />
           LUME

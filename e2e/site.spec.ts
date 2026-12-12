@@ -65,7 +65,7 @@ test("the keyboard: skip link first, then the menu", async ({ page, browserName 
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to the page" })).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "LUME, back to the top" })).toBeFocused();
+  await expect(page.getByRole("link", { name: "LUME, home" })).toBeFocused();
 });
 
 test("reduced motion: the headline is there and nothing loops", async ({ page }) => {
