@@ -72,7 +72,7 @@ export function Nav() {
           <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
         </svg>
       </button>
-      <a href="#demo" className={s.cta} data-track="Nav: Book a demo">
+      <a href="#demo" className={s.cta} data-track="Nav: Book a demo" onClick={() => setOpen(false)}>
         Book a demo
       </a>
       <button

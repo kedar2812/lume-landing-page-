@@ -44,6 +44,11 @@ describe("every written page", () => {
     // Never claimed: speed LUME can't promise, broadcasts, reading Instagram DMs, results nobody measured.
     expect(words).not.toMatch(/\bLUME (reads|answers|replies to) (your )?Instagram DMs/i);
     expect(words).not.toMatch(/\b(guaranteed|10x|100% )/i);
+    // LUME AI works on leads it's been handed; it doesn't pick up strangers' first messages by itself.
+    expect(words).not.toMatch(
+      /takes? the first (repl|message|question)|answers at 10 pm|reply that doesn't wait/i,
+    );
+    expect(words).not.toMatch(/every open lead has a next|is never answered by LUME AI/i);
   });
 
   it.each(ALL.map((p) => [p.path, p] as const))("%s has questions answered in full", (_, p) => {
@@ -68,6 +73,23 @@ describe("use cases", () => {
       expect(i.today).toHaveLength(4);
       expect(i.notFit.length, i.path).toBeGreaterThanOrEqual(2);
     }
+  });
+  it("never show LUME AI answering before a person has handed it the lead", () => {
+    // The product's own rule: a person picks the leads and the goal; someone new waits until they're added.
+    for (const i of industries) {
+      const ai = i.story.beats.findIndex((b) => b.from === "ai");
+      if (ai < 0) continue;
+      const before = i.story.beats.slice(0, ai);
+      expect(
+        before.some((b) => b.from === "note" && /to LUME AI/.test(b.text)),
+        i.path,
+      ).toBe(true);
+    }
+  });
+  it("never have LUME AI repeat a price or a date only a person could give", () => {
+    for (const i of industries)
+      for (const b of i.story.beats)
+        if (b.from === "ai") expect(b.text, i.path).not.toMatch(/18 lakh|the 22nd/);
   });
   it("use a different example name everywhere", () => {
     const names = industries.flatMap((i) => [i.story.lead, ...i.today.map((t) => t.who)]);

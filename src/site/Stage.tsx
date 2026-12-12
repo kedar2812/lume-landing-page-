@@ -183,8 +183,8 @@ export function Stage({ active = true }: { active?: boolean }) {
         ))}
       </ol>
       <p className="sr-only">
-        A lead writes in on WhatsApp, LUME AI answers within the minute, and a call for the next day at 5 pm
-        is booked on the calendar with a Google Meet link.
+        A lead handed to LUME AI writes on WhatsApp, LUME AI answers, and a call for the next day at 5 pm is
+        booked on the calendar with a Google Meet link.
       </p>
     </div>
   );

@@ -21,11 +21,11 @@ export const versus: Versus[] = [
     updated: UPDATED,
     checked: UPDATED,
     short:
-      "Choose Privyr if you work mostly alone, from your phone, and want to start today on a free plan. Choose LUME if a team shares your leads, you want WhatsApp replies inside the system with AI answering within your rules, and you want the data on a server that belongs to your business.",
+      "Choose Privyr if you work mostly alone, from your phone, and want to start today on a free plan. Choose LUME if a team shares your leads, you want WhatsApp replies inside the system, with AI for the leads you hand it, and you want the data on a server that belongs to your business.",
     rows: [
       {
         what: "Built around",
-        them: "One person's phone, with lead alerts and quick messages",
+        them: "Reaching new leads quickly from a phone, for one person or a team",
         lume: "A team's shared list, with a Today screen for each person",
       },
       {
@@ -41,7 +41,7 @@ export const versus: Versus[] = [
       {
         what: "AI",
         them: "Reads lead details out of emails",
-        lume: "LUME AI replies on WhatsApp, inside your prices, times and rules, and hands over to a person",
+        lume: "LUME AI talks on WhatsApp to the leads you hand it, inside your prices, times and rules, and hands back to a person",
       },
       {
         what: "Booking calls",
@@ -50,7 +50,7 @@ export const versus: Versus[] = [
       },
       {
         what: "Where data sits",
-        them: "Privyr's own cloud service",
+        them: "Not stated on its pages",
         lume: "Your business's own server, with its own database",
       },
       {
@@ -79,8 +79,8 @@ export const versus: Versus[] = [
         "With your WhatsApp Business number connected, each reply lands on its lead. A colleague can read what was said and carry on.",
       ],
       [
-        "Somebody answers at 10 pm",
-        "LUME AI can take the first questions, quote from your list and book a call, then stop at anything a person should handle.",
+        "Help with the writing",
+        "Hand LUME AI the day's leads. It writes to them, quotes from your list, follows up and books a call, then stops at anything a person should handle.",
       ],
       [
         "A manager can see the day",
@@ -89,13 +89,13 @@ export const versus: Versus[] = [
     ],
     choose: {
       them: [
-        "You're an agent or adviser working alone.",
+        "You're an agent or adviser working mostly alone.",
         "You want a free tool on your phone this afternoon.",
-        "You're happy to send every message by hand.",
+        "Getting in touch fast matters more to you than a shared record.",
       ],
       lume: [
         "Two or more people follow up the same leads.",
-        "Enquiries arrive when nobody's free to answer.",
+        "More enquiries arrive than your team has time to write to.",
         "You want lead data on a server that's yours.",
       ],
     },
@@ -143,7 +143,7 @@ export const versus: Versus[] = [
     updated: UPDATED,
     checked: UPDATED,
     short:
-      "Choose TeleCRM if your team calls through lists all day and you need every call recorded. Choose LUME if your leads write on WhatsApp, the sale happens in the chat, and you want AI to take the first replies and a person to take over at the right moment.",
+      "Choose TeleCRM if your team calls through lists all day and you need every call recorded. Choose LUME if your leads write on WhatsApp, the sale happens in the chat, and you want AI to talk to the leads you choose and a person to take over at the right moment.",
     rows: [
       {
         what: "Built around",
@@ -163,7 +163,7 @@ export const versus: Versus[] = [
       {
         what: "AI replies on WhatsApp",
         them: "Describes WhatsApp automation",
-        lume: "LUME AI holds the conversation inside your rules and hands over to a person",
+        lume: "LUME AI talks to the leads you hand it, inside your rules, and hands back to a person",
       },
       {
         what: "Published price",
@@ -193,8 +193,8 @@ export const versus: Versus[] = [
         "Replies, photos, PDFs and voice notes from WhatsApp sit on the person they came from, for whoever picks it up next.",
       ],
       [
-        "A first reply that doesn't wait",
-        "LUME AI answers the questions you've given it answers for, offers your free times, and stops at anything else.",
+        "AI for the part nobody has time for",
+        "Choose the leads and LUME AI writes to them, answers what you've given it answers for, offers your free times, and stops at anything else.",
       ],
       [
         "An installation of your own",
@@ -263,7 +263,7 @@ export const versus: Versus[] = [
       },
       {
         what: "When a chat goes quiet",
-        them: "The conversation sits in the inbox",
+        them: "Not described on its pricing page",
         lume: "The lead comes back on somebody's Today on the date you set",
       },
       {
@@ -278,7 +278,7 @@ export const versus: Versus[] = [
       },
       {
         what: "Published price",
-        them: "Billed quarterly: ₹2,699 a month for 3 users, ₹5,799 or ₹16,799 for 5, with extra users at ₹1,299 to ₹2,199",
+        them: "Billed quarterly: ₹2,699 a month for exactly 3 users; ₹5,799 or ₹16,799 for 5, with extra users at ₹1,299 or ₹2,199",
         lume: "By team size, discussed on the demo",
       },
       {
@@ -293,15 +293,15 @@ export const versus: Versus[] = [
         "If thousands of customers write to you about orders, WATI is made for that volume and LUME isn't.",
       ],
       [
-        "More channels and integrations",
-        "WATI covers several messaging channels and has a wide library of integrations.",
+        "More than one channel",
+        "WATI's inbox covers several messaging channels. LUME's conversations are on WhatsApp.",
       ],
-      ["A known name with a long record", "It has years of documentation, case studies and partners."],
+      ["A price on the page", "You can work out WATI's cost before speaking to anyone."],
     ],
     lumeWins: [
       [
         "Nobody falls out of the list",
-        "In an inbox, silence looks like a finished chat. In LUME, every open lead has a next step with a date on it.",
+        "In any inbox, silence looks like a finished chat. In LUME, you put a date on the next step and the lead comes back that morning.",
       ],
       [
         "You see the sale, not the ticket",
@@ -498,7 +498,7 @@ export const versus: Versus[] = [
       },
       {
         what: "AI on WhatsApp",
-        them: "An add-on at ₹2,499 a month",
+        them: "An add-on, shown at ₹2,499 a month in one place and ₹3,000 in another",
         lume: "LUME AI inside your prices, times and rules, on the plans that include it",
       },
       {
@@ -515,11 +515,11 @@ export const versus: Versus[] = [
     theyWin: [
       [
         "Online stores",
-        "Order confirmations, abandoned carts and catalogue messages are what it's made for.",
+        "WhatsApp and Instagram automation with over 60 integrations suits a shop that sells without a conversation.",
       ],
       [
         "Instagram automation",
-        "If you want replies to comments and story mentions handled inside one tool, Interakt sells exactly that.",
+        "If automating Instagram is what you need, Interakt has a plan for exactly that.",
       ],
       [
         "Many agents, one price",
@@ -529,7 +529,7 @@ export const versus: Versus[] = [
     lumeWins: [
       [
         "Follow-up is the main thing, not an add-on",
-        "Every lead has an owner, a stage and a next date from the minute it arrives.",
+        "Owners, stages and next dates are the centre of LUME, not something you buy on top.",
       ],
       [
         "Calls and meetings on the same week",

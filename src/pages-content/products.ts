@@ -10,7 +10,7 @@ export const products: Article[] = [
     name: "WhatsApp lead management",
     title: "WhatsApp lead management for small teams",
     description:
-      "Keep every WhatsApp lead with an owner, a stage and a next follow-up. Connect your WhatsApp Business number, let LUME AI take first replies, book calls from chat.",
+      "Keep every WhatsApp lead with an owner, a stage and a next follow-up. Connect your WhatsApp Business number, hand leads to LUME AI, and book calls from the chat.",
     h1: "Your WhatsApp is full of customers you haven't answered.",
     lede: "WhatsApp is a wonderful place to talk and a terrible place to keep a list. LUME puts the list around it: who each person is, what they want, who's looking after them, and when to write next.",
     published: UPDATED,
@@ -37,9 +37,9 @@ export const products: Article[] = [
       {
         ol: [
           "**Connect the number you already use.** Your WhatsApp Business number works inside LUME and the app keeps working on your phone. You can also start without connecting anything: LUME opens your own WhatsApp with the message written.",
-          "**Every message lands on its lead.** Replies, photos, PDFs and voice notes sit on the person who sent them, along with where they came from and what happened before.",
+          "**Every message lands on its lead.** Replies, photos, PDFs and voice notes sit on the person who sent them, along with what happened before. Someone new waits in a short list until you add them with a tap.",
           "**Each lead gets an owner and a next step.** What's due, what's late and who has just replied are on each person's Today.",
-          "**LUME AI takes the first replies.** It answers from your prices and offers your free times. A person takes over the moment they type.",
+          "**LUME AI takes the ones you hand it.** Pick the leads and the goal. It writes to them, answers from your prices, offers your free times and follows up. Reply yourself and the chat is yours.",
         ],
       },
       {
@@ -53,8 +53,18 @@ export const products: Article[] = [
           rows: [
             ["Answers questions from what you've told it", "Makes up a price, a discount or a date"],
             ["Offers the days and hours you opened, and books the call", "Promises a time you didn't offer"],
-            ["Writes in the language the lead wrote in", "Answers questions about someone's health or money"],
-            ["Says so when asked if it's AI, or hands over", "Writes again to someone who said stop"],
+            [
+              "Talks to the leads you choose, at the hours you allow",
+              "Picks up a stranger's first message by itself",
+            ],
+            [
+              "Writes in the language the lead wrote in",
+              "Takes on questions about someone's health or money: it's told to leave those to you",
+            ],
+            [
+              "Says so when asked if it's AI, or hands over",
+              "Carries on with someone who said stop: one short goodbye, then nothing",
+            ],
           ],
         },
       },
@@ -74,7 +84,7 @@ export const products: Article[] = [
       ],
       [
         "Will my old WhatsApp chats appear in LUME?",
-        "Connecting a number used in the WhatsApp Business app lets Meta share recent history, up to about six months, if you agree to it while connecting. Group chats aren't included.",
+        "For people already on your list, yes: Meta can share recent history, up to about six months, if you agree to it while connecting. So import your leads first. LUME doesn't keep old chats from people who aren't leads, or groups.",
       ],
       [
         "Do I need the WhatsApp Business API?",
@@ -123,11 +133,11 @@ export const products: Article[] = [
             [
               "**Lead tools** such as Privyr and TeleCRM",
               "Alerting a salesperson and prompting a call or a message",
-              "Holding the whole WhatsApp conversation for a team",
+              "A shared team view where WhatsApp, follow-ups and AI work together",
             ],
             [
               "**Lead management with WhatsApp inside**, which is where LUME sits",
-              "A shared list, follow-ups and the chat in one place, with AI taking first replies",
+              "A shared list, follow-ups and the chat in one place, with AI talking to the leads you hand it",
               "Support desks, online shops and mass campaigns",
             ],
           ],
@@ -151,9 +161,9 @@ export const products: Article[] = [
         ul: [
           "Your WhatsApp Business number works in LUME and on your phone at the same time.",
           "The connection is Meta's own, through LUME's approved app.",
-          "Every open lead has a next follow-up and a person's name on it.",
+          "A lead can carry a next follow-up and a person's name, and it comes back to them on the day.",
           "Roles decide who sees leads, numbers and reports. Every export is recorded.",
-          "LUME AI quotes only your prices, books only your times, and passes health and money questions to a person.",
+          "LUME AI quotes only your prices, books only your times, and is told to leave health and money questions to a person.",
           "LUME adds nothing to Meta's message charges.",
           "Each business has [its own LUME on its own server](/own-server).",
         ],
@@ -178,7 +188,7 @@ export const products: Article[] = [
       ],
       [
         "Does LUME work with Instagram leads?",
-        "Leads who tap your WhatsApp link, fill your form or land in a sheet your message tool fills all come into LUME with Instagram as their source.",
+        "Leads who fill your form or land in a sheet your message tool fills come in with Instagram as their source. Someone who taps your WhatsApp link is added with a tap, and you choose the source.",
       ],
       [
         "How many people can use LUME?",
@@ -313,7 +323,7 @@ export const products: Article[] = [
       },
       { h2: "What leaves, and only when you choose" },
       {
-        p: "If you connect WhatsApp, messages pass through Meta, as every WhatsApp message does. If you switch on LUME AI, the text of the conversation it's answering goes to the AI model that writes the reply. If you connect Google or Calendly, LUME exchanges what that connection needs. Nothing goes anywhere for an integration you haven't enabled. The [privacy policy](/privacy) lists it all.",
+        p: "If you connect WhatsApp, messages pass through Meta, as every WhatsApp message does, and through LUME's connection service, which hands them on and doesn't keep them. If you switch on LUME AI, the text of the conversation it's answering goes to the AI model that writes the reply. If you connect Google or Calendly, LUME exchanges what that connection needs. Nothing goes anywhere for an integration you haven't enabled. The [privacy policy](/privacy) lists it all.",
       },
       { h2: "Shared cloud or your own server?" },
       {
@@ -342,7 +352,7 @@ export const products: Article[] = [
       },
       { h2: "Why it matters more in India now" },
       {
-        p: "The Digital Personal Data Protection Act makes a business answerable for the personal data it holds, whoever's software it uses. Knowing exactly where your leads are, who can open them and who took a copy is a good start. There's a plain guide: [the DPDP Act and your lead data](/guides/dpdp-act-lead-data).",
+        p: "The Digital Personal Data Protection Act makes a business answerable for the personal data it holds, whichever software it uses. Knowing exactly where your leads are, who can open them and who took a copy is a good start. There's a plain guide: [the DPDP Act and your lead data](/guides/dpdp-act-lead-data).",
       },
     ],
     faq: [
@@ -356,7 +366,7 @@ export const products: Article[] = [
       ],
       [
         "Is my data used to train AI?",
-        "LUME doesn't train anything on your leads. When LUME AI is on, conversations are sent to an AI provider's business service only to write the reply.",
+        "LUME doesn't train anything on your leads. When LUME AI is on, conversations go to an AI provider's business service only for the LUME AI features you use, such as writing a reply or suggesting the next step.",
       ],
       [
         "What if I stop using LUME?",

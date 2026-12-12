@@ -457,6 +457,7 @@ export const guides: Article[] = [
             ["Broadcast lists", "Switched off in the app"],
             ["Disappearing and view-once messages, live location", "Switched off in one-to-one chats"],
             ["Linked devices", "Unlinked when you connect. Link them again afterwards"],
+            ["WhatsApp for Windows", "Stops working with the number. WhatsApp Web carries on"],
             ["Sending speed", "Fixed at 20 messages a second, far more than a small team needs"],
           ],
           note: "From [Meta's developer documentation](https://developers.facebook.com/docs/whatsapp/embedded-signup/custom-flows/onboarding-business-app-users), read on 13 December 2026. Meta changes these details from time to time.",

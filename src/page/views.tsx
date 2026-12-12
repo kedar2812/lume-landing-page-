@@ -196,7 +196,7 @@ export function VersusView({ page: p }: { page: Versus }) {
       </section>
       <section className={s.band} aria-labelledby="lume-h">
         <div className="wrap">
-          <Scrub id="lume-h" className={s.h2} text="Where LUME is." />
+          <Scrub id="lume-h" className={s.h2} text="Where LUME is the better choice." />
           <ul className={s.grid3}>
             {p.lumeWins.map(([t, d], i) => (
               <Rise as="li" key={t} delay={i * 0.08}>

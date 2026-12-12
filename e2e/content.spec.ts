@@ -94,7 +94,7 @@ test("a use case tells its conversation with the scroll, and all of it to a stil
   await expect(story.getByText("Ready for you")).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  expect(await on()).toBe(6);
+  expect(await on()).toBe(7);
 });
 
 test("the pop-up waits, asks one question, and the answer starts the form", async ({ page }) => {

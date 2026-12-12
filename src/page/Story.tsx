@@ -65,7 +65,9 @@ export function Story({ story, title }: { story: Told; title: string }) {
                 ))}
               </ol>
             </div>
-            <p className={s.example}>An example conversation, with a made-up name.</p>
+            <p className={s.example}>
+              An example, with a made-up name. LUME AI talks to the leads a person hands it.
+            </p>
           </div>
 
           <div className={`${u.window} ${s.phone}`}>

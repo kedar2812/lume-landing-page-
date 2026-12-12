@@ -13,7 +13,10 @@ export function pageMeta(p: Listed, article = false): Metadata {
   return {
     title: p.title,
     description: p.description,
-    alternates: { canonical: p.path },
+    alternates: {
+      canonical: p.path,
+      ...(p.path.startsWith("/guides") ? { types: { "application/rss+xml": "/guides/feed.xml" } } : {}),
+    },
     openGraph: {
       type: article ? "article" : "website",
       siteName: "LUME",

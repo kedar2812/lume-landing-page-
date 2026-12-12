@@ -25,8 +25,8 @@ const remember = () => {
 
 /**
  * The site's one pop-up: a small card in the corner that asks the demo form's first question. Tapping an answer is
- * the form's first step done, and takes you to its second. It never covers the page, and once closed it stays
- * away for two weeks (nudge.ts has the rules).
+ * the form's first step done, and takes you to its second. It never covers the page, never shows on a phone, and
+ * once asked it stays away for two weeks (nudge.ts has the rules).
  */
 export function QuickQuestion() {
   const [open, setOpen] = useState(false);
@@ -57,18 +57,25 @@ export function QuickQuestion() {
         closedAt: closedAt(),
         formTouched: touched,
         formInView: inView.current,
+        small: window.matchMedia("(max-width: 820px), (max-height: 560px)").matches,
         cookieCardOpen:
           getConsent() === null && !!document.querySelector('[aria-label="Cookie choices"][role="region"]'),
       });
       if (!ok) return;
       done.current = true;
+      // Asked is asked: ignoring it counts as an answer, so it never follows anyone from page to page.
+      remember();
       setOpen(true);
       track("popup", { path: location.pathname, name: leaving ? "shown on leaving" : "shown" });
     };
     const out = (e: MouseEvent) => {
       if (!e.relatedTarget && e.clientY <= 0 && window.matchMedia("(pointer: fine)").matches) ask(true);
     };
-    const start = () => (touched = true);
+    // Someone who has begun the form has said more than the pop-up could ask.
+    const start = () => {
+      touched = true;
+      remember();
+    };
     const timer = window.setInterval(() => ask(false), 2000);
     document.addEventListener("mouseout", out);
     window.addEventListener(FORM_TOUCHED, start);

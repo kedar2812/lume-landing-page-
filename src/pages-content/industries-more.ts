@@ -34,7 +34,8 @@ export const moreIndustries: Industry[] = [
       initials: "JM",
       from: "Website form, furniture showroom",
       beats: [
-        { from: "lead", at: "3:15 pm", text: "Can you run ads for our showroom? What do you charge?" },
+        { from: "lead", at: "3:02 pm", text: "Can you run ads for our showroom? What do you charge?" },
+        { from: "note", at: "3:15 pm", text: "The week's website leads, handed to LUME AI" },
         {
           from: "ai",
           at: "3:16 pm",
@@ -59,8 +60,8 @@ export const moreIndustries: Industry[] = [
       ],
       states: [
         { from: 0, pill: "New", line: "From your website form" },
-        { from: 2, pill: "Talking", line: "Spends ₹80,000 a month" },
-        { from: 5, pill: "Ready for you", line: "Call tomorrow, 4:30 pm" },
+        { from: 3, pill: "Talking", line: "Spends ₹80,000 a month" },
+        { from: 6, pill: "Ready for you", line: "Call tomorrow, 4:30 pm" },
       ],
     },
     today: [
@@ -84,7 +85,7 @@ export const moreIndustries: Industry[] = [
       ],
       [
         "The slow part, fixed",
-        "If a client's team takes a day to reply, LUME AI can take the first message inside their rules, and your campaign stops paying for silence.",
+        "If a client's team takes a day to reply, they can hand each day's leads to LUME AI, which writes to them inside the client's rules. Your campaign stops paying for silence.",
       ],
     ],
     fit: [
@@ -152,7 +153,8 @@ export const moreIndustries: Industry[] = [
       initials: "VN",
       from: "WhatsApp, family trip",
       beats: [
-        { from: "lead", at: "10:05 am", text: "Bali for 4 in January, what would it cost?" },
+        { from: "lead", at: "9:52 am", text: "Bali for 4 in January, what would it cost?" },
+        { from: "note", at: "10:05 am", text: "Added as a lead and handed to LUME AI" },
         {
           from: "ai",
           at: "10:06 am",
@@ -177,9 +179,9 @@ export const moreIndustries: Industry[] = [
       ],
       states: [
         { from: 0, pill: "New", line: "Bali, 4 people, January" },
-        { from: 1, pill: "Talking", line: "Starting price from your list" },
-        { from: 3, pill: "Needs you", line: "Wants something made to order" },
-        { from: 5, pill: "Ready for you", line: "Likes the second villa" },
+        { from: 2, pill: "Talking", line: "Starting price from your list" },
+        { from: 4, pill: "Needs you", line: "Wants something made to order" },
+        { from: 6, pill: "Ready for you", line: "Likes the second villa" },
       ],
     },
     today: [
@@ -191,7 +193,7 @@ export const moreIndustries: Industry[] = [
     how: [
       [
         "The six questions, asked once",
-        "LUME AI collects dates, travellers and budget in the chat and saves them on the lead. Your planner starts with the answer, not the form.",
+        "For the enquiries you hand it, LUME AI collects dates, travellers and budget in the chat and saves them on the lead. Your planner starts with the answer, not the form.",
       ],
       [
         "Package prices from your list",
@@ -249,7 +251,7 @@ export const moreIndustries: Industry[] = [
     description:
       "For gyms, yoga, dance and martial arts studios: every trial enquiry from WhatsApp, Instagram and the front desk in one list, followed up until they join.",
     h1: "The trial was free. Forgetting to follow up wasn't.",
-    lede: "Most people who ask about a membership mean it that day. LUME gets them an answer, books the trial, and makes sure somebody writes the morning after.",
+    lede: "Most people who ask about a membership mean it that day. LUME helps you answer that evening, keeps track of who's coming for a trial, and reminds somebody to write the morning after.",
     updated: UPDATED,
     first: "Do you have evening yoga? Can I try one class?",
     pains: [
@@ -271,25 +273,26 @@ export const moreIndustries: Industry[] = [
       initials: "AS",
       from: "WhatsApp, evening yoga",
       beats: [
-        { from: "lead", at: "6:38 pm", text: "Do you have evening yoga? Can I try one class?" },
+        { from: "lead", at: "6:25 pm", text: "Do you have evening yoga? Can I try one class?" },
+        { from: "note", at: "6:38 pm", text: "The evening's trial enquiries, handed to LUME AI" },
         {
           from: "ai",
           at: "6:39 pm",
-          text: "Yes, 7 pm on Monday, Wednesday and Friday, and the first class is free. Shall I save you a place tomorrow?",
+          text: "Yes, 7 pm on Monday, Wednesday and Friday, and the first class is free. Which evening would suit you?",
         },
-        { from: "lead", at: "6:41 pm", text: "Yes! What are the monthly charges after that" },
+        { from: "lead", at: "6:41 pm", text: "Wednesday! What are the monthly charges after that" },
         {
           from: "ai",
           at: "6:42 pm",
-          text: "Evening yoga is ₹2,800 a month, or ₹7,500 for three. You're down for tomorrow at 7 pm. Bring a bottle of water, mats are here.",
+          text: "Evening yoga is ₹2,800 a month, or ₹7,500 for three. For Wednesday, bring a bottle of water. Mats are here.",
         },
         { from: "note", at: "Thursday, 10 am", text: "Follow-up due: how was Wednesday's class?" },
         { from: "lead", at: "Thursday, 10:20 am", text: "Loved it. I'll take the three months" },
       ],
       states: [
         { from: 0, pill: "New", line: "Evening yoga" },
-        { from: 1, pill: "Talking", line: "Trial class tomorrow, 7 pm" },
-        { from: 5, pill: "Ready for you", line: "Wants the 3-month plan" },
+        { from: 2, pill: "Talking", line: "Wants Wednesday's 7 pm class" },
+        { from: 6, pill: "Ready for you", line: "Wants the 3-month plan" },
       ],
     },
     today: [
@@ -300,8 +303,8 @@ export const moreIndustries: Industry[] = [
     ],
     how: [
       [
-        "Trials booked while the desk is busy",
-        "LUME AI answers timings and charges from your list and offers the trial slots you've opened.",
+        "Questions answered while the desk is busy",
+        "Hand LUME AI the evening's enquiries. It answers timings and charges from your list and finds out which day suits them, so the desk only adds a name.",
       ],
       [
         "The morning-after message",
@@ -328,7 +331,7 @@ export const moreIndustries: Industry[] = [
     faq: [
       [
         "Can LUME AI book a trial class?",
-        "It can offer the days and hours you've opened and put the booking on LUME's calendar. It won't offer a time you haven't given it.",
+        "It books one-to-one visits and calls, in the hours you've opened. For a group class, where many people share one time, it finds out which day they want and your desk adds the name.",
       ],
       [
         "Can I add walk-ins as well?",
@@ -416,7 +419,7 @@ export const moreIndustries: Industry[] = [
       ],
       [
         "A reply while your hands are full",
-        "LUME AI can answer services, prices and opening hours from your list. A question about a date you haven't opened waits for you.",
+        "Hand LUME AI the enquiries you can't get to, and it answers services, prices and opening hours from your list. A question about a date you haven't opened waits for you.",
       ],
       [
         "Every step has a date",
@@ -447,11 +450,11 @@ export const moreIndustries: Industry[] = [
       ],
       [
         "Can LUME bring in enquiries from Instagram?",
-        "Yes, through the WhatsApp link on your profile, a form, or a Google Sheet that your message tool fills. Each lead keeps where it came from.",
+        "Yes, through the WhatsApp link on your profile, a form, or a Google Sheet that your message tool fills. Forms and sheets bring the source with them, and for someone who writes on WhatsApp you pick it as you add them.",
       ],
       [
         "Will clients know they're talking to AI?",
-        "If someone asks, LUME AI says so or hands the chat to you. And the moment you type, it steps back and the conversation is yours.",
+        "If someone asks, LUME AI says so or hands the chat to you. And the moment you reply, it steps back and the conversation is yours.",
       ],
     ],
     related: [
@@ -492,14 +495,19 @@ export const moreIndustries: Industry[] = [
       initials: "AT",
       from: "Website form, reception",
       beats: [
-        { from: "lead", at: "12:18 pm", text: "Is your lawn free on 22 November? Around 400 guests" },
+        { from: "lead", at: "12:05 pm", text: "Is your lawn free on 22 November? Around 400 guests" },
+        { from: "note", at: "12:18 pm", text: "New website enquiries, handed to LUME AI" },
         {
           from: "ai",
           at: "12:19 pm",
-          text: "Thank you, Arjun. The lawn takes up to 600 guests, and evening events start at ₹4,50,000. I'm asking the events team to check the 22nd. Will you need catering as well?",
+          text: "Thank you, Arjun. The lawn takes up to 600 guests, and evening events start at ₹4,50,000. Will you need catering as well?",
         },
-        { from: "note", at: "12:19 pm", text: "Date check passed to the events desk" },
-        { from: "lead", at: "12:24 pm", text: "Yes, veg only. Is a visit possible this weekend?" },
+        {
+          from: "lead",
+          at: "12:24 pm",
+          text: "Yes, veg only. So is the 22nd free? Would love to see the place",
+        },
+        { from: "note", at: "12:24 pm", text: "Only a person can promise a date: passed to the events desk" },
         {
           from: "team",
           at: "12:52 pm",
@@ -509,9 +517,9 @@ export const moreIndustries: Industry[] = [
       ],
       states: [
         { from: 0, pill: "New", line: "22 November, 400 guests" },
-        { from: 1, pill: "Talking", line: "Starting price from your list" },
-        { from: 2, pill: "Needs you", line: "A date only you can confirm" },
-        { from: 5, pill: "Ready for you", line: "Venue visit on Sunday, 5 pm" },
+        { from: 2, pill: "Talking", line: "Starting price from your list" },
+        { from: 4, pill: "Needs you", line: "A date only you can confirm" },
+        { from: 6, pill: "Ready for you", line: "Venue visit on Sunday, 5 pm" },
       ],
     },
     today: [
@@ -527,7 +535,7 @@ export const moreIndustries: Industry[] = [
       ],
       [
         "The details, collected politely",
-        "LUME AI asks for the date, the headcount and the kind of event, and shares your starting price. Dates stay with your team.",
+        "For the enquiries you hand it, LUME AI asks for the headcount and the kind of event, and shares your starting price. Dates stay with your team.",
       ],
       [
         "Photos, menus and films to hand",

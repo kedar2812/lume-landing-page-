@@ -16,7 +16,7 @@ export const industries: Industry[] = [
     description:
       "Skin, hair, dental and wellness clinics: every WhatsApp, Instagram and website enquiry in one list, answered within your rules and booked for a consultation.",
     h1: "Every patient enquiry answered, and the medical ones left to you.",
-    lede: "LUME puts every enquiry your clinic gets into one list, with the next follow-up on the right person's screen. LUME AI can answer fees and timings on WhatsApp and book the consultation. A question about someone's health goes straight to your team.",
+    lede: "LUME puts every enquiry your clinic gets into one list, with the next follow-up on the right person's screen. Hand the leads you choose to LUME AI, and it answers fees and timings on WhatsApp and books the consultation. Questions about someone's health are left to your team.",
     updated: UPDATED,
     first: "Hi, how much is laser hair removal for full arms?",
     pains: [
@@ -38,7 +38,8 @@ export const industries: Industry[] = [
       initials: "NM",
       from: "Instagram ad, skin clinic",
       beats: [
-        { from: "lead", at: "7:42 pm", text: "Hi, how much is laser hair removal for full arms?" },
+        { from: "lead", at: "7:31 pm", text: "Hi, how much is laser hair removal for full arms?" },
+        { from: "note", at: "7:42 pm", text: "The front desk adds Nisha and hands the chat to LUME AI" },
         {
           from: "ai",
           at: "7:43 pm",
@@ -55,9 +56,9 @@ export const industries: Industry[] = [
       ],
       states: [
         { from: 0, pill: "New", line: "Came from your Instagram ad" },
-        { from: 1, pill: "Talking", line: "Fee taken from your price list" },
-        { from: 3, pill: "Needs you", line: "A health question goes to a person" },
-        { from: 5, pill: "Ready for you", line: "Consultation on Friday, 6:30 pm" },
+        { from: 2, pill: "Talking", line: "Fee taken from your price list" },
+        { from: 4, pill: "Needs you", line: "A health question goes to a person" },
+        { from: 6, pill: "Ready for you", line: "Consultation on Friday, 6:30 pm" },
       ],
     },
     today: [
@@ -77,16 +78,16 @@ export const industries: Industry[] = [
         "WhatsApp, the website form, your ad leads in a Google Sheet, a walk-in typed at the desk. Each person is there once, with where they came from.",
       ],
       [
-        "Fees and timings, without the front desk",
-        "LUME AI quotes only from the price list you give it and offers only the consultation hours you set. It writes in the language the patient wrote in.",
+        "Fees and timings, off the front desk",
+        "Pick the enquiries and LUME AI talks to them, quoting only from your price list and offering only the consultation hours you set. It writes in the language the patient wrote in.",
       ],
       [
         "Health questions stop at a person",
-        "Medication, pregnancy, a past surgery, a photo of a rash: LUME AI doesn't answer. The chat moves to your team with everything said so far.",
+        "Medication, pregnancy, a past surgery, a photo of a rash: LUME AI is told to leave these to you. The chat moves to your team with everything said so far.",
       ],
       [
         "The six-session patient isn't forgotten",
-        "Every enquiry carries its next follow-up and a name beside it. What's late sits at the top of that person's Today.",
+        "Give an enquiry its next follow-up and a name, and it comes back on the day. What's late sits at the top of that person's Today.",
       ],
     ],
     fit: [
@@ -101,7 +102,7 @@ export const industries: Industry[] = [
     faq: [
       [
         "Will LUME AI give medical advice to a patient?",
-        "No. A question about someone's own health, medication or treatment is never answered by LUME AI. The conversation goes to your team, marked Needs you, with the chat ready to pick up.",
+        "No. LUME AI is told to leave questions about someone's own health, medication or treatment to a person. The conversation goes to your team, marked Needs you, with the chat ready to pick up.",
       ],
       [
         "Where is patient enquiry data kept?",
@@ -132,7 +133,7 @@ export const industries: Industry[] = [
     description:
       "Admission enquiries for coaching classes and training institutes: parents and students from WhatsApp, forms and fairs in one list, followed up until they enrol.",
     h1: "From “what are the fees?” to a seat in the batch.",
-    lede: "Admission season brings hundreds of enquiries in a few weeks, and most need three or four messages before anyone enrols. LUME keeps every parent and student in one list, gives each counsellor their own day, and lets LUME AI answer fees, dates and batch timings.",
+    lede: "Admission season brings hundreds of enquiries in a few weeks, and most need three or four messages before anyone enrols. LUME keeps every parent and student in one list, gives each counsellor their own day, and lets LUME AI answer fees, dates and batch timings for the enquiries you hand it.",
     updated: UPDATED,
     first: "What are the fees for the NEET weekend batch?",
     pains: [
@@ -156,9 +157,10 @@ export const industries: Industry[] = [
       beats: [
         {
           from: "lead",
-          at: "9:12 pm",
+          at: "9:02 pm",
           text: "What are the fees for the NEET weekend batch? My son is in 11th.",
         },
+        { from: "note", at: "9:12 pm", text: "Tonight's new enquiries, handed to LUME AI in one go" },
         {
           from: "ai",
           at: "9:13 pm",
@@ -168,15 +170,15 @@ export const industries: Industry[] = [
         {
           from: "ai",
           at: "9:17 pm",
-          text: "Yes, he can sit in this Saturday at 9 am. Shall I put his name down?",
+          text: "Yes, demo classes are on Saturday at 9 am. Would this Saturday suit him?",
         },
-        { from: "lead", at: "9:18 pm", text: "Yes please. His name is Atharva." },
+        { from: "lead", at: "9:18 pm", text: "Yes, this Saturday. His name is Atharva." },
         { from: "note", at: "Sunday, 10 am", text: "Follow-up due: ask how Saturday's class went" },
       ],
       states: [
         { from: 0, pill: "New", line: "NEET weekend, class 11" },
-        { from: 1, pill: "Talking", line: "Fee and timings from your list" },
-        { from: 4, pill: "Ready for you", line: "Wants Saturday's demo class" },
+        { from: 2, pill: "Talking", line: "Fee and timings from your list" },
+        { from: 5, pill: "Ready for you", line: "Wants Saturday's demo class" },
       ],
     },
     today: [
@@ -251,7 +253,7 @@ export const industries: Industry[] = [
     description:
       "For online coaches, nutritionists and trainers who sell programmes on WhatsApp: every DM and form lead in one list, qualified, followed up and booked for a call.",
     h1: "Your programme sells in the follow-up, not the first message.",
-    lede: "People rarely join a programme the day they ask about it. LUME keeps everyone who asked, tells your team who to write to today, and lets LUME AI answer the first questions and book the call into the right calendar.",
+    lede: "People rarely join a programme the day they ask about it. LUME keeps everyone who asked, tells your team who to write to today, and lets LUME AI answer the questions and book the call for the leads you hand it.",
     updated: UPDATED,
     first: "I saw your reel. How does the 12-week plan work?",
     pains: [
@@ -273,7 +275,8 @@ export const industries: Industry[] = [
       initials: "RO",
       from: "WhatsApp link in bio",
       beats: [
-        { from: "lead", at: "1:04 pm", text: "I saw your reel. How does the 12-week plan work?" },
+        { from: "lead", at: "12:49 pm", text: "I saw your reel. How does the 12-week plan work?" },
+        { from: "note", at: "1:04 pm", text: "Everyone from today's reel, handed to LUME AI" },
         {
           from: "ai",
           at: "1:05 pm",
@@ -290,8 +293,8 @@ export const industries: Industry[] = [
       ],
       states: [
         { from: 0, pill: "New", line: "From the link in your bio" },
-        { from: 1, pill: "Talking", line: "Goal noted: a wedding" },
-        { from: 5, pill: "Ready for you", line: "Call on Thursday, 5 pm" },
+        { from: 2, pill: "Talking", line: "Goal noted: a wedding" },
+        { from: 6, pill: "Ready for you", line: "Call on Thursday, 5 pm" },
       ],
     },
     today: [
@@ -307,7 +310,7 @@ export const industries: Industry[] = [
       ],
       [
         "Questions answered while you coach",
-        "LUME AI explains the programme in your words, quotes your price, and asks the one or two things you'd ask yourself.",
+        "Hand LUME AI the day's leads. It explains the programme in your words, quotes your price, and asks the one or two things you'd ask yourself.",
       ],
       [
         "Calls in the right calendar",
@@ -330,7 +333,7 @@ export const industries: Industry[] = [
     faq: [
       [
         "Can LUME AI talk about my client's health or diet?",
-        "No. A question about someone's own condition, medication or pregnancy goes to you or your team. LUME AI explains the programme, the price and the next step.",
+        "No. It's told to leave questions about someone's own condition, medication or pregnancy to you or your team. LUME AI explains the programme, the price and the next step.",
       ],
       [
         "Do I have to stop using the WhatsApp Business app?",
@@ -361,7 +364,7 @@ export const industries: Industry[] = [
     description:
       "For channel partners, brokers and developers' sales teams: portal, ad and walk-in leads in one list, site visits booked on WhatsApp and every buyer followed up.",
     h1: "The buyer asked five brokers. Be the one who answered.",
-    lede: "A property lead has usually messaged several people by the time you see it. LUME brings portal, ad and referral leads into one list, gives each one to somebody, and lets LUME AI send the first answer and offer a site visit.",
+    lede: "A property lead has usually messaged several people by the time you see it. LUME brings portal, ad and referral leads into one list, gives each one to somebody, and lets LUME AI write to the ones you choose, answer, and arrange the visit.",
     updated: UPDATED,
     first: "Is the 2 BHK in Baner still available?",
     pains: [
@@ -383,7 +386,8 @@ export const industries: Industry[] = [
       initials: "SW",
       from: "Property portal, 2 BHK",
       beats: [
-        { from: "lead", at: "8:26 am", text: "Is the 2 BHK in Baner still available?" },
+        { from: "lead", at: "8:14 am", text: "Is the 2 BHK in Baner still available?" },
+        { from: "note", at: "8:26 am", text: "This morning's portal leads, handed to LUME AI" },
         {
           from: "ai",
           at: "8:27 am",
@@ -400,9 +404,9 @@ export const industries: Industry[] = [
       ],
       states: [
         { from: 0, pill: "New", line: "2 BHK, Baner, from the portal" },
-        { from: 1, pill: "Talking", line: "Price from your own list" },
-        { from: 3, pill: "Needs you", line: "Asked for a price you didn't set" },
-        { from: 5, pill: "Ready for you", line: "Site visit on Saturday, 11 am" },
+        { from: 2, pill: "Talking", line: "Price from your own list" },
+        { from: 4, pill: "Needs you", line: "Asked for a price you didn't set" },
+        { from: 6, pill: "Ready for you", line: "Site visit on Saturday, 11 am" },
       ],
     },
     today: [
@@ -499,7 +503,8 @@ export const industries: Industry[] = [
       initials: "DR",
       from: "Instagram profile, 3 BHK",
       beats: [
-        { from: "lead", at: "11:20 am", text: "Do you take up 3 BHK projects in Thane?" },
+        { from: "lead", at: "11:08 am", text: "Do you take up 3 BHK projects in Thane?" },
+        { from: "note", at: "11:20 am", text: "Added as a lead and handed to LUME AI" },
         {
           from: "ai",
           at: "11:21 am",
@@ -513,7 +518,7 @@ export const industries: Industry[] = [
         {
           from: "ai",
           at: "11:27 am",
-          text: "Thank you, that helps. The first meeting is at the studio or on a call, and it's the best place to talk about what 18 lakh covers. Tuesday at 4 pm or Wednesday at 11 am?",
+          text: "Thank you, that helps. The first meeting is at the studio or on a call, and it's the best place to talk about what that budget covers. Tuesday at 4 pm or Wednesday at 11 am?",
         },
         { from: "lead", at: "11:30 am", text: "Wednesday at the studio" },
         {
@@ -524,8 +529,8 @@ export const industries: Industry[] = [
       ],
       states: [
         { from: 0, pill: "New", line: "From your Instagram profile" },
-        { from: 2, pill: "Talking", line: "1,150 sq ft, March, ₹18 lakh" },
-        { from: 5, pill: "Ready for you", line: "Studio meeting, Wednesday" },
+        { from: 3, pill: "Talking", line: "1,150 sq ft, March, ₹18 lakh" },
+        { from: 6, pill: "Ready for you", line: "Studio meeting, Wednesday" },
       ],
     },
     today: [
@@ -537,7 +542,7 @@ export const industries: Industry[] = [
     how: [
       [
         "The brief, before the first meeting",
-        "LUME AI asks for the size, the city, the date and the budget in a normal conversation. You walk in knowing which project this is.",
+        "For the enquiries you hand it, LUME AI asks for the size, the city, the date and the budget in a normal conversation. You walk in knowing which project this is.",
       ],
       [
         "Your fields, your stages",
@@ -568,7 +573,7 @@ export const industries: Industry[] = [
       ],
       [
         "Can I see which Instagram post brought a project?",
-        "You can see the source of every lead and how many reached each stage. If the link or form on a post has its own tag, that comes through too.",
+        "A lead from a form or a sheet carries its source with it, down to the campaign if your form records one. For someone who writes on WhatsApp, you pick the source as you add them. Then you can see how many from each became customers.",
       ],
       [
         "Can my site supervisor use LUME on a phone?",

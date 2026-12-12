@@ -8,6 +8,6 @@ export const contentType = "image/png";
 export default function Image() {
   return ogImage({
     title: "Every lead answered while it's still warm.",
-    line: "Lead management with WhatsApp built in. LUME AI replies within your rules and books the call.",
+    line: "Lead management with WhatsApp built in. LUME AI talks to the leads you choose and books the call.",
   });
 }

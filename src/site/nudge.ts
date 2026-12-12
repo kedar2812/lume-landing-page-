@@ -16,10 +16,12 @@ export type NudgeState = {
   formTouched: boolean;
   formInView: boolean;
   cookieCardOpen: boolean;
+  /** A phone-sized window. */
+  small: boolean;
 };
 
 export function shouldAsk(s: NudgeState): boolean {
-  if (s.formTouched || s.formInView || s.cookieCardOpen) return false;
+  if (s.small || s.formTouched || s.formInView || s.cookieCardOpen) return false;
   if (s.closedAt !== null && s.now - s.closedAt < QUIET_MS) return false;
   const here = s.now - s.openedAt;
   return (s.leaving && here >= 15_000) || (here >= 45_000 && s.depth >= 0.35);

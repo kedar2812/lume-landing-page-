@@ -11,6 +11,7 @@ const calm: NudgeState = {
   formTouched: false,
   formInView: false,
   cookieCardOpen: false,
+  small: false,
 };
 
 describe("shouldAsk", () => {
@@ -27,6 +28,9 @@ describe("shouldAsk", () => {
   it("leaves alone anyone who closed it in the last two weeks", () => {
     expect(shouldAsk({ ...calm, closedAt: calm.now - QUIET_MS + 1 })).toBe(false);
     expect(shouldAsk({ ...calm, closedAt: calm.now - QUIET_MS - 1 })).toBe(true);
+  });
+  it("never shows on a phone, where it would cover the page and the bar already does its job", () => {
+    expect(shouldAsk({ ...calm, small: true })).toBe(false);
   });
   it("never interrupts the form, or sits on the cookie card", () => {
     expect(shouldAsk({ ...calm, formTouched: true })).toBe(false);

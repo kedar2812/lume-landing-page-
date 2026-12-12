@@ -69,7 +69,7 @@ export const moreGuides: Article[] = [
           "**One person, under 20 new chats a month:** stay on the app.",
           "**Two or three people in one room:** the app with linked devices, and [a few good habits](/guides/whatsapp-business-multiple-users).",
           "**People in different places, or anyone asking “who replied to this?”:** it's time for a tool on the API.",
-          "**You want replies at night, or AI to take the first questions:** you need the API.",
+          "**You want AI to talk to some of your leads:** you need the API.",
           "**You can't give up WhatsApp on your phone:** use both, with [coexistence](/guides/whatsapp-coexistence).",
         ],
       },
@@ -146,7 +146,7 @@ export const moreGuides: Article[] = [
       },
       { h2: "How far to trust it" },
       {
-        p: "It's old, it's American, and it's about phone calls to companies that filled in web forms. One of its authors ran a company selling sales software, which is worth knowing. Nobody has published the same study for a clinic in Pune answering on WhatsApp.",
+        p: "It's old, it's American, and it's about companies phoning people who had filled in a web form. One of its authors ran a company selling sales software, which is worth knowing. Nobody has published the same study for a clinic in Pune answering on WhatsApp.",
       },
       {
         p: "The direction still makes sense, and you can test it yourself: take your last 50 enquiries, split them into those answered within an hour and those answered later, and count the customers in each pile. Your own numbers beat anyone's study.",
@@ -166,7 +166,7 @@ export const moreGuides: Article[] = [
           "**Prepare five answers.** Price, timing, location, what's included, how to book. Most first messages are one of these. [Here are some to copy](/guides/whatsapp-follow-up-messages).",
           "**Answer first, finish later.** “Got it, I'll send the plan by 4” counts, if you send it by 4.",
           "**Bring every source to one place,** so nobody has to check four inboxes.",
-          "**Cover the evening.** A lot of enquiries arrive after work. Decide who looks at 9 pm, or let an assistant answer within your rules.",
+          "**Cover the evening.** A lot of enquiries arrive after work. Decide who looks at 9 pm.",
         ],
       },
       { h2: "Fast, and then what?" },
@@ -174,7 +174,7 @@ export const moreGuides: Article[] = [
         p: "Speed gets you the conversation. It doesn't finish the sale. Most people need several messages over days or weeks, and that's where enquiries are usually dropped. Reply quickly, then [set the next date before you close the chat](/guides/how-to-manage-whatsapp-leads).",
       },
       {
-        p: "In LUME, a new lead appears on the right person's Today, LUME AI can take the first reply inside your hours and rules, and you can see how long people wait on average, by source and by person. To put a number on it, try [the missed-lead calculator](/tools/missed-lead-calculator).",
+        p: "In LUME, new leads show up on Today, you can hand a batch of them to LUME AI to write to inside your hours and rules, and you can see how long people wait on average, by source and by person. To put a number on it, try [the missed-lead calculator](/tools/missed-lead-calculator).",
       },
     ],
     faq: [
@@ -221,7 +221,7 @@ export const moreGuides: Article[] = [
     description:
       "Build a lead tracker in Google Sheets in ten minutes: the 11 columns that matter, formulas that show who's late, colours for today, and when to move on.",
     h1: "A lead tracker in Google Sheets that really gets used",
-    lede: "Most lead sheets die in three weeks because they have 25 columns and no reminder. This one has eleven, and tells you each morning who to write to.",
+    lede: "Many lead sheets are abandoned because they have 25 columns and no reminder. This one has eleven, and tells you each morning who to write to.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [
@@ -237,7 +237,7 @@ export const moreGuides: Article[] = [
           rows: [
             ["A", "Added on", "The day they first wrote"],
             ["B", "Name", "As they gave it"],
-            ["C", "Phone", "With the country code, as text: '+919812345678"],
+            ["C", "Phone", "With the country code, as plain text"],
             ["D", "Source", "Pick from a list: Instagram, Website, Referral, Ad, Walk-in"],
             ["E", "Wants", "In their words, one line"],
             ["F", "Stage", "Pick from a list: New, Talking, Price sent, Visit booked, Won, Lost"],
@@ -257,14 +257,14 @@ export const moreGuides: Article[] = [
         messages: [
           {
             when: "K2: what to do with this lead",
-            text: '=IF(B2="","",IF(OR(F2="Won",F2="Lost"),"Closed",IF(I2="","SET A DATE",IF(I2<TODAY(),"LATE by "&(TODAY()-I2)&" days",IF(I2=TODAY(),"TODAY","in "&(I2-TODAY())&" days")))))',
+            text: '=IF(B2="","",IF(OR(F2="Won",F2="Lost"),"Closed",IF(I2="","SET A DATE",IF(I2<TODAY(),"LATE, days: "&(TODAY()-I2),IF(I2=TODAY(),"TODAY","Days to go: "&(I2-TODAY()))))))',
           },
           {
-            when: "How many are late right now",
+            when: "In a spare cell: how many are late right now",
             text: '=COUNTIFS(I2:I,"<"&TODAY(),I2:I,"<>",F2:F,"<>Won",F2:F,"<>Lost")',
           },
           {
-            when: "Customers by source (change the word)",
+            when: "In a spare cell: customers by source (change the word)",
             text: '=COUNTIFS(D2:D,"Instagram",F2:F,"Won")&" of "&COUNTIF(D2:D,"Instagram")',
           },
         ],
@@ -310,7 +310,7 @@ export const moreGuides: Article[] = [
       ],
       [
         "How many leads can a Google Sheet hold?",
-        "Google's limit is [20 million cells](https://support.google.com/drive/answer/37603), far more than you'll need. People give up on a lead sheet long before that, at around 200 open leads.",
+        "Google's limit is [20 million cells](https://support.google.com/drive/answer/37603), far more than you'll need. A lead sheet gets hard to work from long before that.",
       ],
     ],
     related: [
@@ -389,7 +389,7 @@ export const moreGuides: Article[] = [
       { h2: "A one-afternoon checklist" },
       {
         ol: [
-          "**List every place leads live.** Sheets, phones, inboxes, tools, notebooks. Most people find six.",
+          "**List every place leads live.** Sheets, phones, inboxes, tools, notebooks. There are usually more than you think.",
           "**Remove access** for anyone who's left, and change links that are open to everyone.",
           "**Add one line to your forms:** “Your number is used only to answer this enquiry.” Then keep to it.",
           "**Honour stop.** Choose how you'll mark it, and make sure nobody messages that person again.",

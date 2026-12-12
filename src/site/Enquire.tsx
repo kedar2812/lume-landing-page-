@@ -82,7 +82,10 @@ export function Enquire({
       touched.current = true;
       setDir(1);
       setAt((was) => Math.max(was, 1));
-      document.getElementById("demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("demo")?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
     };
     window.addEventListener(DEMO_START, begin);
     return () => window.removeEventListener(DEMO_START, begin);
@@ -147,7 +150,11 @@ export function Enquire({
         touched.current = true;
         return setState("sent");
       }
-      if (body.whatsapp) return go(body.whatsapp);
+      if (body.whatsapp) {
+        // Back from WhatsApp, the button must work again.
+        setState("idle");
+        return go(body.whatsapp);
+      }
       setErrors(body.errors ?? { form: "That didn’t go through. Try again, or message LUME on WhatsApp." });
     } catch {
       track("form_submit", { path: location.pathname, name: "network" });

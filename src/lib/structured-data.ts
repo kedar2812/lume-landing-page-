@@ -9,7 +9,7 @@ const ORG = {
   logo: `${SITE}/lume-mark.png`,
   email: "hello@lumecrm.in",
   description:
-    "LUME is lead management software with WhatsApp built in: every lead in one list, LUME AI replying on WhatsApp inside the rules a business sets, calls booked on its calendar, on the business's own server.",
+    "LUME is lead management software with WhatsApp built in: every lead in one list, LUME AI talking on WhatsApp to the leads a business chooses, inside its rules, calls booked on its calendar, on the business's own server.",
   founder: { "@type": "Person", name: "Kedar Uttam Gurav" },
   areaServed: ["IN", "AE"],
 };
@@ -45,7 +45,7 @@ export function homeData(): Record<string, unknown>[] {
       applicationSubCategory: "Lead management software",
       operatingSystem: "Web",
       description:
-        "Lead management for sales teams: leads from every source in one list, the next follow-up on the right person's Today, WhatsApp Business inside LUME, LUME AI replies within your rules, calls booked on your calendar, analytics in plain words, on the business's own server.",
+        "Lead management for sales teams: leads from every source in one list, the next follow-up on the right person's Today, WhatsApp Business inside LUME, LUME AI for the leads you hand it, within your rules, calls booked on your calendar, analytics in plain words, on the business's own server.",
       image: `${SITE}/opengraph-image`,
       publisher: { "@id": `${SITE}/#organization`, "@type": "Organization", name: "LUME" },
     },
