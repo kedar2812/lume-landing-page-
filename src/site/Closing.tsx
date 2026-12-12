@@ -112,7 +112,13 @@ export function Footer() {
           ))}
         </nav>
         <Lift className={s.word}>
-          <Image src="/lume-mark.png" alt="" width={2309} height={2485} />
+          <Image
+            src="/lume-mark.png"
+            alt=""
+            width={2309}
+            height={2485}
+            sizes="(max-width: 900px) 25vw, 300px"
+          />
           LUME
         </Lift>
         <p className={s.copy}>© 2026 LUME. Kedar Uttam Gurav.</p>

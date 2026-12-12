@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { COUNTRIES, DIAL, flagOf } from "@/lib/countries";
-import { NEEDS, TEAM_SIZES } from "@/lib/enquiry";
+import { NEEDS, TEAM_SIZES } from "@/lib/enquiry-fields";
 import { track, visitId } from "@/analytics/client";
 import { Rise, Scrub } from "@/motion/scroll";
 import { DEMO_START, FORM_TOUCHED } from "./nudge";

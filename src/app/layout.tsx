@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   applicationName: "LUME",
   keywords: ["lead management software", "WhatsApp CRM", "WhatsApp lead management", "LUME AI", "CRM India"],
-  icons: { icon: "/lume-mark.png", apple: "/lume-mark.png" },
   openGraph: {
     type: "website",
     siteName: "LUME",

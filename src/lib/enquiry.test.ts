@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { emailOk } from "./enquiry-fields";
 import { describe, expect, it } from "vitest";
 import { enquirySchema, normaliseWhatsapp, whatsappLink } from "./enquiry";
 
@@ -62,5 +64,26 @@ describe("the enquiry", () => {
     expect(text).toContain("Ananya Rao");
     expect(text).toContain("Petal & Plate Studio");
     expect(text).toContain("2–5");
+  });
+});
+
+describe("the browser's email check", () => {
+  it("says exactly what the server's does", () => {
+    for (const e of [
+      "asha@example.com",
+      "a.b+c@sub.example.co.in",
+      "o'brien@example.com",
+      "",
+      "asha",
+      "asha@",
+      "@example.com",
+      "asha@example",
+      ".asha@example.com",
+      "as..ha@example.com",
+      "asha@exa mple.com",
+      "asha@example.c",
+      `${"a".repeat(250)}@example.com`,
+    ])
+      expect(emailOk(e), e).toBe(z.email().max(254).safeParse(e).success);
   });
 });

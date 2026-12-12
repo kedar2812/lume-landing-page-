@@ -27,3 +27,20 @@ test("the privacy page names its own address and title", async ({ page }) => {
   await expect(page).toHaveTitle("Privacy policy · LUME");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://lumecrm.in/privacy");
 });
+
+test("the first visit is light: no file over 250 KB, the tab icon under 25 KB", async ({ page }) => {
+  const big: string[] = [];
+  page.on("response", async (r) => {
+    const n = (await r.body().catch(() => Buffer.alloc(0))).length;
+    // Fonts and scripts are compressed on the way; pictures aren't, and one of them once weighed 1.2 MB.
+    if (/\.(png|jpe?g|webp|svg)|\/icon|_next\/image/.test(r.url()) && n > 250_000)
+      big.push(`${r.url()} ${n}`);
+  });
+  await page.goto("/");
+  await page.waitForTimeout(1500);
+  expect(big).toEqual([]);
+  const href = await page.locator('link[rel="icon"]').first().getAttribute("href");
+  const icon = await page.request.get(href!);
+  expect(icon.headers()["content-type"]).toBe("image/png");
+  expect((await icon.body()).length).toBeLessThan(25_000);
+});

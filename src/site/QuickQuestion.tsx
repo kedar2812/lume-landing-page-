@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/analytics/client";
 import { getConsent } from "@/analytics/consent";
-import { NEEDS } from "@/lib/enquiry";
+import { NEEDS } from "@/lib/enquiry-fields";
 import { DEMO_START, FORM_TOUCHED, NUDGE_KEY, shouldAsk } from "./nudge";
 import { useFormInView } from "./useInView";
 import s from "./nudge.module.css";

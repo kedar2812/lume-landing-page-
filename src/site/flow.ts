@@ -1,6 +1,5 @@
-import { z } from "zod";
 import { DIAL } from "@/lib/countries";
-import { NEEDS, TEAM_SIZES, VOLUMES, normaliseWhatsapp } from "@/lib/enquiry";
+import { emailOk, NEEDS, TEAM_SIZES, VOLUMES, normaliseWhatsapp } from "@/lib/enquiry-fields";
 
 /**
  * Book a demo as five short steps instead of one long form: four questions answered by tapping, then who to
@@ -112,7 +111,7 @@ export function checkYou(a: Answers): YouErrors {
   if (!business) e.business = "Type your business’s name.";
   else if (business.length > 160) e.business = "That name is too long.";
   if (!normaliseWhatsapp(a.whatsapp, DIAL[a.country])) e.whatsapp = "Type your WhatsApp number.";
-  if (email && !z.email().max(254).safeParse(email).success) e.email = "That email doesn’t look right.";
+  if (email && !emailOk(email)) e.email = "That email doesn’t look right.";
   return e;
 }
 
