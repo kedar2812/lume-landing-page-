@@ -2,10 +2,15 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { logCrawl, looksLikeCrawler } from "./crawl";
 
 /**
- * Which search engines and AI crawlers read which pages (website analytics, spec 2026-12-12). Crawlers don't run
+ * www.lumecrm.in → lumecrm.in, and which search engines and AI crawlers read which pages (website analytics, spec 2026-12-12). Crawlers don't run
  * the page's script, so they're seen here, on the request. People pass straight through.
  */
 export function proxy(req: NextRequest, event: NextFetchEvent) {
+  // One address for every page (SEO foundation 2026-12-12): www goes to lumecrm.in, path and query kept.
+  if (req.nextUrl.hostname === "www.lumecrm.in") {
+    const to = new URL(req.nextUrl.pathname + req.nextUrl.search, "https://lumecrm.in");
+    return NextResponse.redirect(to, 308);
+  }
   const ua = req.headers.get("user-agent") ?? "";
   if (looksLikeCrawler(ua)) event.waitUntil(logCrawl(ua, req.nextUrl.pathname, process.env));
   return NextResponse.next();

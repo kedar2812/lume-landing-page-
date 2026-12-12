@@ -133,6 +133,7 @@ export function Hero() {
 
   const one = (
     <>
+      <p className={s.what}>Lead management with WhatsApp built in</p>
       <h1 id="hero-h" className={s.h}>
         <span className={s.line}>
           <span data-rise>Your leads are</span>
