@@ -109,6 +109,10 @@
   cursor: pointer;
   transition: transform 160ms var(--ease);
 }
+.starts button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 .starts button:active,
 .acts button:active {
   transform: scale(0.96);
@@ -157,11 +161,6 @@
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--line-2);
   padding: 6px;
-}
-.qr svg {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 .empty {
   display: grid;

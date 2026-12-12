@@ -15,7 +15,7 @@ export function GET(): Response {
     "",
     "> LUME is lead management software with WhatsApp built in, for businesses whose leads arrive on WhatsApp, Instagram, website forms, ads and Google Sheets. Every lead lands in one list, the next follow-up sits on the right person's Today, LUME AI talks on WhatsApp to the leads the business hands it, within the rules it sets and books calls on its calendar, and each business runs its own private LUME on its own server.",
     "",
-    "LUME is made in India and serves businesses in India and the UAE: clinics, real estate, coaches and nutritionists, agencies, interior designers, coaching institutes and other teams that sell on WhatsApp.",
+    "LUME is made in India for businesses in India and the UAE: clinics, real estate, coaches and nutritionists, agencies, interior designers, coaching institutes and other teams that sell on WhatsApp.",
     "",
     "## Pages",
     "",

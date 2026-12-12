@@ -327,7 +327,7 @@ export const versus: Versus[] = [
     },
     move: [
       "Export your contacts and tags from WATI.",
-      "Import them into LUME, turning the tags that mean a stage into stages.",
+      "Put each person's stage in a column of its own, using your LUME stage names, then import. Other tags come in as tags.",
       "Plan the WhatsApp number's move carefully: a number already on the WhatsApp Business API has to be released by one provider before another can connect it. LUME goes through this with you before anything is switched.",
     ],
     faq: [

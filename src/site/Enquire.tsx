@@ -62,6 +62,7 @@ export function Enquire({
   const [at, setAt] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const [errors, setErrors] = useState<YouErrors & { form?: string }>({});
+  const [filed, setFiled] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const card = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
@@ -152,6 +153,7 @@ export function Enquire({
       const body = (await r.json()) as {
         ok?: boolean;
         whatsapp?: string;
+        number?: string;
         errors?: YouErrors & { form?: string };
       };
       track("form_submit", {
@@ -160,6 +162,7 @@ export function Enquire({
       });
       if (body.ok) {
         touched.current = true;
+        setFiled(body.number ?? null);
         return setState("sent");
       }
       if (body.whatsapp) {
@@ -167,6 +170,8 @@ export function Enquire({
         setState("idle");
         return go(body.whatsapp);
       }
+      const wrong = Object.keys(body.errors ?? {})[0];
+      if (wrong) card.current?.querySelector<HTMLElement>(`[name="${wrong}"]`)?.focus();
       setErrors(body.errors ?? { form: "That didn’t go through. Try again, or message LUME on WhatsApp." });
     } catch {
       track("form_submit", { path: location.pathname, name: "network" });
@@ -249,8 +254,8 @@ export function Enquire({
                 </span>
                 <h3 data-private>Thank you, {a.name.trim().split(/\s+/)[0]}.</h3>
                 <p data-private>
-                  That’s with LUME now. A reply is coming on WhatsApp at <b>{fullNumber(a)}</b> to set up your
-                  demo.
+                  That’s with LUME now. A reply is coming on WhatsApp at <b>{filed ?? fullNumber(a)}</b> to
+                  set up your demo.
                 </p>
               </div>
             ) : (

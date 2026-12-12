@@ -33,15 +33,18 @@ export function WaLink() {
   const [message, setMessage] = useState("");
   const numberBox = useRef<HTMLInputElement>(null);
   const messageBox = useRef<HTMLTextAreaElement>(null);
+  const countryList = useRef<HTMLSelectElement>(null);
   // On a slow phone people type before this code arrives. What they typed is in the boxes: it counts.
   useEffect(() => {
     const f = requestAnimationFrame(() => {
+      if (countryList.current) setCountry(countryList.current.value);
       if (numberBox.current?.value) setNumber(numberBox.current.value);
       if (messageBox.current?.value) setMessage(messageBox.current.value);
     });
     return () => cancelAnimationFrame(f);
   }, []);
-  const link = waLinkFor(number, DIAL[country]!, message);
+  const own = message.trim() !== "" && !STARTS.some(([, text]) => text === message);
+  const link = waLinkFor(number, country, message);
   const shown = useDeferredValue(link);
   const svg = shown ? qrSvg(shown) : null;
   const wrong = left && number.trim() !== "" && !link;
@@ -69,7 +72,12 @@ export function WaLink() {
                 <span aria-hidden="true">{flagOf(country)}</span>
                 <span>+{DIAL[country]}</span>
                 <span className="sr-only">Country code</span>
-                <select value={country} onChange={(e) => setCountry(e.target.value)} autoComplete="off">
+                <select
+                  ref={countryList}
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
+                  autoComplete="off"
+                >
                   {COUNTRIES.map((c) => (
                     <option key={c.iso} value={c.iso}>
                       {c.name} (+{c.dial})
@@ -113,7 +121,8 @@ export function WaLink() {
                 <button
                   key={name}
                   type="button"
-                  onClick={() => setMessage(text)}
+                  onClick={() => own || setMessage(text)}
+                  disabled={own}
                   data-track={`Link maker: ${name}`}
                 >
                   {name}
@@ -122,7 +131,9 @@ export function WaLink() {
             </div>
           </div>
           <div className={s.out} data-ready={link ? "" : undefined}>
-            <output htmlFor={`${id}-n ${id}-m`}>{link ?? "Your link appears here"}</output>
+            <output htmlFor={`${id}-n ${id}-m`} aria-live="off">
+              {link ?? "Your link appears here"}
+            </output>
             {link && (
               <div className={s.acts}>
                 <Copy text={link} label="WhatsApp link" />
@@ -139,13 +150,18 @@ export function WaLink() {
           </div>
         </div>
 
+        {/* One short line for a screen reader, not the whole address again at every letter. */}
+        <p className="sr-only" role="status">
+          {link ? "Your link and QR code are ready." : ""}
+        </p>
         <div className={s.side}>
           {svg ? (
-            <div
+            // A picture, not markup: in an app's own browser, where saving a file does nothing, pressing it works.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               className={s.qr}
-              role="img"
-              aria-label="QR code that opens your WhatsApp link"
-              dangerouslySetInnerHTML={{ __html: svg }}
+              src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
+              alt="QR code that opens your WhatsApp link"
             />
           ) : (
             <div className={s.empty}>
@@ -167,6 +183,7 @@ export function WaLink() {
                   SVG for print
                 </button>
               </div>
+              <p className={s.hint}>Nothing saved? Press and hold the code, or take a screenshot.</p>
               {shown && dense(shown) && (
                 <p className={s.hint}>
                   A shorter message makes a simpler code, which scans from further away.

@@ -31,12 +31,12 @@ export const moreVersus: Versus[] = [
       },
       {
         what: "Pipeline of leads",
-        them: "Lead pipeline management is listed from the Advanced plan",
+        them: "Listed in the Advanced plan. Its comparison table says coming soon",
         lume: "The centre of LUME",
       },
       {
         what: "Published price",
-        them: "Billed quarterly: ₹2,999 a month for up to 3 users, ₹6,999 for 6 or ₹16,999 for 10. Extra users ₹1,200 or ₹1,500 a month on the two larger plans",
+        them: "Billed yearly: ₹2,399 a month for up to 3 users, ₹5,599 for 6 or ₹13,599 for 10. Billed quarterly: ₹2,999, ₹6,999 or ₹16,999",
         lume: "By team size, discussed on the demo",
       },
       {
@@ -91,8 +91,8 @@ export const moreVersus: Versus[] = [
       ],
     },
     move: [
-      "Export your contacts from Gallabox, with their tags and custom fields.",
-      "Import them into LUME. Tags that mean a stage become stages, and the rest stay as tags.",
+      "Export your contacts from Gallabox, and check that tags and custom fields are in the file.",
+      "Put each person's stage in a column of its own, using your LUME stage names, then import. Other tags come in as tags.",
       "Give every open lead an owner and a next date before you switch. It takes an afternoon and it's where the value is.",
       "Plan the number's move with LUME. A number on the WhatsApp Business API has to be released by one provider before another connects it.",
     ],
@@ -155,8 +155,13 @@ export const moreVersus: Versus[] = [
         lume: "By team size, discussed on the demo",
       },
       {
+        what: "Following up",
+        them: "Reminders you set on a chat, from Pro + AI",
+        lume: "A next step on the lead itself, on its owner's Today, with late ones first",
+      },
+      {
         what: "Roles and permissions",
-        them: "Listed from Pro + AI",
+        them: "Custom roles on every plan",
         lume: "Roles you define, including who can see phone numbers",
       },
       {
@@ -178,8 +183,8 @@ export const moreVersus: Versus[] = [
     ],
     lumeWins: [
       [
-        "A next step on each enquiry",
-        "Set a date and the lead returns to that person's Today, with the conversation so far and what you promised.",
+        "Follow-up is the whole day's plan",
+        "DoubleTick can remind you about a chat. LUME opens on everyone due today, whoever is late first, each with the conversation so far and what you promised.",
       ],
       [
         "You can see where sales come from",
@@ -203,7 +208,7 @@ export const moreVersus: Versus[] = [
       ],
     },
     move: [
-      "Export your contacts from DoubleTick to Excel, with tags and custom fields.",
+      "Export your contacts from DoubleTick to Excel, and check that tags and custom fields are in the file.",
       "Import the people who are still deciding into LUME. Old buyers can come later.",
       "Set an owner and a next date on each one.",
       "Keep your number where it is until you're ready. It has to be released there before LUME can connect it, and LUME plans that day with you.",

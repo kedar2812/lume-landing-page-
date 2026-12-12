@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { Scrub } from "@/motion/scroll";
 import { useReducedMotion } from "@/motion/useReducedMotion";
 import s from "./industries.module.css";
@@ -39,13 +39,25 @@ export function Industries({ cards }: { cards: Card[] }) {
   }, [still]);
 
   const held = room > 0;
+  // The keyboard moves along the cards without scrolling: bring the rail to the one it's on.
+  const follow = (e: FocusEvent<HTMLLIElement>) => {
+    const section = ref.current;
+    if (!held || !section || !e.target.matches(":focus-visible")) return;
+    const card = e.currentTarget;
+    const want = card.offsetLeft + card.offsetWidth / 2 - window.innerWidth / 2;
+    const along = Math.min(1, Math.max(0, want / room));
+    window.scrollTo({
+      top: section.offsetTop + (0.04 + along * 0.92) * (section.offsetHeight - window.innerHeight),
+    });
+  };
   return (
     <section
       ref={ref}
       id="use-cases"
       className={s.section}
-      data-held={held ? "" : undefined}
-      style={held ? { height: `calc(100vh + ${room}px)` } : undefined}
+      data-rail
+      // How tall the section is comes from this and the stylesheet, so it's right before any script has run.
+      style={{ ["--cards" as string]: cards.length } as CSSProperties}
       aria-labelledby="uses-h"
     >
       <div className={s.pin}>
@@ -58,7 +70,7 @@ export function Industries({ cards }: { cards: Card[] }) {
         <div className={s.window}>
           <motion.ul ref={rail} className={s.rail} style={held ? { x } : undefined}>
             {cards.map((c) => (
-              <li key={c.path}>
+              <li key={c.path} onFocus={follow}>
                 <Link href={c.path} className={s.card}>
                   <span className={s.name}>{c.name}</span>
                   <span className={s.bubble}>

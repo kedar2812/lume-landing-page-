@@ -121,6 +121,79 @@ test("the demo form: four taps, then the details, and the answers reach the enqu
   expect(String(posted!["how"])).toContain("Instagram");
 });
 
+test("a tap made before the page's code has arrived, as on a slow phone, still counts", async ({ page }) => {
+  let go = () => {};
+  const ready = new Promise<void>((r) => (go = r));
+  await page.route(/_next\/static\/.*\.js/, async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  const card = page.locator("#demo-card");
+  const late = card.getByRole("checkbox", { name: "Replies go out late" });
+  const forgotten = card.getByRole("checkbox", { name: "Follow-ups get forgotten" });
+  await late.click();
+  await forgotten.click();
+  // Nothing seemed to happen, so they tap it again: still a yes.
+  await late.click();
+  go();
+  await expect(forgotten).toBeChecked();
+  await expect(late).toBeChecked();
+  await expect(card.getByRole("button", { name: "Continue" })).toBeEnabled();
+  // Played once, not again: the next tap is an ordinary one.
+  await forgotten.click();
+  await expect(forgotten).not.toBeChecked();
+});
+
+for (const [width, height] of [
+  [1280, 720],
+  [1920, 1080],
+  [390, 844],
+] as const)
+  test(`no section changes height when the page's code arrives, at ${width}`, async ({ page }) => {
+    // One that does moves the form away from under the finger of anyone who came by a link to it.
+    await page.setViewportSize({ width, height });
+    let go = () => {};
+    const ready = new Promise<void>((r) => (go = r));
+    await page.route(/_next\/static\/.*\.js/, async (route) => {
+      await ready;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(page.locator("#demo-card")).toBeAttached();
+    await page.waitForTimeout(800);
+    const heights = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("main section, footer")].map(
+          (e) => `${e.id || e.getAttribute("aria-labelledby") || e.tagName}: ${Math.round(e.offsetHeight)}`,
+        ),
+      );
+    const before = await heights();
+    expect(before.length).toBeGreaterThan(8);
+    go();
+    await page.waitForFunction(() =>
+      Object.keys(document.querySelector("#demo-card button")!).some((k) => k.startsWith("__reactProps$")),
+    );
+    await page.waitForTimeout(1_200);
+    expect(await heights()).toEqual(before);
+  });
+
+test("on a computer, the industries rail shows the card the keyboard is on", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === "webkit", "Safari's Tab passes over links unless its setting says otherwise");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const cards = page.locator("#use-cases li a");
+  await cards.first().focus();
+  for (let i = 1; i < (await cards.count()); i++) {
+    await page.keyboard.press("Tab");
+    await expect(cards.nth(i)).toBeFocused();
+    await expect(cards.nth(i)).toBeInViewport({ ratio: 0.9 });
+  }
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

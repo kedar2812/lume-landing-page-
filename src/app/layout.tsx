@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Host_Grotesk, Inter } from "next/font/google";
 import { Analytics } from "@/analytics/Analytics";
+import { EarlyTaps } from "@/site/EarlyTaps";
+import { earlyTapsScript } from "@/site/early-taps";
 import { ScrollBar } from "@/components/ScrollBar";
 import type { ReactNode } from "react";
 import { structuredData } from "@/lib/structured-data";
@@ -47,11 +49,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${display.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: earlyTapsScript }} />
         {/* Without JavaScript nothing builds with the scroll: show every built piece finished. */}
         <noscript>
           <style>
             {
-              "[data-rise]{animation:none!important}[data-scrub] span{opacity:1!important}[data-tilt]{transform:none!important;opacity:1!important}[data-story],[data-story] *{height:auto!important;max-height:none!important}[data-story]>*{position:static!important}"
+              "[data-rise]{animation:none!important}[data-scrub] span{opacity:1!important}[data-tilt]{transform:none!important;opacity:1!important}[data-story],[data-story] *{height:auto!important;max-height:none!important}[data-story]>*{position:static!important}[data-rail]{height:auto!important}[data-rail]>*{position:static!important;height:auto!important;padding-block:60px}[data-rail]>*>*{overflow-x:auto!important}"
             }
           </style>
         </noscript>
@@ -60,6 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <ScrollBar />
         <Analytics />
+        <EarlyTaps />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }}

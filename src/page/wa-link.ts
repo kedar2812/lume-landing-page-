@@ -1,15 +1,13 @@
 import { encode } from "uqr";
-import { normaliseWhatsapp } from "@/lib/enquiry-fields";
+import { readNumber } from "@/lib/phone";
 
 /** The longest message the maker takes: even in Devanagari, where a letter is nine characters in a link, it fits a QR. */
 export const WORDS_MAX = 250;
 
 /** WhatsApp's own link for a number as people type it, with the message already written. Null until it's a number. */
-export function waLinkFor(typed: string, dial: string, message: string): string | null {
-  const number = normaliseWhatsapp(typed, dial)?.slice(1);
+export function waLinkFor(typed: string, iso: string, message: string): string | null {
+  const number = readNumber(typed, iso)?.slice(1);
   if (!number) return null;
-  // Every Indian number is ten digits after 91: nine or eleven is a slip of the thumb, and the link would go nowhere.
-  if (number.startsWith("91") && dial === "91" && number.length !== 12) return null;
   // Half an emoji can't be put in a link. (toWellFormed would do this, but phones before 2023 don't have it.)
   const text = message.trim().replace(/\p{Surrogate}/gu, "");
   return `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

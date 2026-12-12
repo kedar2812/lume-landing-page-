@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { DIAL } from "./countries";
-import { normaliseWhatsapp, TEAM_SIZES, volumeWords } from "./enquiry-fields";
+import { TEAM_SIZES, volumeWords } from "./enquiry-fields";
+import { readNumber } from "./phone";
 
 export * from "./enquiry-fields";
 
@@ -46,9 +47,13 @@ export const enquirySchema = z
   })
   // The country is folded into the number: the licence dashboard keeps one full international number.
   .transform(({ country, ...d }, ctx) => {
-    const whatsapp = normaliseWhatsapp(d.whatsapp, DIAL[country]);
+    const whatsapp = readNumber(d.whatsapp, country);
     if (!whatsapp) {
-      ctx.addIssue({ code: "custom", path: ["whatsapp"], message: "Type your WhatsApp number." });
+      ctx.addIssue({
+        code: "custom",
+        path: ["whatsapp"],
+        message: `Check the number: it doesn't look complete for +${DIAL[country]}.`,
+      });
       return z.NEVER;
     }
     return { ...d, whatsapp };

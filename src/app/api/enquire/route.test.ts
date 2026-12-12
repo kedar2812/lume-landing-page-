@@ -51,7 +51,7 @@ afterEach(() => {
 describe("POST /api/enquire (website spec §8)", () => {
   it("files with the licence dashboard, and sends nothing anywhere else", async () => {
     mockFetch({ licence: 201 });
-    expect(await (await POST(req(OK))).json()).toEqual({ ok: true, filed: true });
+    expect(await (await POST(req(OK))).json()).toEqual({ ok: true, filed: true, number: "+919812345678" });
     expect(calls).toEqual(["https://licence.test/v1/enquiries"]);
   });
   it("sends the licence dashboard exactly the enquiry, with the token", async () => {

@@ -160,7 +160,7 @@ export const tradeGuides: Article[] = [
       { h2: "What should a clinic reply on WhatsApp?" },
       {
         answer:
-          "Answer fees, timings and directions straight away, offer two appointment times, and never give medical advice in a chat. If someone describes a symptom, medication or pregnancy, thank them, say the doctor will look at it properly, and offer the earliest appointment. Follow up once after the consultation.",
+          "Answer fees, timings and directions straight away, offer two appointment times, and never give medical advice in a chat. If someone describes a symptom, medication or pregnancy, say the doctor needs to see them and offer the earliest appointment. If it sounds urgent, send them to emergency care at once.",
       },
       { h2: "Fees and bookings" },
       {
@@ -216,7 +216,7 @@ export const tradeGuides: Article[] = [
           },
           {
             when: "“Can I take this with my medicine?”",
-            text: "That's a question for the doctor, [name], and it's good that you asked first. I've passed it on. Please don't start or stop anything until you hear back.",
+            text: "That's a question for the doctor, [name], and it's good that you asked first. I've passed it to the doctor now. If it can't wait, ask your pharmacist or call [number]. If you've taken it and feel unwell, go to the nearest emergency department.",
           },
           {
             when: "Pregnancy or a long-term condition",
@@ -233,7 +233,7 @@ export const tradeGuides: Article[] = [
         messages: [
           {
             when: "The next day",
-            text: "Hello [name], this is [clinic]. How are you feeling after yesterday? If anything worries you, reply here and the team will call you.",
+            text: "Hello [name], this is [clinic]. How are you feeling after yesterday? If anything worries you, call [number]. If it's urgent, go to the nearest emergency department or dial 112.",
           },
           {
             when: "They're thinking about a package",
@@ -284,7 +284,7 @@ export const tradeGuides: Article[] = [
       ],
       [
         "How soon should a clinic reply?",
-        "Within the hour while you're open. Someone asking about a treatment has often written to two or three clinics, and a clear first reply usually gets the visit.",
+        "Within the hour while you're open. Someone asking about a treatment may have written to other clinics too, and a clear answer with two times makes yours easy to choose.",
       ],
     ],
     related: [
@@ -388,9 +388,9 @@ export const tradeGuides: Article[] = [
       { h2: "What the app won't do" },
       {
         ul: [
-          "**Remind you.** A “Follow up” label doesn't ring on the day.",
+          "**Plan your day.** A “Follow up” label doesn't ring, and nothing lists everyone you promised to write to today.",
           "**Say who answered.** With several people on one number, replies aren't signed. [Here's how teams handle that](/guides/whatsapp-business-multiple-users).",
-          "**Reach everyone with a broadcast.** Only people who have saved your number receive a broadcast list.",
+          "**Reach everyone with a broadcast list.** Only people who have saved your number receive one. Some countries also have paid business broadcasts, which have their own rules.",
           "**Count.** There's no list of where customers came from and how many paid.",
         ],
       },

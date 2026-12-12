@@ -34,8 +34,8 @@ describe("the enquiry", () => {
     expect(enquirySchema.safeParse({ ...ok, teamSize: "lots" }).success).toBe(false);
   });
   it("puts the chosen country's code in front of the number, so it arrives in full", () => {
-    const uk = enquirySchema.safeParse({ ...ok, country: "GB", whatsapp: "07700 900123" });
-    expect(uk.success && uk.data.whatsapp).toBe("+447700900123");
+    const uk = enquirySchema.safeParse({ ...ok, country: "GB", whatsapp: "07400 123456" });
+    expect(uk.success && uk.data.whatsapp).toBe("+447400123456");
     const uae = enquirySchema.safeParse({ ...ok, country: "AE", whatsapp: "50 123 4567" });
     expect(uae.success && uae.data.whatsapp).toBe("+971501234567");
     // Typed with its own + code: kept as typed, whatever the picker says.
@@ -51,8 +51,13 @@ describe("the enquiry", () => {
     if (!r.success)
       expect(r.error.issues[0]).toMatchObject({
         path: ["whatsapp"],
-        message: "Type your WhatsApp number.",
+        message: "Check the number: it doesn't look complete for +91.",
       });
+  });
+  it("never files a number that belongs to nobody: the enquiry would be lost", () => {
+    const qatar = enquirySchema.safeParse({ ...ok, country: "QA", whatsapp: "974 5012 3456" });
+    expect(qatar.success && qatar.data.whatsapp).toBe("+97450123456");
+    expect(enquirySchema.safeParse({ ...ok, whatsapp: "987654321" }).success).toBe(false);
   });
   it("WhatsApp to LUME, with the details already written", () => {
     const link = whatsappLink(

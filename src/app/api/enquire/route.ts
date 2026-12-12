@@ -35,7 +35,8 @@ export async function POST(req: Request): Promise<Response> {
   }
   const filed = await fileWithLicence(p.data);
   console.log(JSON.stringify({ msg: "enquiry", filed }));
-  if (filed) return answer(html, 200, { ok: true, filed }, "/?sent=1#demo-sent");
+  // The number as filed goes back to whoever typed it, so the thanks shows where the reply will really go.
+  if (filed) return answer(html, 200, { ok: true, filed, number: p.data.whatsapp }, "/?sent=1#demo-sent");
   const whatsapp = whatsappLink(p.data, to);
   return answer(html, 502, { ok: false, whatsapp }, whatsapp);
 }

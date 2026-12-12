@@ -63,6 +63,25 @@ test("typed before the page's code has arrived, as on a slow phone, the number s
   await expect(out(page)).toHaveText("Your link appears here");
   go();
   await expect(out(page)).toHaveText("https://wa.me/919876543210?text=Early");
+  // The examples fill an empty box; they never take what someone wrote.
+  await expect(page.getByRole("button", { name: "Book a visit" })).toBeDisabled();
+});
+
+test("a country picked before the page's code has arrived counts too", async ({ page }) => {
+  let go = () => {};
+  const ready = new Promise<void>((r) => (go = r));
+  await page.route(/_next\/static\/.*\.js/, async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.addInitScript(() =>
+    localStorage.setItem("lume-consent", JSON.stringify({ c: "denied", at: Date.now() })),
+  );
+  await page.goto(PAGE, { waitUntil: "commit" });
+  await page.getByLabel("Country code").selectOption("AE");
+  await number(page).fill("50 123 4567");
+  go();
+  await expect(out(page)).toHaveText("https://wa.me/971501234567");
 });
 
 test("the number and the message never leave the page, even with cookies allowed", async ({ page }) => {
