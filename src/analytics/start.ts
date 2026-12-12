@@ -1,4 +1,5 @@
 import { attach } from "./client";
+import { clickName, rageName } from "./names";
 import { CONSENT_EVENT, getConsent } from "./consent";
 import { createTracker, type Context, type Tracker } from "./track";
 
@@ -56,10 +57,22 @@ const store = (s: () => Storage) => ({
       /* blocked */
     }
   },
+  remove: (k: string) => {
+    try {
+      s().removeItem(k);
+    } catch {
+      /* blocked */
+    }
+  },
 });
 
 function send(body: string, beacon: boolean): boolean {
-  if (beacon && navigator.sendBeacon?.("/api/v", new Blob([body], { type: "application/json" }))) return true;
+  try {
+    if (beacon && navigator.sendBeacon?.("/api/v", new Blob([body], { type: "application/json" })))
+      return true;
+  } catch {
+    /* a beacon refused outright: fetch below carries it */
+  }
   try {
     void fetch("/api/v", {
       method: "POST",
@@ -78,15 +91,6 @@ const uuid = () =>
   "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
     (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0]! & (15 >> (+c / 4)))).toString(16),
   );
-
-/** A control's name as a person would say it: its own tag, its label, or its words. */
-function nameOf(el: Element): string {
-  const tag = el.closest("[data-track]")?.getAttribute("data-track");
-  if (tag) return tag;
-  const label = el.getAttribute("aria-label");
-  if (label) return label.trim();
-  return (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 60) || el.tagName.toLowerCase();
-}
 
 let started = false;
 export function startAnalytics(): void {
@@ -119,7 +123,8 @@ function collect(t: Tracker): void {
     const s = since.get(el);
     if (s === undefined) return;
     since.delete(el);
-    const dwell = now - s;
+    // A tab left open on one part isn't five hours of reading: one stint counts at most 5 minutes.
+    const dwell = Math.min(now - s, 300_000);
     if (dwell >= 1000)
       t.emit("section", { name: el.id, value: dwell, path, data: { i: index.get(el) ?? 0 } });
   };
@@ -211,16 +216,16 @@ function collect(t: Tracker): void {
       const near = recent.filter((c) => Math.hypot(c.x - e.clientX, c.y - e.clientY) < 30);
       if (near.length >= 3 && now - rageAt > 2000) {
         rageAt = now;
-        t.emit("rage", { path, name: nameOf(target) });
+        t.emit("rage", { path, name: rageName(target) });
       }
       const el = target.closest("a, button, summary, [role='button'], [role='radio'], [data-track]");
       if (!el) return;
       if (el.tagName === "SUMMARY") {
         const d = el.parentElement;
-        if (d instanceof HTMLDetailsElement && !d.open) t.emit("faq", { path, name: nameOf(el) });
+        if (d instanceof HTMLDetailsElement && !d.open) t.emit("faq", { path, name: clickName(el) });
         return;
       }
-      t.emit("click", { path, name: nameOf(el) });
+      t.emit("click", { path, name: clickName(el) });
       if (el instanceof HTMLAnchorElement && el.href) {
         try {
           const u = new URL(el.href, location.href);

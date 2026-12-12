@@ -48,7 +48,7 @@ export type Batch = {
   sentAt: number;
   events: Event[];
 };
-type Store = { get(k: string): string | null; set(k: string, v: string): void };
+type Store = { get(k: string): string | null; set(k: string, v: string): void; remove(k: string): void };
 export type TrackerDeps = {
   /** Sends a batch (true when handed over); beacon when the page is going away. */
   send: (body: string, beacon: boolean) => boolean;
@@ -174,7 +174,12 @@ export function createTracker(d: TrackerDeps) {
         adopt();
         id = before;
         touch();
+        return;
       }
+      // Taken back: this browser is forgotten, and the visit carries on anonymously.
+      visitor = null;
+      d.local.remove(VISITOR);
+      d.session.remove(VISIT);
     },
   };
 }

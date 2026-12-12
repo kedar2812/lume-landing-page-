@@ -41,8 +41,8 @@ export function CookieCard() {
     >
       <p className={s.title}>Cookie choices</p>
       <p className={s.text}>
-        LUME counts visits anonymously to make this site better. Allow detailed analytics and LUME also
-        remembers this browser between visits. No ads, nothing shared.{" "}
+        LUME counts visits anonymously to make this site better: pages read, clicks, how fast it loads. Allow,
+        and LUME also remembers this browser between visits. No ads, nothing shared.{" "}
         <Link href="/privacy#website-analytics">How it works</Link>
       </p>
       <div className={s.actions}>

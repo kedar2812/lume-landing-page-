@@ -13,8 +13,16 @@ function deps(o: Partial<TrackerDeps> = {}) {
     },
     now: () => 1_000_000,
     consent: () => null,
-    session: { get: (k) => store.get(k) ?? null, set: (k, v) => void store.set(k, v) },
-    local: { get: (k) => local.get(k) ?? null, set: (k, v) => void local.set(k, v) },
+    session: {
+      get: (k) => store.get(k) ?? null,
+      set: (k, v) => void store.set(k, v),
+      remove: (k) => void store.delete(k),
+    },
+    local: {
+      get: (k) => local.get(k) ?? null,
+      set: (k, v) => void local.set(k, v),
+      remove: (k) => void local.delete(k),
+    },
     uuid: (() => {
       let n = 0;
       return () => `00000000-0000-4000-8000-${String(++n).padStart(12, "0")}`;
@@ -128,7 +136,7 @@ describe("consent", () => {
     expect(local.get("lume-visitor")).toBe(first.visitor);
     const again = createTracker({
       ...d,
-      session: { get: (k) => store.get(k) ?? null, set: (k, v) => void store.set(k, v) },
+      session: { ...d.session, get: (k) => store.get(k) ?? null },
     });
     expect(again.id).toBe(first.id);
     expect(again.visitor).toBe(first.visitor);
@@ -177,5 +185,20 @@ describe("consent", () => {
     t.flush(false);
     expect(sent[0]!.batch.events[0]!.t).toBe(5_000);
     expect(sent[0]!.batch.sentAt).toBe(7_000);
+  });
+});
+
+describe("taking consent back", () => {
+  it("forgets this browser: the kept id and the kept visit go", () => {
+    let c: "granted" | "denied" = "granted";
+    const { d, store, local } = deps({ consent: () => c });
+    const t = createTracker(d);
+    t.emit("pageview", { path: "/" });
+    expect(local.get("lume-visitor")).toBeTruthy();
+    c = "denied";
+    t.consentChanged();
+    expect(local.has("lume-visitor")).toBe(false);
+    expect(store.has("lume-visit")).toBe(false);
+    expect(t.visitor).toBeNull();
   });
 });

@@ -203,8 +203,8 @@ export function Enquire({
                     <path d="m5.5 12.5 4.2 4.2 8.8-9.4" />
                   </svg>
                 </span>
-                <h3>Thank you, {a.name.trim().split(/\s+/)[0]}.</h3>
-                <p>
+                <h3 data-private>Thank you, {a.name.trim().split(/\s+/)[0]}.</h3>
+                <p data-private>
                   That’s with LUME now. A reply is coming on WhatsApp at <b>{fullNumber(a)}</b> to set up your
                   demo.
                 </p>
