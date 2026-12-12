@@ -15,6 +15,7 @@ const KINDS = [
   "/guides/google-sheets-lead-tracker",
   "/whatsapp-crm",
   "/tools/missed-lead-calculator",
+  "/tools/whatsapp-link-generator",
 ];
 async function walk(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);

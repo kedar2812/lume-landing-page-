@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import { Cost } from "@/site/Cost";
 import { Rise, Scrub, Tilt } from "@/motion/scroll";
@@ -11,6 +12,13 @@ import { hubLd, jsonLd } from "./search";
 import { Story } from "./Story";
 import { Waiting } from "./Waiting";
 import s from "./page.module.css";
+
+/** Each tool's own code loads on its own page only. */
+const WaLink = dynamic(() => import("./WaLink").then((m) => m.WaLink));
+const TOOLS: Record<string, () => ReactNode> = {
+  "/tools/missed-lead-calculator": () => <Cost bare />,
+  "/tools/whatsapp-link-generator": () => <WaLink />,
+};
 
 function Hero({
   page,
@@ -267,7 +275,7 @@ export function VersusView({ page: p }: { page: Versus }) {
 export function ArticleView({ page: p }: { page: Article }) {
   const heads = p.blocks.flatMap((b) => ("h2" in b ? [b.h2] : []));
   const about = p.kind === "guide" ? undefined : p.name;
-  const tool = p.path === "/tools/missed-lead-calculator";
+  const tool = TOOLS[p.path]?.();
   return (
     <PageShell demo={p.demo} about={about} ld={jsonLd(p)}>
       <Hero page={p} read={p.kind === "guide"}>
@@ -279,11 +287,7 @@ export function ArticleView({ page: p }: { page: Article }) {
           !tool && <Acts about={p.name} />
         )}
       </Hero>
-      {tool && (
-        <div className={s.tool}>
-          <Cost bare />
-        </div>
-      )}
+      {tool && <div className={s.tool}>{tool}</div>}
       <div className={`wrap ${s.read}`}>
         <nav className={s.toc} aria-label="On this page">
           <b>On this page</b>

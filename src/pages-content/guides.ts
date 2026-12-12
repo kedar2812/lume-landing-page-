@@ -312,6 +312,7 @@ export const guides: Article[] = [
       ],
     ],
     related: [
+      "/tools/whatsapp-link-generator",
       "/guides/how-to-manage-whatsapp-leads",
       "/guides/how-fast-to-reply-to-a-lead",
       "/for/real-estate",
@@ -415,6 +416,7 @@ export const guides: Article[] = [
       ],
     ],
     related: [
+      "/tools/whatsapp-link-generator",
       "/guides/whatsapp-coexistence",
       "/guides/whatsapp-business-app-vs-api",
       "/whatsapp-lead-management",

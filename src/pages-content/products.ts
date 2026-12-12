@@ -448,4 +448,98 @@ export const products: Article[] = [
     ],
     demo: "Make that number smaller.",
   },
+  {
+    kind: "product",
+    path: "/tools/whatsapp-link-generator",
+    name: "WhatsApp link and QR maker",
+    title: "WhatsApp link generator with QR code, free",
+    description:
+      "Make a wa.me link that opens a chat with your business, with the message already typed, and a QR code to print. Free, no sign-up, and your number stays with you.",
+    h1: "A WhatsApp link people can tap. Or scan.",
+    lede: "Type your number, write the first message for your customer, and copy the link or save the QR code. It's made in your browser, so LUME never sees your number.",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    blocks: [
+      { h2: "What is a WhatsApp link?" },
+      {
+        answer:
+          "A WhatsApp link is a web address, wa.me followed by your full number, that opens a chat with you. The person doesn't have to save your number first. You can add a message that's already typed when the chat opens, so all they do is press send.",
+      },
+      { h2: "How to write the link yourself" },
+      {
+        ol: [
+          "Start with **https://wa.me/**",
+          "Add your number with its country code and nothing else: no plus, no zeros in front, no spaces. An Indian number looks like **919876543210**.",
+          "For a ready message, add **?text=** and the words, with each space written as **%20**.",
+        ],
+      },
+      { p: "The maker above does the fiddly part, including emoji, line breaks and Indian languages." },
+      { h2: "Where to put it" },
+      {
+        table: {
+          head: ["Place", "A first message that helps you"],
+          rows: [
+            ["Instagram bio", "Hi! I found you on Instagram and I have a question."],
+            ["Website button", "Hi! I was looking at [page] and I'd like to know more."],
+            ["Google Business Profile", "Hi! I found you on Google. Are you open today?"],
+            ["Counter or shop window, as a QR code", "Hi! I'm at your shop and I'd like the price list."],
+            ["Visiting card", "Hi! I have your card. Could you send me the details?"],
+            ["Brochure or hoarding", "Hi! I saw your board at [place]."],
+          ],
+        },
+      },
+      {
+        p: "Use a different first message in each place. When somebody writes, the words tell you where they came from, and after a month you'll know which place brings people who buy.",
+      },
+      { h2: "Before you print the QR code" },
+      {
+        ul: [
+          "**Scan it with two phones**, an Android and an iPhone, from the distance people will stand.",
+          "**Keep the white edge.** Scanners need it to find the code.",
+          "**Keep the message short.** Every extra word adds squares, and small squares are hard to scan.",
+          "**Print it at least 2 cm wide** on a card, and much larger on a wall.",
+          "**Say what it does.** “Scan for prices on WhatsApp” gives people a reason. A bare code doesn't.",
+        ],
+      },
+      { h2: "Then somebody has to answer" },
+      {
+        p: "A link makes it easy to write to you, so more people will. Decide who replies and how soon, keep [a few ready replies](/guides/whatsapp-follow-up-messages), and write down when you'll follow up. If that's becoming a job of its own, it's the part [LUME does](/whatsapp-lead-management).",
+      },
+    ],
+    faq: [
+      [
+        "Is the WhatsApp link free?",
+        "Yes. wa.me links are WhatsApp's own and cost nothing. This maker is free too, with no sign-up and no LUME name on your QR code.",
+      ],
+      [
+        "Does the link or QR code expire?",
+        "No. It's your number written as a link, and no service sits in the middle that could switch it off. It works as long as your number is on WhatsApp. If you change your number, make a new one.",
+      ],
+      [
+        "Does LUME keep my number or my message?",
+        "No. The link and the code are made on your own device, and what you type isn't sent or saved. LUME does count visits and button presses on this page, as its privacy policy explains.",
+      ],
+      [
+        "Can I see how many people used my link?",
+        "Not from the link itself, because WhatsApp doesn't count them for you. A different first message for each place is the simplest way to tell them apart.",
+      ],
+      [
+        "Does it work with WhatsApp Business?",
+        "Yes. It works the same way for WhatsApp, the WhatsApp Business app and a number on the WhatsApp Business Platform.",
+      ],
+    ],
+    related: [
+      "/guides/whatsapp-follow-up-messages",
+      "/guides/how-to-manage-whatsapp-leads",
+      "/guides/whatsapp-business-multiple-users",
+      "/tools/missed-lead-calculator",
+    ],
+    demo: "Now be ready for the messages.",
+    sources: [
+      {
+        label: "WhatsApp Help Center: how to use click to chat",
+        url: "https://faq.whatsapp.com/general/chats/how-to-use-click-to-chat",
+      },
+    ],
+  },
 ];

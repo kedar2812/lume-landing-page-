@@ -1,0 +1,191 @@
+.maker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: clamp(26px, 3vw, 36px);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.form {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+  min-width: 0;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.field > label {
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  color: var(--text-2);
+}
+.phone {
+  display: flex;
+  gap: 8px;
+}
+.phone input,
+.field textarea,
+.code {
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  transition: box-shadow 160ms var(--ease);
+}
+.phone input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0 16px;
+  font-size: 1.15rem;
+  outline: none;
+}
+.phone input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-3);
+}
+.phone input[aria-invalid] {
+  box-shadow: inset 0 0 0 2px var(--stop);
+}
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+.phone input:focus-visible,
+.field textarea:focus-visible,
+.code:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.code {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 54px;
+  padding: 0 14px;
+}
+.code select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.err {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--stop);
+}
+.starts,
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.starts button,
+.acts button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  cursor: pointer;
+  transition: transform 160ms var(--ease);
+}
+.starts button:active,
+.acts button:active {
+  transform: scale(0.96);
+}
+.acts button:first-child {
+  background: var(--accent);
+  color: #fff;
+}
+.out {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.out output {
+  /* A long message makes a long link: it wraps inside its box and scrolls, never past it. */
+  max-height: 8.5em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  color: var(--text-3);
+}
+.out[data-ready] output {
+  color: var(--text);
+  font-weight: 550;
+}
+.side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: center;
+}
+.side .acts {
+  justify-content: center;
+}
+.qr,
+.empty {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  overflow: hidden;
+}
+/* White in the dark theme too: a scanner needs dark squares on light. */
+.qr {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  padding: 6px;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-2);
+  border: 2px dashed var(--line-2);
+}
+.empty p,
+.hint {
+  margin: 0;
+  max-width: 24ch;
+}
+.hint {
+  max-width: 34ch;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+@media (max-width: 860px) {
+  .maker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
