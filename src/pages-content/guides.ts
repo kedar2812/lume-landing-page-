@@ -1,4 +1,5 @@
 import { moreGuides } from "./guides-more";
+import { tradeGuides } from "./guides-trade";
 import type { Article } from "./types";
 
 const UPDATED = "2026-12-13";
@@ -530,4 +531,5 @@ export const guides: Article[] = [
     demo: "Connect your number, keep your phone.",
   },
   ...moreGuides,
+  ...tradeGuides,
 ];

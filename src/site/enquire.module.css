@@ -498,3 +498,33 @@
     animation: none;
   }
 }
+
+/* What happens after the button: three short lines under the form. */
+.after {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: clamp(12px, 3vw, 40px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px clamp(20px, 3vw, 44px);
+}
+.after li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+}
+.after b {
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+.after span {
+  color: var(--text-2);
+}
+@media (max-width: 900px) {
+  .after {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

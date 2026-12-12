@@ -121,18 +121,31 @@ test("the pop-up waits, asks one question, and the answer starts the form", asyn
 
 test("closed once, the pop-up stays away", async ({ page }) => {
   await quiet(page);
-  await page.clock.install();
-  await page.goto("/guides/how-to-manage-whatsapp-leads");
+  await page.addInitScript(() => {
+    const real = Date.now.bind(Date);
+    Date.now = () => real() + (Number(sessionStorage.getItem("ahead")) || 0);
+  });
   const card = page.getByRole("complementary", { name: "A quick question" });
-  const read = async () => {
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.4));
-    await page.clock.runFor(50_000);
-  };
-  await read();
+  /** A minute passes. Said again and again by the callers: one said before the card's code is running is part of
+   * when it started, not time spent reading. */
+  const minute = () =>
+    page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight * 0.4);
+      sessionStorage.setItem("ahead", String((Number(sessionStorage.getItem("ahead")) || 0) + 60_000));
+    });
+  await page.goto("/guides/how-to-manage-whatsapp-leads");
+  await expect(async () => {
+    await minute();
+    await expect(card).toBeVisible({ timeout: 2_500 });
+  }).toPass({ timeout: 30_000 });
   await card.getByRole("button", { name: "Close" }).click();
-  await page.goto("/guides/whatsapp-coexistence");
-  await read();
   await expect(card).toBeHidden();
+  await page.goto("/guides/whatsapp-coexistence");
+  for (let i = 0; i < 4; i++) {
+    await minute();
+    await page.waitForTimeout(2_500);
+    await expect(card).toBeHidden();
+  }
 });
 
 test.describe("on a phone", () => {

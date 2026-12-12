@@ -120,7 +120,7 @@ export const industries: Industry[] = [
     related: [
       "/whatsapp-lead-management",
       "/for/salons-and-spas",
-      "/guides/whatsapp-follow-up-messages",
+      "/guides/whatsapp-replies-for-clinics",
       "/own-server",
     ],
     demo: "See LUME on your clinic's enquiries.",
@@ -239,7 +239,7 @@ export const industries: Industry[] = [
     ],
     related: [
       "/for/coaches-and-nutritionists",
-      "/guides/how-to-manage-whatsapp-leads",
+      "/guides/admission-enquiry-follow-up",
       "/lead-management-software",
       "/guides/google-sheets-lead-tracker",
     ],

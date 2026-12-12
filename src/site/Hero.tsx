@@ -85,7 +85,7 @@ function Bubble({
   );
 }
 
-const TWO = "LUME answers every lead while it’s still warm.";
+const TWO = "LUME helps you answer every lead while it’s still warm.";
 
 /**
  * The first screen is the problem, live: leads from everywhere, each one waiting longer while you read. Scroll, and

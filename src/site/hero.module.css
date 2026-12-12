@@ -172,6 +172,11 @@
   color: var(--text-2);
   animation: fade 900ms ease 250ms both;
 }
+@media (max-width: 600px) {
+  .what {
+    padding-top: 26px;
+  }
+}
 .lede {
   max-width: 31em;
   margin-top: clamp(22px, 3vh, 36px);

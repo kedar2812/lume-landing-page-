@@ -23,6 +23,18 @@ import s from "./enquire.module.css";
 import x from "./section.module.css";
 
 const LETTERS = "ABCDEFGH";
+/** What someone is saying yes to: the question everyone has before they press the button. */
+const AFTER = [
+  ["LUME replies on WhatsApp", "To the number you give, to find a time that suits you."],
+  [
+    "You see it on your kind of leads",
+    "Your stages, your questions, and the things you said are going wrong.",
+  ],
+  [
+    "You decide",
+    "If it fits, LUME is set up with you and your existing leads are brought in. If not, that's fine.",
+  ],
+] as const;
 /** The steps as website analytics names them (the dashboard's words: spec 2026-12-12). */
 const STEP_NAME: Record<string, string> = { teamSize: "team", you: "details" };
 const stepName = (i: number) => STEP_NAME[STEPS[i]!] ?? STEPS[i]!;
@@ -363,6 +375,15 @@ export function Enquire({
             )}
           </div>
         </Rise>
+
+        <ol className={s.after} aria-label="What happens next">
+          {AFTER.map(([t, d], i) => (
+            <Rise as="li" key={t} delay={i * 0.08}>
+              <b>{t}</b>
+              <span>{d}</span>
+            </Rise>
+          ))}
+        </ol>
 
         <noscript>
           <style>{"#demo-card{display:none}"}</style>
