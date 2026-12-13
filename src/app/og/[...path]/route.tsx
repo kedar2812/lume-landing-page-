@@ -1,3 +1,4 @@
+import { artName } from "@/lib/art";
 import { ogImage } from "@/lib/og";
 import { ALL, HUBS } from "@/pages-content";
 
@@ -14,6 +15,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
   const kind = "kind" in page ? page.kind : "hub";
   return ogImage({
     title: page.h1,
+    art: artName(page.path) ?? { "/compare": "balance", "/guides": "clipboard" }[page.path],
     line:
       kind === "guide"
         ? "A guide from LUME"

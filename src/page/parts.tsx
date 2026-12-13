@@ -252,7 +252,12 @@ export function Tile({ page, delay = 0 }: { page: Page; delay?: number }) {
         {art && <Image src={art} alt="" width={800} height={1067} sizes="(max-width: 700px) 92vw, 420px" />}
         <span className={s.kind}>{KIND[page.kind]}</span>
         <b>{page.name}</b>
-        <span className={s.tileLine}>{page.kind === "industry" ? `“${page.first}”` : page.description}</span>
+        {/* A lit card says its name; a use case adds the message that starts it. */}
+        {(page.kind === "industry" || !art) && (
+          <span className={s.tileLine}>
+            {page.kind === "industry" ? `“${page.first}”` : page.description}
+          </span>
+        )}
         <span className={s.go} aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12h14M13 6l6 6-6 6" />

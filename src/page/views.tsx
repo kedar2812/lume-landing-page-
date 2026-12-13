@@ -73,6 +73,19 @@ function Hero({
     </header>
   );
 }
+/** The page's object, lit in the dark, beside its heading. */
+const Lit = ({ path }: { path: string }) => (
+  <div className={`night ${s.lit} ${s.litSmall}`} aria-hidden="true">
+    <Image
+      src={artOf(path)!}
+      alt=""
+      width={800}
+      height={1067}
+      sizes="(max-width: 820px) 92vw, 380px"
+      priority
+    />
+  </div>
+);
 const Acts = ({ about }: { about: string }) => (
   <div className={s.acts}>
     <a href="#demo" className={s.main} data-track="Hero: Book a demo">
@@ -206,7 +219,7 @@ export function VersusView({ page: p }: { page: Versus }) {
   const about = `LUME and ${p.them}`;
   return (
     <PageShell demo={p.demo} about={about} ld={jsonLd(p)}>
-      <Hero page={p}>
+      <Hero page={p} side={<Lit path={p.path} />}>
         <p className={s.byline}>
           By LUME, so read it with that in mind. Facts about {p.them} come from its own pages, read on{" "}
           {dated(p.checked)}.
@@ -315,7 +328,7 @@ export function ArticleView({ page: p }: { page: Article }) {
   const tool = TOOLS[p.path]?.();
   return (
     <PageShell demo={p.demo} about={about} ld={jsonLd(p)}>
-      <Hero page={p} read={p.kind === "guide"}>
+      <Hero page={p} read={p.kind === "guide"} side={p.kind === "guide" ? <Lit path={p.path} /> : undefined}>
         {p.kind === "guide" ? (
           <p className={s.byline}>
             By LUME. Updated <time dateTime={p.updated}>{dated(p.updated)}</time>. {p.minutes} min read.
