@@ -47,8 +47,8 @@ export const products: Article[] = [
         ],
       },
       {
-        shot: "action-whatsapp",
-        caption: "A lead in LUME, with WhatsApp one tap away and the message already written.",
+        shot: "whatsapp-chat",
+        caption: "The WhatsApp chat in LUME: LUME AI answered, and anyone on the team can take over.",
       },
       { h2: "What LUME AI does on WhatsApp, and where it stops" },
       {

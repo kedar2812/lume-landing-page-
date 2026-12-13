@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-10-06T12:57:20.727Z",
+  "capturedAt": "2026-12-13T07:39:33.770Z",
   "screens": [
     {
       "name": "today",
@@ -7,7 +7,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 189858
+      "bytes": 306370
     },
     {
       "name": "team",
@@ -15,7 +15,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 164260
+      "bytes": 170714
     },
     {
       "name": "overview",
@@ -23,7 +23,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 201224
+      "bytes": 208174
     },
     {
       "name": "caught-no-touch",
@@ -31,7 +31,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 166920
+      "bytes": 172462
     },
     {
       "name": "caught-needs-you",
@@ -39,7 +39,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 194544
+      "bytes": 200076
     },
     {
       "name": "caught-source",
@@ -47,7 +47,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 157398
+      "bytes": 174532
     },
     {
       "name": "caught-goal",
@@ -55,7 +55,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 159094
+      "bytes": 175412
     },
     {
       "name": "leads",
@@ -63,7 +63,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 140370
+      "bytes": 150496
     },
     {
       "name": "action-whatsapp",
@@ -71,7 +71,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 77736
+      "bytes": 70594
     },
     {
       "name": "action-call",
@@ -79,7 +79,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 76296
+      "bytes": 70594
     },
     {
       "name": "action-follow-up",
@@ -87,7 +87,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 80902
+      "bytes": 91054
     },
     {
       "name": "action-won",
@@ -95,7 +95,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 75882
+      "bytes": 96040
     },
     {
       "name": "action-bulk",
@@ -103,7 +103,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 135880
+      "bytes": 151446
     },
     {
       "name": "action-queue",
@@ -111,7 +111,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 150018
+      "bytes": 181892
     },
     {
       "name": "pipeline",
@@ -119,7 +119,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 187870
+      "bytes": 209364
     },
     {
       "name": "action-search",
@@ -127,7 +127,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 61448
+      "bytes": 61662
     },
     {
       "name": "action-drill",
@@ -135,7 +135,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 110308
+      "bytes": 115500
     },
     {
       "name": "security",
@@ -143,7 +143,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 148052
+      "bytes": 154060
     },
     {
       "name": "trace",
@@ -151,7 +151,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 150524
+      "bytes": 156610
     },
     {
       "name": "calendar",
@@ -159,7 +159,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 153264
+      "bytes": 169374
     },
     {
       "name": "today-rep",
@@ -167,7 +167,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 167886
+      "bytes": 170788
     },
     {
       "name": "me",
@@ -175,7 +175,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 135962
+      "bytes": 138674
     },
     {
       "name": "today",
@@ -183,7 +183,7 @@
       "phone": true,
       "width": 1170,
       "height": 2532,
-      "bytes": 113638
+      "bytes": 171474
     },
     {
       "name": "leads",
@@ -191,7 +191,7 @@
       "phone": true,
       "width": 1170,
       "height": 2532,
-      "bytes": 89228
+      "bytes": 91494
     },
     {
       "name": "drawer",
@@ -199,7 +199,7 @@
       "phone": true,
       "width": 1170,
       "height": 2532,
-      "bytes": 76700
+      "bytes": 78152
     },
     {
       "name": "today",
@@ -207,7 +207,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 174308
+      "bytes": 300706
     },
     {
       "name": "team",
@@ -215,7 +215,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 152924
+      "bytes": 159240
     },
     {
       "name": "overview",
@@ -223,7 +223,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 189022
+      "bytes": 196258
     },
     {
       "name": "caught-no-touch",
@@ -231,7 +231,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 153362
+      "bytes": 158884
     },
     {
       "name": "caught-needs-you",
@@ -239,7 +239,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 179116
+      "bytes": 184416
     },
     {
       "name": "caught-source",
@@ -247,7 +247,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 146526
+      "bytes": 162264
     },
     {
       "name": "caught-goal",
@@ -255,7 +255,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 148126
+      "bytes": 164234
     },
     {
       "name": "leads",
@@ -263,7 +263,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 129944
+      "bytes": 139846
     },
     {
       "name": "action-whatsapp",
@@ -271,7 +271,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 65736
+      "bytes": 70730
     },
     {
       "name": "action-call",
@@ -279,7 +279,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 65492
+      "bytes": 59434
     },
     {
       "name": "action-follow-up",
@@ -287,7 +287,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 69892
+      "bytes": 59434
     },
     {
       "name": "action-won",
@@ -295,7 +295,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 64596
+      "bytes": 82272
     },
     {
       "name": "action-bulk",
@@ -303,7 +303,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 127260
+      "bytes": 142288
     },
     {
       "name": "action-queue",
@@ -311,7 +311,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 138732
+      "bytes": 169152
     },
     {
       "name": "pipeline",
@@ -319,7 +319,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 171842
+      "bytes": 192016
     },
     {
       "name": "action-search",
@@ -327,7 +327,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 50558
+      "bytes": 49910
     },
     {
       "name": "action-drill",
@@ -335,7 +335,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 96504
+      "bytes": 101432
     },
     {
       "name": "security",
@@ -343,7 +343,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 133662
+      "bytes": 139652
     },
     {
       "name": "trace",
@@ -351,7 +351,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 134942
+      "bytes": 140918
     },
     {
       "name": "calendar",
@@ -359,7 +359,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 140468
+      "bytes": 155754
     },
     {
       "name": "today-rep",
@@ -367,7 +367,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 153234
+      "bytes": 156354
     },
     {
       "name": "me",
@@ -375,7 +375,7 @@
       "phone": false,
       "width": 2880,
       "height": 1800,
-      "bytes": 125546
+      "bytes": 128676
     },
     {
       "name": "today",
@@ -383,7 +383,7 @@
       "phone": true,
       "width": 1170,
       "height": 2532,
-      "bytes": 102916
+      "bytes": 168764
     },
     {
       "name": "leads",
@@ -391,7 +391,7 @@
       "phone": true,
       "width": 1170,
       "height": 2532,
-      "bytes": 80908
+      "bytes": 83336
     },
     {
       "name": "drawer",
@@ -399,7 +399,119 @@
       "phone": true,
       "width": 1170,
       "height": 2532,
-      "bytes": 69346
+      "bytes": 70718
+    },
+    {
+      "name": "flow-builder",
+      "theme": "light",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 148122
+    },
+    {
+      "name": "flow-builder",
+      "theme": "dark",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 134326
+    },
+    {
+      "name": "flow-gallery",
+      "theme": "light",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 154662
+    },
+    {
+      "name": "flow-gallery",
+      "theme": "dark",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 136988
+    },
+    {
+      "name": "ai-ready",
+      "theme": "light",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 118866
+    },
+    {
+      "name": "ai-ready",
+      "theme": "dark",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 113226
+    },
+    {
+      "name": "team-chat",
+      "theme": "light",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 117428
+    },
+    {
+      "name": "team-chat",
+      "theme": "dark",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 111048
+    },
+    {
+      "name": "your-day",
+      "theme": "light",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 77592
+    },
+    {
+      "name": "your-day",
+      "theme": "dark",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 68316
+    },
+    {
+      "name": "whatsapp-chat",
+      "theme": "light",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 78684
+    },
+    {
+      "name": "whatsapp-chat",
+      "theme": "dark",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 75960
+    },
+    {
+      "name": "instagram-chat",
+      "theme": "light",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 105712
+    },
+    {
+      "name": "instagram-chat",
+      "theme": "dark",
+      "phone": false,
+      "width": 2880,
+      "height": 1800,
+      "bytes": 92486
     }
   ]
 }

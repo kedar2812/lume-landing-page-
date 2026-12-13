@@ -34,6 +34,7 @@ export const moreProducts: Article[] = [
           "**You get a short list:** who's ready for you, and who needs you, each with the whole chat.",
         ],
       },
+      { shot: "ai-ready", caption: "A run in LUME: Aanya has agreed to meet, and the chat is yours." },
       { h2: "You decide how far it goes" },
       {
         p: "Every kind of action has its own setting: **Go ahead**, **Ask me** or **Never**. Start careful and loosen it as you see how it does.",
