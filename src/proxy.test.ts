@@ -1,6 +1,8 @@
 // @vitest-environment node
-import { describe, expect, it, vi } from "vitest";
+import { NextRequest, type NextFetchEvent } from "next/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { looksLikeCrawler, logCrawl } from "./crawl";
+import { proxy } from "./proxy";
 
 /** Crawlers on the site (spec 2026-12-12): told to the licence server, people never. */
 describe("looksLikeCrawler", () => {
@@ -36,5 +38,25 @@ describe("logCrawl", () => {
     await expect(
       logCrawl("GPTBot", "/", { LICENCE_URL: "https://l", ENQUIRY_TOKEN: "t" }, f),
     ).resolves.toBeUndefined();
+  });
+});
+
+describe("one address for every page", () => {
+  const event = { waitUntil: () => undefined } as unknown as NextFetchEvent;
+  afterEach(() => vi.unstubAllEnvs());
+  it("sends www to lumecrm.in, path and query kept, for good", () => {
+    const r = proxy(new NextRequest("https://www.lumecrm.in/guides?a=1"), event);
+    expect([r.status, r.headers.get("location")]).toEqual([308, "https://lumecrm.in/guides?a=1"]);
+  });
+  it("sends the host's own address there too", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    const r = proxy(new NextRequest("https://lume-landing.vercel.app/for/clinics?a=1"), event);
+    expect([r.status, r.headers.get("location")]).toEqual([308, "https://lumecrm.in/for/clinics?a=1"]);
+  });
+  it("leaves a preview where it is", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(proxy(new NextRequest("https://lume-landing-git-x.vercel.app/for/clinics"), event).status).toBe(
+      200,
+    );
   });
 });

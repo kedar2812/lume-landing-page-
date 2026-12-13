@@ -7,7 +7,12 @@ import { logCrawl, looksLikeCrawler } from "./crawl";
  */
 export function proxy(req: NextRequest, event: NextFetchEvent) {
   // One address for every page (SEO foundation 2026-12-12): www goes to lumecrm.in, path and query kept.
-  if (req.nextUrl.hostname === "www.lumecrm.in") {
+  // So does the host's own address, which served a second copy of the whole site. A preview stays where it is.
+  const { hostname } = req.nextUrl;
+  if (
+    hostname === "www.lumecrm.in" ||
+    (hostname.endsWith(".vercel.app") && process.env.VERCEL_ENV === "production")
+  ) {
     const to = new URL(req.nextUrl.pathname + req.nextUrl.search, "https://lumecrm.in");
     return NextResponse.redirect(to, 308);
   }
