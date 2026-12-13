@@ -251,4 +251,123 @@ export const appGuides: Article[] = [
     sources: [{ label: "WhatsApp Help Center: labels", url: "https://faq.whatsapp.com/3398508707096369" }],
     demo: "Stages, owners and dates, in LUME.",
   },
+  {
+    kind: "guide",
+    path: "/guides/calendly-whatsapp-reminders",
+    name: "Calendly WhatsApp reminders",
+    title: "Calendly WhatsApp reminders: what works in 2026",
+    description:
+      "Calendly sends reminders by email and text, not WhatsApp. Three ways to remind people on WhatsApp before a booked call, and four reminders to copy.",
+    keyword: "Calendly WhatsApp",
+    h1: "Calendly WhatsApp reminders: what Calendly sends, and what it leaves to you",
+    lede: "People book on Calendly and then forget, because the reminder went to an inbox they never open. In India and the UAE the message they read is on WhatsApp. Here's how to get it there.",
+    published: UPDATED,
+    updated: UPDATED,
+    blocks: [
+      { h2: "Can Calendly send reminders on WhatsApp?" },
+      {
+        answer:
+          "Not by itself. Calendly's help pages describe reminders by email and by text message (SMS), and nothing on WhatsApp. To remind people on WhatsApp, ask for their number when they book, then send the reminder from your WhatsApp Business number yourself, through an add-on, or from a CRM that receives your Calendly bookings.",
+      },
+      { h2: "What Calendly's text reminders do" },
+      {
+        table: {
+          head: ["", "What Calendly says"],
+          rows: [
+            ["Plans", "Paid plans only, and not during the free trial"],
+            ["Length", "Up to 180 characters a message"],
+            ["Sent from", "A US number chosen by Calendly, which you can't change"],
+            ["Replies", "Not delivered to you, and nobody reads them"],
+            [
+              "The invitee's number",
+              "Optional: they must choose to get texts, so you can't make it required",
+            ],
+            [
+              "India and the UAE",
+              "On the list of countries, though some carriers outside the US block these texts",
+            ],
+          ],
+          note: "From Calendly's Help Center, read on 13 December 2026.",
+        },
+      },
+      {
+        p: "A text from an unknown US number, that can't be answered, is easy to ignore. That's the gap a Calendly WhatsApp reminder fills: it comes from the business they wrote to, and they can reply “running late” in the same chat.",
+      },
+      { h2: "Three ways to send a Calendly WhatsApp reminder" },
+      {
+        ol: [
+          "**By hand, from WhatsApp Business.** Add a booking question such as “Your WhatsApp number” to the event. Each morning, open the day's bookings and send a [quick reply](/guides/whatsapp-business-quick-replies) to each person. Free, and fine for a few calls a day.",
+          "**With an add-on.** Calendly's integrations and tools such as Zapier can pass a booking to a WhatsApp sender. Use one that sends through WhatsApp's official Business Platform: a sender that runs a normal WhatsApp account by automation can get the number banned. Messages through the Platform are paid, as the [WhatsApp API pricing guide](/guides/whatsapp-business-api-pricing-india) shows.",
+          "**From a CRM that receives the booking.** The booking lands on the lead, beside the chat that led to it, and the reminder is part of the follow-up. That's how LUME does it, below.",
+        ],
+      },
+      { h2: "Four reminders to copy" },
+      {
+        messages: [
+          {
+            when: "When they book",
+            text: "Hi [name], your call with [business] is booked for [day] at [time]. If anything changes, just reply here.",
+          },
+          {
+            when: "A day before",
+            text: "Hi [name], a reminder of your call tomorrow at [time]. Shall I keep the time, or would another suit you better?",
+          },
+          {
+            when: "An hour before",
+            text: "See you at [time], [name]. [Host] will call you on this number. Here's the link if it's a video call: [link]",
+          },
+          {
+            when: "They didn't join",
+            text: "Hi [name], [host] tried you at [time] and couldn't reach you. Would you like to pick a new time? [link]",
+          },
+        ],
+      },
+      {
+        note: "Through WhatsApp's Business Platform, a message to someone who hasn't written in the last 24 hours must be a template that Meta has approved. Reminders like these usually count as utility messages.",
+      },
+      { h2: "How LUME handles Calendly bookings" },
+      {
+        ul: [
+          "**The booking finds its lead.** With Calendly connected, a booking shows up on the lead it belongs to, or adds a new one, and moves it to your booking stage.",
+          "**A reminder on someone's day.** That stage can give the lead's owner a WhatsApp reminder to send, with a template you've chosen, between one and 72 hours before the call. It appears on their Today at that time.",
+          "**One tap, from your number.** The reminder goes from your connected WhatsApp Business number, so a reply lands in the same chat, on the lead.",
+          "**One week for every meeting.** Calendly bookings, Google Calendar and the times LUME AI books sit together on LUME's calendar.",
+        ],
+      },
+      {
+        p: "Calendly and WhatsApp are both switched off in LUME until you turn them on, and LUME works without either. See how a [WhatsApp CRM](/whatsapp-crm) keeps the chat, the booking and the next date on one lead.",
+      },
+    ],
+    faq: [
+      [
+        "Does Calendly have a WhatsApp integration?",
+        "Calendly's own reminders are email and text message. WhatsApp reminders come from add-ons, from your own WhatsApp Business number, or from a CRM that receives Calendly bookings, such as LUME.",
+      ],
+      [
+        "Can Calendly ask for a WhatsApp number when someone books?",
+        "Yes. Add a booking question for the phone number, and say in its label that it's for WhatsApp. Calendly's own text reminders use a separate number that the invitee chooses to give.",
+      ],
+      [
+        "Why do people miss Calendly bookings?",
+        "Often the reminder never gets read: an email in a busy inbox, or a text from an unknown number. A short Calendly WhatsApp reminder from the business they already wrote to is more likely to be seen, and they can reply to move the time.",
+      ],
+      [
+        "Is it allowed to send WhatsApp reminders automatically?",
+        "Yes, through WhatsApp's official Business Platform, with an approved template and the person's agreement to hear from you. Tools that automate a normal WhatsApp account break WhatsApp's terms and put the number at risk.",
+      ],
+    ],
+    related: [
+      "/guides/whatsapp-business-quick-replies",
+      "/guides/whatsapp-follow-up-messages",
+      "/guides/whatsapp-business-api-pricing-india",
+      "/whatsapp-crm",
+    ],
+    sources: [
+      {
+        label: "Calendly Help Center: sending text messages with Workflows",
+        url: "https://calendly.com/help/how-to-send-text-messages-with-workflows",
+      },
+    ],
+    demo: "See a Calendly booking land on the lead, in LUME.",
+  },
 ];

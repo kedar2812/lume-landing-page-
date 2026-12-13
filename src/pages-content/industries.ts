@@ -364,7 +364,7 @@ export const industries: Industry[] = [
       ],
       [
         "Does LUME work with Calendly?",
-        "Yes. Calendly bookings show up in LUME beside the lead, and LUME AI can share your booking link in the chat or offer times you've set yourself.",
+        "Yes. Calendly bookings show up in LUME beside the lead, and LUME AI can share your booking link in the chat or offer times you've set yourself. Here's how to [remind people on WhatsApp before a Calendly call](/guides/calendly-whatsapp-reminders).",
       ],
     ],
     related: [
