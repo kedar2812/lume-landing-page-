@@ -16,12 +16,11 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lumecrm.in"),
-  title: { default: "LUME — lead management for teams that sell on WhatsApp", template: "%s · LUME" },
+  title: { default: "LUME: lead management software with WhatsApp built in", template: "%s · LUME" },
   description:
-    "LUME gathers every lead into one list, lets LUME AI talk to the ones you choose on WhatsApp, inside your rules, and books the call. Your own LUME, on your own server.",
+    "Lead management software and WhatsApp CRM for teams in India and the UAE: every lead in one list, LUME AI following up on WhatsApp, calls booked. On your own server.",
   alternates: { canonical: "/" },
   applicationName: "LUME",
-  keywords: ["lead management software", "WhatsApp CRM", "WhatsApp lead management", "LUME AI", "CRM India"],
   openGraph: {
     type: "website",
     siteName: "LUME",

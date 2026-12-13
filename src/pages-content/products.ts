@@ -1,4 +1,5 @@
 import { moreProducts } from "./products-more";
+import { nextProducts } from "./products-next";
 import type { Article } from "./types";
 
 const UPDATED = "2026-12-13";
@@ -9,9 +10,11 @@ export const products: Article[] = [
     kind: "product",
     path: "/whatsapp-lead-management",
     name: "WhatsApp lead management",
-    title: "WhatsApp lead management for small teams",
+    title: "WhatsApp lead management software for teams",
     description:
       "Keep every WhatsApp lead with an owner, a stage and a next follow-up. Connect your WhatsApp Business number, hand leads to LUME AI, and book calls from the chat.",
+    keyword: "WhatsApp lead management",
+    topic: "WhatsApp lead management software",
     h1: "Your WhatsApp is full of customers you haven't answered.",
     lede: "WhatsApp is a wonderful place to talk and a terrible place to keep a list. LUME puts the list around it: who each person is, what they want, who's looking after them, and when to write next.",
     published: UPDATED,
@@ -109,9 +112,10 @@ export const products: Article[] = [
     kind: "product",
     path: "/whatsapp-crm",
     name: "WhatsApp CRM",
-    title: "WhatsApp CRM: what it is and who needs one",
+    title: "WhatsApp CRM in India: what it is, who needs one",
     description:
       "What a WhatsApp CRM does, the three kinds sold in India, what to check before you choose, and how LUME works for teams that sell in conversations.",
+    keyword: "WhatsApp CRM",
     h1: "A WhatsApp CRM should remember people, not just send messages.",
     lede: "Search for a WhatsApp CRM and you'll find campaign tools, chatbots and contact managers under one name. Here's how to tell them apart, what to check, and where LUME fits.",
     published: UPDATED,
@@ -210,9 +214,11 @@ export const products: Article[] = [
     kind: "product",
     path: "/lead-management-software",
     name: "Lead management software",
-    title: "Lead management software for Indian teams",
+    title: "Lead management software for teams in India",
     description:
       "Lead management software for businesses that sell by conversation: one list from every source, follow-ups with a name on them, and numbers you can act on.",
+    keyword: "lead management software",
+    topic: "Lead management software",
     h1: "Somebody asked. Who's answering, and when?",
     lede: "Lead management is that one question, asked about every person, every day. LUME answers it for teams whose enquiries come from ads, Instagram, forms and referrals, and who close on WhatsApp.",
     published: UPDATED,
@@ -299,9 +305,11 @@ export const products: Article[] = [
     kind: "product",
     path: "/own-server",
     name: "Your own server",
-    title: "A private CRM on your own server",
+    title: "Self-hosted CRM: your own server, set up for you",
     description:
       "LUME runs as a private installation for each business: your own server, your own database, integrations off until you switch them on. What that means in practice.",
+    keyword: "self-hosted CRM",
+    topic: "A self-hosted CRM, installed for you",
     h1: "Your customer list shouldn't live in someone else's house.",
     lede: "Most CRMs keep every customer's data together in one big system. Each business that uses LUME gets a LUME of its own, on its own server, with its own database. Nobody else's leads are in there.",
     published: UPDATED,
@@ -392,6 +400,8 @@ export const products: Article[] = [
     title: "Missed-lead calculator: what slow replies cost",
     description:
       "Put in your leads a month, how many get a same-day reply and what a customer is worth. See what waiting costs your business. No sign-up, nothing is stored.",
+    keyword: "missed-lead calculator",
+    topic: "Missed-lead calculator",
     h1: "What do your unanswered leads cost?",
     lede: "Four dials, your own numbers. The sum happens in your browser and LUME keeps none of it.",
     published: UPDATED,
@@ -433,6 +443,10 @@ export const products: Article[] = [
     ],
     faq: [
       [
+        "How accurate is a missed-lead calculator?",
+        "It's as good as the four numbers you put in. The missed-lead calculator multiplies your own figures and nothing else, so treat the answer as a size, not a forecast. Run it twice, once with your hopeful numbers and once with your worst month.",
+      ],
+      [
         "Does LUME see the numbers I put in?",
         "No. The sum is done on your own device and isn't sent or saved. LUME does count visits to this page, as its privacy policy explains.",
       ],
@@ -459,6 +473,8 @@ export const products: Article[] = [
     title: "WhatsApp link generator with QR code, free",
     description:
       "Make a wa.me link that opens a chat with your business, with the message already typed, and a QR code to print. Free, no sign-up, and your number stays with you.",
+    keyword: "WhatsApp link generator",
+    topic: "WhatsApp link generator, with a QR code",
     h1: "A WhatsApp link people can tap. Or scan.",
     lede: "Type your number, write the first message for your customer, and copy the link or save the QR code. It's made in your browser, so LUME never sees your number.",
     published: "2026-12-13",
@@ -512,8 +528,8 @@ export const products: Article[] = [
     ],
     faq: [
       [
-        "Is the WhatsApp link free?",
-        "Yes. wa.me links are WhatsApp's own and cost nothing. This maker is free too, with no sign-up and no LUME name on your QR code.",
+        "Is this WhatsApp link generator free?",
+        "Yes, with no sign-up, no limit and no LUME name on your QR code. The WhatsApp link generator works in your browser and makes a standard wa.me link, so your links and QR codes keep working even if you never come back here.",
       ],
       [
         "Does the link or QR code expire?",
@@ -547,4 +563,5 @@ export const products: Article[] = [
     ],
   },
   ...moreProducts,
+  ...nextProducts,
 ];

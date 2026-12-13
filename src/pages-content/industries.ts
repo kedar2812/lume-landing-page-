@@ -1,4 +1,5 @@
 import { moreIndustries } from "./industries-more";
+import { nextIndustries } from "./industries-next";
 import type { Industry } from "./types";
 
 const UPDATED = "2026-12-13";
@@ -15,6 +16,8 @@ export const industries: Industry[] = [
     title: "CRM for clinics: patient enquiries on WhatsApp",
     description:
       "Skin, hair, dental and wellness clinics: every WhatsApp, Instagram and website enquiry in one list, answered within your rules and booked for a consultation.",
+    keyword: "CRM for clinics",
+    topic: "CRM for clinics",
     h1: "Every patient enquiry answered, and the medical ones left to you.",
     lede: "LUME puts every enquiry your clinic gets into one list, with the next follow-up on the right person's screen. Hand the leads you choose to LUME AI, and it answers fees and timings on WhatsApp and books the consultation. Questions about someone's health are left to your team.",
     updated: UPDATED,
@@ -101,6 +104,10 @@ export const industries: Industry[] = [
     ],
     faq: [
       [
+        "What should a CRM for clinics do?",
+        "A CRM for clinics should hold every enquiry from WhatsApp, Instagram, the website and the phone in one list, show who hasn't been answered, remind someone after a consultation, and keep medical questions with the doctor. It isn't a patient record: appointments, prescriptions and billing belong in clinic software.",
+      ],
+      [
         "Will LUME AI give medical advice to a patient?",
         "No. LUME AI is told to leave questions about someone's own health, medication or treatment to a person. The conversation goes to your team, marked Needs you, with the chat ready to pick up.",
       ],
@@ -132,6 +139,8 @@ export const industries: Industry[] = [
     title: "CRM for coaching institutes and admissions",
     description:
       "Admission enquiries for coaching classes and training institutes: parents and students from WhatsApp, forms and fairs in one list, followed up until they enrol.",
+    keyword: "CRM for coaching institutes",
+    topic: "CRM for coaching institutes",
     h1: "From “what are the fees?” to a seat in the batch.",
     lede: "Admission season brings hundreds of enquiries in a few weeks, and most need three or four messages before anyone enrols. LUME keeps every parent and student in one list, gives each counsellor their own day, and lets LUME AI answer fees, dates and batch timings for the enquiries you hand it.",
     updated: UPDATED,
@@ -153,7 +162,7 @@ export const industries: Industry[] = [
     story: {
       lead: "Mrs Kulkarni",
       initials: "MK",
-      from: "Website form, class 11",
+      from: "WhatsApp, class 11",
       beats: [
         {
           from: "lead",
@@ -221,6 +230,10 @@ export const industries: Industry[] = [
     ],
     faq: [
       [
+        "What does a CRM for coaching institutes do?",
+        "A CRM for coaching institutes keeps each admission enquiry with the course, the batch, the parent's number and the next follow-up, and gives every counsellor their own list for the day. At the end of the season it shows which source brought students who really joined.",
+      ],
+      [
         "Can LUME handle an admission season's worth of enquiries at once?",
         "Yes. You can bring in a whole sheet in one go, share the leads between counsellors together, and move many students to the next stage in a single step.",
       ],
@@ -252,6 +265,8 @@ export const industries: Industry[] = [
     title: "CRM for coaches, trainers and nutritionists",
     description:
       "For online coaches, nutritionists and trainers who sell programmes on WhatsApp: every DM and form lead in one list, qualified, followed up and booked for a call.",
+    keyword: "CRM for coaches",
+    topic: "CRM for coaches and nutritionists",
     h1: "Your programme sells in the follow-up, not the first message.",
     lede: "People rarely join a programme the day they ask about it. LUME keeps everyone who asked, tells your team who to write to today, and lets LUME AI answer the questions and book the call for the leads you hand it.",
     updated: UPDATED,
@@ -332,6 +347,10 @@ export const industries: Industry[] = [
     ],
     faq: [
       [
+        "Do I need a CRM for coaches if I work alone?",
+        "Not at first. With ten enquiries a month, labels and a notebook do the job. A CRM for coaches starts to pay when people ask, say they'll think about it, and you can't remember who to write to. Usually that's the first launch or the first paid ad.",
+      ],
+      [
         "Can LUME AI talk about my client's health or diet?",
         "No. It's told to leave questions about someone's own condition, medication or pregnancy to you or your team. LUME AI explains the programme, the price and the next step.",
       ],
@@ -363,6 +382,8 @@ export const industries: Industry[] = [
     title: "Real estate CRM with WhatsApp built in",
     description:
       "For channel partners, brokers and developers' sales teams: portal, ad and walk-in leads in one list, site visits booked on WhatsApp and every buyer followed up.",
+    keyword: "real estate CRM",
+    topic: "Real estate CRM with WhatsApp",
     h1: "The buyer asked five brokers. Be the one who answered.",
     lede: "A property lead has usually messaged several people by the time you see it. LUME brings portal, ad and referral leads into one list, gives each one to somebody, and lets LUME AI write to the ones you choose, answer, and arrange the visit.",
     updated: UPDATED,
@@ -384,10 +405,10 @@ export const industries: Industry[] = [
     story: {
       lead: "Sameer Wagh",
       initials: "SW",
-      from: "Property portal, 2 BHK",
+      from: "WhatsApp, 2 BHK in Baner",
       beats: [
         { from: "lead", at: "8:14 am", text: "Is the 2 BHK in Baner still available?" },
-        { from: "note", at: "8:26 am", text: "This morning's portal leads, handed to LUME AI" },
+        { from: "note", at: "8:26 am", text: "This morning's new enquiries, handed to LUME AI" },
         {
           from: "ai",
           at: "8:27 am",
@@ -403,7 +424,7 @@ export const industries: Industry[] = [
         { from: "lead", at: "8:52 am", text: "Saturday 11 is good. My wife will come too." },
       ],
       states: [
-        { from: 0, pill: "New", line: "2 BHK, Baner, from the portal" },
+        { from: 0, pill: "New", line: "2 BHK, Baner, on WhatsApp" },
         { from: 2, pill: "Talking", line: "Price from your own list" },
         { from: 4, pill: "Needs you", line: "Asked for a price you didn't set" },
         { from: 6, pill: "Ready for you", line: "Site visit on Saturday, 11 am" },
@@ -449,6 +470,10 @@ export const industries: Industry[] = [
     ],
     faq: [
       [
+        "What should a real estate CRM have for a small team?",
+        "A real estate CRM for a small team needs five things: every portal and ad lead in one list, the budget and area on each, an owner, a date for the next follow-up, and site visits on a calendar. Inventory, agreements and payment schedules matter more to developers than to brokers.",
+      ],
+      [
         "Can LUME AI negotiate a property price?",
         "No. It quotes only what's on the list you gave it. When a buyer asks for another number, the chat goes to your agent, who decides what to say.",
       ],
@@ -480,6 +505,8 @@ export const industries: Industry[] = [
     title: "CRM for interior designers and studios",
     description:
       "For interior design and architecture studios: enquiries from Instagram, referrals and your website in one list, briefs collected on WhatsApp, meetings booked.",
+    keyword: "CRM for interior designers",
+    topic: "CRM for interior designers",
     h1: "Design the home. Let LUME remember who asked.",
     lede: "One interior project can be worth a year of small ones, and it often starts with a one-line message. LUME keeps every enquiry with its brief, budget and next step, so a good project never depends on who saw the message first.",
     updated: UPDATED,
@@ -568,6 +595,10 @@ export const industries: Industry[] = [
     ],
     faq: [
       [
+        "What should a CRM for interior designers track?",
+        "A CRM for interior designers should keep the property type, the area, the budget, the possession date and the floor plan beside the conversation, then remind you after the site visit and again after the quote. Drawings and project schedules are better kept in the tools you already use.",
+      ],
+      [
         "Will LUME AI quote a price for a home?",
         "Only amounts you put on its price list, such as a consultation fee or a starting package. For anything else it collects the brief and books the meeting, so the quote comes from you.",
       ],
@@ -593,4 +624,5 @@ export const industries: Industry[] = [
     demo: "See LUME on your studio's enquiries.",
   },
   ...moreIndustries,
+  ...nextIndustries,
 ];

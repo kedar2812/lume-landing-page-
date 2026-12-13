@@ -1,16 +1,25 @@
 "use client";
 import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Rise, Scrub } from "@/motion/scroll";
 import { useReducedMotion } from "@/motion/useReducedMotion";
 import { leak } from "./leak";
 import s from "./cost.module.css";
 import x from "./section.module.css";
 
-const fmt = new Intl.NumberFormat("en-IN");
+const inr = new Intl.NumberFormat("en-IN");
+const fmt = inr;
 
 /** A number that rolls to its new value instead of jumping there. */
-function Rolling({ value, prefix = "" }: { value: number; prefix?: string }) {
+export function Rolling({
+  value,
+  prefix = "",
+  format = inr,
+}: {
+  value: number;
+  prefix?: string;
+  format?: Intl.NumberFormat;
+}) {
   const still = useReducedMotion();
   const mv = useMotionValue(value);
   const [shown, setShown] = useState(value);
@@ -23,12 +32,12 @@ function Rolling({ value, prefix = "" }: { value: number; prefix?: string }) {
   return (
     <>
       {prefix}
-      {fmt.format(still ? value : shown)}
+      {format.format(still ? value : shown)}
     </>
   );
 }
 
-function Dial({
+export function Dial({
   label,
   value,
   set,
@@ -46,11 +55,22 @@ function Dial({
   show: string;
 }) {
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  // On a slow phone a dial gets moved before this code arrives. Where it was left counts.
+  useEffect(() => {
+    const f = requestAnimationFrame(() => {
+      const left = Number(input.current?.value);
+      if (Number.isFinite(left) && left !== value) set(left);
+    });
+    return () => cancelAnimationFrame(f);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as the page comes alive
+  }, []);
   return (
     <div className={s.dial}>
       <label htmlFor={id}>{label}</label>
       <output htmlFor={id}>{show}</output>
       <input
+        ref={input}
         id={id}
         type="range"
         min={min}

@@ -16,6 +16,8 @@ export type Block =
   /** Messages to copy: LUME's library, one press each. */
   | { messages: { when: string; text: string }[] }
   | { note: Text }
+  /** Files to download, kept in public/templates. */
+  | { files: { file: string; name: string; about: string }[] }
   | { shot: string; caption: string };
 
 export type Source = { label: string; url: string };
@@ -28,6 +30,10 @@ type Base = {
   /** The search result's title (the layout adds "· LUME"). */
   title: string;
   description: string;
+  /** The phrase people type to find this page: in its title, its heading and its text (a test holds it there). */
+  keyword: string;
+  /** The subject in plain words, above the heading's own line and part of it: what a slogan leaves out. */
+  topic?: string;
   h1: string;
   /** What the page says in two or three sentences, under the heading. */
   lede: Text;

@@ -151,6 +151,34 @@ function One({ b }: { b: Block }): ReactNode {
         <Rich text={b.note} />
       </aside>
     );
+  if ("files" in b)
+    return (
+      <ul className={s.files}>
+        {b.files.map((f) => (
+          <li key={f.file}>
+            <a href={f.file} download data-track={`Download: ${f.name}`}>
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+              </svg>
+              <span>
+                <b>{f.name}</b>
+                <small>{f.about}</small>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
   if ("shot" in b) return <Shot name={b.shot as ScreenName} caption={b.caption} />;
   return (
     <ul className={s.messages}>

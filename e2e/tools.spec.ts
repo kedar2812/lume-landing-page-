@@ -118,3 +118,36 @@ for (const width of [320, 390, 768, 1440])
       0,
     );
   });
+
+test("the cost calculator: Meta's charge follows the dials and the country", async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("lume-consent", JSON.stringify({ c: "denied", at: Date.now() })),
+  );
+  await page.goto("/tools/whatsapp-cost-calculator");
+  const sum = page.locator("dl").first();
+  await page.getByLabel("Offers, and chats you start").fill("1000");
+  await page.getByLabel("Reminders and confirmations").fill("0");
+  await page.getByLabel("Replies your team sends").fill("3000");
+  await expect(sum).toContainText("₹863.10");
+  await expect(sum).toContainText("₹230.00");
+  await expect(page.getByText("₹1,093", { exact: true })).toBeVisible();
+  await page.getByRole("radio", { name: "Customers in the UAE" }).check();
+  await expect(sum).toContainText("AED 211.50");
+  await expect(sum).toContainText("AED 115.20");
+});
+
+test("the free templates download as the files they say they are", async ({ page, request }) => {
+  for (const [path, files] of [
+    ["/guides/google-sheets-lead-tracker", ["lead-tracker.xlsx"]],
+    ["/guides/admission-enquiry-form", ["admission-enquiry-form.docx", "admission-enquiry-register.xlsx"]],
+  ] as const) {
+    await page.goto(path);
+    for (const f of files) {
+      const link = page.locator(`a[href="/templates/${f}"]`);
+      await expect(link).toBeVisible();
+      const got = await request.get(`/templates/${f}`);
+      expect(got.status(), f).toBe(200);
+      expect((await got.body()).subarray(0, 2).toString(), f).toBe("PK");
+    }
+  }
+});

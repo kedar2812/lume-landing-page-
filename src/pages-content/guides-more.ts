@@ -11,7 +11,8 @@ export const moreGuides: Article[] = [
     title: "WhatsApp Business app vs API: which to use",
     description:
       "WhatsApp Business app or the API (Business Platform)? Cost, users, the 24-hour rule and automation compared for small teams, with a simple way to decide.",
-    h1: "WhatsApp Business app or API: which does a small team need?",
+    keyword: "WhatsApp Business app vs API",
+    h1: "WhatsApp Business app vs API: which does a small team need?",
     lede: "The app is free and made for a person. The API, now called the WhatsApp Business Platform, is made for software. Most small teams start with one and reach for the other sooner than they expected.",
     published: UPDATED,
     updated: UPDATED,
@@ -19,7 +20,7 @@ export const moreGuides: Article[] = [
       { h2: "What's the difference between the WhatsApp Business app and the API?" },
       {
         answer:
-          "The WhatsApp Business app is a free phone app for one person or a few linked devices. The WhatsApp Business API has no screen of its own: it connects your number to a tool where a team can share chats, automate replies and keep records. Meta charges for some API messages, and none sent from the app.",
+          "The WhatsApp Business app is a free phone app for one person or a few linked devices. The WhatsApp Business API has no screen of its own: it connects your number to a tool where a team can share chats, automate replies and keep records. Meta charges for some API messages, and nothing for ordinary chats in the app.",
       },
       { h2: "Side by side" },
       {
@@ -80,6 +81,10 @@ export const moreGuides: Article[] = [
     ],
     faq: [
       [
+        "WhatsApp Business app vs API: which one costs less?",
+        "The app. It's free, and you pay with your own time. With the API, Meta charges for the messages you start and, past a monthly allowance, for replies, and most businesses also pay for the tool that sits on top. Compare the two on hours saved, not only on rupees.",
+      ],
+      [
         "Is the WhatsApp Business API free?",
         "No. Meta charges for certain messages, and the tool you use to reach the API has its own price. The WhatsApp Business app stays free.",
       ],
@@ -119,10 +124,11 @@ export const moreGuides: Article[] = [
     kind: "guide",
     path: "/guides/how-fast-to-reply-to-a-lead",
     name: "How fast to reply to a lead",
-    title: "Lead response time: how fast should you reply?",
+    title: "Lead response time: what the research says",
     description:
       "How quickly should you answer a new enquiry? What the best-known research found, where it falls short for WhatsApp, and how to be faster with the team you have.",
-    h1: "How fast should you reply to a new lead?",
+    keyword: "lead response time",
+    h1: "Lead response time: how fast should you reply?",
     lede: "Everyone says “within five minutes”. Here's where that comes from, what the research can and can't tell you, and what a team of three can really do about it.",
     published: UPDATED,
     updated: UPDATED,
@@ -217,10 +223,11 @@ export const moreGuides: Article[] = [
     kind: "guide",
     path: "/guides/google-sheets-lead-tracker",
     name: "A lead tracker in Google Sheets",
-    title: "Google Sheets lead tracker: columns and formulas",
+    title: "Lead tracker template: Google Sheets and Excel",
     description:
-      "Build a lead tracker in Google Sheets in ten minutes: the 11 columns that matter, formulas that show who's late, colours for today, and when to move on.",
-    h1: "A lead tracker in Google Sheets that really gets used",
+      "A free lead tracker template for Excel and Google Sheets: 11 columns that matter, formulas that show who's late today, and a count of which source brings buyers.",
+    keyword: "lead tracker",
+    h1: "A free lead tracker template that really gets used",
     lede: "Many lead sheets are abandoned because they have 25 columns and no reminder. This one has eleven, and tells you each morning who to write to.",
     published: UPDATED,
     updated: UPDATED,
@@ -229,6 +236,19 @@ export const moreGuides: Article[] = [
       {
         answer:
           "A lead tracker needs a name, a phone number, the source, what they want, a stage, an owner, the last contact date and the next follow-up date. The next follow-up date matters most: sort by it every morning and the sheet becomes a to-do list instead of a record of people you forgot.",
+      },
+      {
+        files: [
+          {
+            file: "/templates/lead-tracker.xlsx",
+            name: "Free lead tracker template",
+            about:
+              "Excel and Google Sheets. The eleven columns, the formulas, the colours and a weekly count.",
+          },
+        ],
+      },
+      {
+        p: "To use it in Google Sheets, upload the file to Google Drive, open it, and choose **File**, then **Save as Google Sheets**. No sign-up is needed. If you'd rather build it yourself, the rest of this page shows how.",
       },
       { h2: "The eleven columns" },
       {
@@ -297,6 +317,14 @@ export const moreGuides: Article[] = [
     ],
     faq: [
       [
+        "Is the lead tracker template free?",
+        "Yes, with no sign-up. Download the Excel file, open it in Excel or Google Sheets, delete the example rows and start. Change the columns as you like, but keep the next follow-up date and the Status formula.",
+      ],
+      [
+        "Can I use this lead tracker for real estate?",
+        "Yes. Use Wants for the size, area and budget, rename the Visit booked stage to Site visit, and put the deal value in Worth. [The follow-up schedule for property leads](/guides/real-estate-lead-follow-up) goes well with it.",
+      ],
+      [
         "How do I stop Google Sheets changing phone numbers?",
         "Select the phone column and choose Format, Number, Plain text before you paste. Otherwise Sheets may drop the plus sign or turn a long number into something like 9.19E+11.",
       ],
@@ -331,6 +359,7 @@ export const moreGuides: Article[] = [
     title: "DPDP Act: lead data rules for small businesses",
     description:
       "What India's Digital Personal Data Protection Act means for a small business that collects leads: key dates, consent, safeguards, and a checklist to start with.",
+    keyword: "DPDP Act",
     h1: "The DPDP Act and your lead data, in plain words",
     lede: "If you keep people's names and phone numbers for business, India's data protection law is about you, even if you're three people and a spreadsheet. Here's what it asks for, and what to tidy up first.",
     published: UPDATED,

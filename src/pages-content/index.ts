@@ -21,6 +21,7 @@ function strings(v: unknown, out: string[] = []): string[] {
           "sources",
           "kind",
           "shot",
+          "file",
           "id",
           "updated",
           "published",
@@ -28,6 +29,7 @@ function strings(v: unknown, out: string[] = []): string[] {
           "from",
           "tone",
           "initials",
+          "keyword",
         ].includes(k)
       )
         continue;
@@ -48,7 +50,7 @@ export const HUBS = [
   {
     path: "/for",
     name: "Use cases",
-    title: "Lead management by industry",
+    title: "CRM by industry: clinics, coaching, property",
     h1: "Pick your kind of business.",
     description:
       "How clinics, coaching institutes, estate agents, studios and agencies use LUME to answer every WhatsApp and Instagram enquiry and follow it up on time.",
@@ -56,7 +58,7 @@ export const HUBS = [
   {
     path: "/compare",
     name: "Compare",
-    title: "LUME compared, fairly",
+    title: "WhatsApp CRM and lead tools compared, fairly",
     h1: "LUME next to the others, honestly.",
     description:
       "LUME beside Privyr, TeleCRM, WATI, AiSensy, Interakt, Gallabox and DoubleTick: what each is for, when the other is the better choice, with sources.",

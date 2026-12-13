@@ -1,0 +1,44 @@
+.place {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--ground-2);
+}
+.place label {
+  position: relative;
+  cursor: pointer;
+}
+.place input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.place span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.place input:checked + span {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+}
+.place input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* A rupee figure is longer than a count of leads: it shrinks before it would touch the edge. */
+.big {
+  font-size: clamp(3rem, 7.5vw, 6.2rem);
+  overflow-wrap: anywhere;
+}

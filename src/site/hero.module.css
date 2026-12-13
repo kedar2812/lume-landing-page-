@@ -166,6 +166,9 @@
 }
 /* What LUME is, in plain words above the headline (sentence case, never a tracked kicker). */
 .what {
+  display: block;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   margin: 0 0 clamp(14px, 2vh, 22px);
   font-size: clamp(0.95rem, 1.2vw, 1.1rem);
   font-weight: 550;

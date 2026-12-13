@@ -15,9 +15,11 @@ import s from "./page.module.css";
 
 /** Each tool's own code loads on its own page only. */
 const WaLink = dynamic(() => import("./WaLink").then((m) => m.WaLink));
+const WaCost = dynamic(() => import("./WaCost").then((m) => m.WaCost));
 const TOOLS: Record<string, () => ReactNode> = {
   "/tools/missed-lead-calculator": () => <Cost bare />,
   "/tools/whatsapp-link-generator": () => <WaLink />,
+  "/tools/whatsapp-cost-calculator": () => <WaCost />,
 };
 
 function Hero({
@@ -26,7 +28,7 @@ function Hero({
   side,
   children,
 }: {
-  page: { path: string; name: string; h1: string; lede?: string };
+  page: { path: string; name: string; topic?: string; h1: string; lede?: string };
   read?: boolean;
   side?: ReactNode;
   children?: ReactNode;
@@ -37,7 +39,9 @@ function Hero({
         <Crumbs page={page} />
         <div className={`${s.heroIn} ${side ? "" : s.one}`}>
           <div>
-            <h1 className={`${s.h1} ${read ? s.h1Read : ""}`}>{page.h1}</h1>
+            <h1 className={`${s.h1} ${read ? s.h1Read : ""}`}>
+              {page.topic && <span className={s.topic}>{page.topic}</span>} {page.h1}
+            </h1>
             {page.lede && (
               <p className={s.lede}>
                 <Rich text={page.lede} />

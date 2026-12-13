@@ -12,6 +12,7 @@ export const moreVersus: Versus[] = [
     title: "Gallabox alternative for small sales teams",
     description:
       "LUME and Gallabox compared: an AI inbox for WhatsApp, Instagram and web chat, or a lead list with WhatsApp inside. Published prices and a fair verdict.",
+    keyword: "Gallabox alternative",
     h1: "Looking for a Gallabox alternative?",
     lede: "Gallabox brings WhatsApp, Instagram and website chat into one inbox, with chatbots and AI agents that answer. LUME begins with the lead: who owns it, what was said, and when somebody should write again.",
     updated: READ,
@@ -98,6 +99,10 @@ export const moreVersus: Versus[] = [
     ],
     faq: [
       [
+        "When does a Gallabox alternative make sense?",
+        "When your trouble isn't answering new chats but remembering old ones. Choose a Gallabox alternative such as LUME if each lead needs an owner and several follow-ups over weeks. Stay with Gallabox if you want flows that answer everyone who writes, day and night.",
+      ],
+      [
         "Does LUME have a chatbot?",
         "It doesn't put a menu bot in front of everyone who writes. LUME AI holds a real conversation with the leads you hand it, and someone new waits in a short list until your team adds them.",
       ],
@@ -127,6 +132,7 @@ export const moreVersus: Versus[] = [
     title: "DoubleTick alternative for following up leads",
     description:
       "LUME and DoubleTick compared: WhatsApp broadcasts, catalogues and ordering bots, or lead follow-up with a clear next step. Published prices and an honest verdict.",
+    keyword: "DoubleTick alternative",
     h1: "Looking for a DoubleTick alternative?",
     lede: "DoubleTick is made for businesses that sell products over WhatsApp: broadcasts, catalogues, ordering bots and a team inbox. LUME is made for businesses that sell after a conversation, where the hard part is remembering everyone.",
     updated: READ,
@@ -214,6 +220,10 @@ export const moreVersus: Versus[] = [
       "Keep your number where it is until you're ready. It has to be released there before LUME can connect it, and LUME plans that day with you.",
     ],
     faq: [
+      [
+        "Who needs a DoubleTick alternative?",
+        "Businesses that sell a service instead of stock. DoubleTick suits catalogues, broadcasts and orders on WhatsApp. You need a DoubleTick alternative when a sale takes a consultation, a visit or a quote, and the hard part is following up until the person decides.",
+      ],
       [
         "Can LUME send WhatsApp broadcasts?",
         "LUME can message a group of leads you pick, with a template Meta has approved, paced through your working hours. It's meant for people who already know you. For regular campaigns to thousands, use a broadcast tool.",

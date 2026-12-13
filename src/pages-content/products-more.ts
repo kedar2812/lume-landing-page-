@@ -8,9 +8,11 @@ export const moreProducts: Article[] = [
     kind: "product",
     path: "/lume-ai",
     name: "LUME AI",
-    title: "LUME AI: a WhatsApp AI agent with your rules",
+    title: "WhatsApp AI agent for business, on your rules",
     description:
       "LUME AI talks to the leads you choose on WhatsApp: your prices, your free times, the lead's own language. It hands over to a person when it should. How it works.",
+    keyword: "WhatsApp AI agent",
+    topic: "LUME AI, a WhatsApp AI agent for follow-up",
     h1: "An AI that follows up, and knows when to stop.",
     lede: "You pick the leads and the goal. LUME AI writes to them on WhatsApp, answers from what you've told it, follows up on your days and books the call. When a question needs a person, it stops and tells you.",
     published: UPDATED,
@@ -80,6 +82,10 @@ export const moreProducts: Article[] = [
     ],
     faq: [
       [
+        "What is a WhatsApp AI agent?",
+        "A WhatsApp AI agent reads what a customer writes and answers in normal language, instead of following a tree of buttons. LUME AI is one made for sales follow-up: it works on the leads you hand it, inside the prices, times and limits you set, and passes the chat to a person when it should.",
+      ],
+      [
         "Does LUME AI reply to every WhatsApp message by itself?",
         "No. It talks to the leads a person has handed it, and answers them when they write back. Someone new waits for your team to add them first.",
       ],
@@ -112,9 +118,11 @@ export const moreProducts: Article[] = [
     kind: "product",
     path: "/uae",
     name: "LUME in the UAE",
-    title: "WhatsApp CRM for UAE and Dubai businesses",
+    title: "CRM for Dubai and UAE teams, with WhatsApp",
     description:
       "Lead management with WhatsApp built in, for clinics, estate agents and agencies in Dubai and the UAE: dirhams, your working week, Arabic and English replies.",
+    keyword: "CRM for Dubai",
+    topic: "CRM for Dubai and UAE businesses",
     h1: "For UAE teams whose customers write on WhatsApp.",
     lede: "Your customers write in two languages, at all hours, and they may be asking others too. LUME puts every enquiry in one list, gives it an owner, and brings it back on the day you promised to write.",
     published: UPDATED,
@@ -183,6 +191,10 @@ export const moreProducts: Article[] = [
       },
     ],
     faq: [
+      [
+        "What should a CRM for Dubai businesses handle?",
+        "A CRM for Dubai teams should price in dirhams, follow your own working week, read numbers from many countries correctly, and cope with customers who switch between English and Arabic. It should also say plainly where the data is kept, because many owners want it on a server they control.",
+      ],
       [
         "Does LUME work with a UAE WhatsApp number?",
         "Yes. LUME connects a WhatsApp Business number from any country where Meta offers the connection. If the number is already in use in the WhatsApp Business app, [coexistence](/guides/whatsapp-coexistence) lets you keep the app.",

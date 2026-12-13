@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 const list = (kinds: Page["kind"][]) =>
   ALL.filter((p) => kinds.includes(p.kind)).map(
-    (p) => `- [${p.h1}](https://lumecrm.in${p.path}): ${p.description}`,
+    (p) => `- [${p.title}](https://lumecrm.in${p.path}): ${p.description}`,
   );
 
 /** LUME in plain text for AI assistants (llmstxt.org): what it is, for whom, and where to read more. */

@@ -1,4 +1,6 @@
 import { moreGuides } from "./guides-more";
+import { nextGuides } from "./guides-next";
+import { salesGuides } from "./guides-sales";
 import { tradeGuides } from "./guides-trade";
 import type { Article } from "./types";
 
@@ -13,6 +15,7 @@ export const guides: Article[] = [
     title: "How to manage WhatsApp leads without losing any",
     description:
       "A simple daily routine for WhatsApp leads: five labels, one rule before you close a chat, a 14-day follow-up plan, and the signs you've outgrown doing it by hand.",
+    keyword: "manage WhatsApp leads",
     h1: "How to manage WhatsApp leads without losing any",
     lede: "You don't need software to start. You need five labels, one rule and fifteen minutes a day. Here's the routine, and how to tell when it stops being enough.",
     published: UPDATED,
@@ -114,9 +117,10 @@ export const guides: Article[] = [
     kind: "guide",
     path: "/guides/whatsapp-follow-up-messages",
     name: "WhatsApp follow-up messages",
-    title: "30 WhatsApp follow-up messages to copy",
+    title: "30 WhatsApp follow-up messages for clients",
     description:
       "WhatsApp follow-up messages for leads who went quiet: after the price, after a visit, after a missed call, and the last one. Copy, change the brackets, send.",
+    keyword: "WhatsApp follow-up messages",
     h1: "30 WhatsApp follow-up messages you can copy",
     lede: "Press copy, change what's in the brackets, and send. They're short on purpose: a follow-up should feel like a person remembering, not a campaign.",
     published: UPDATED,
@@ -325,10 +329,11 @@ export const guides: Article[] = [
     kind: "guide",
     path: "/guides/whatsapp-business-multiple-users",
     name: "One WhatsApp number, many people",
-    title: "WhatsApp Business: multiple users, one number",
+    title: "WhatsApp Business with multiple users, one number",
     description:
       "How several people can use one WhatsApp Business number: linked devices, the paid plan, or a shared tool through Meta's official connection. Limits of each option.",
-    h1: "How to use one WhatsApp Business number with several people",
+    keyword: "WhatsApp Business with multiple users",
+    h1: "WhatsApp Business with multiple users on one number: your options",
     lede: "There are three honest ways to do it and one risky one. Which is right depends on how many of you there are, and whether you need to know who said what.",
     published: UPDATED,
     updated: UPDATED,
@@ -400,6 +405,10 @@ export const guides: Article[] = [
     ],
     faq: [
       [
+        "Is WhatsApp Business with multiple users free?",
+        "For up to four linked devices beside the phone, yes. Beyond that, WhatsApp Business with multiple users costs money: Meta's paid plan adds devices where it's available, and a shared tool adds separate sign-ins and a record of who replied.",
+      ],
+      [
         "How many devices can use one WhatsApp Business account?",
         "One phone and up to four linked devices at the same time in the free app. Meta's paid options allow up to ten, and they aren't available to every account yet.",
       ],
@@ -440,6 +449,7 @@ export const guides: Article[] = [
     title: "WhatsApp coexistence: app and API, one number",
     description:
       "WhatsApp coexistence lets one number work in the Business app and on the API together. What syncs, what stops working, and what to check before connecting yours.",
+    keyword: "WhatsApp coexistence",
     h1: "WhatsApp coexistence: keep the app and connect the number",
     lede: "Until recently, connecting your number to a business tool meant losing WhatsApp on your phone. Coexistence changed that. Here's what it does, what it switches off, and what to check first.",
     published: UPDATED,
@@ -535,4 +545,6 @@ export const guides: Article[] = [
   },
   ...moreGuides,
   ...tradeGuides,
+  ...nextGuides,
+  ...salesGuides,
 ];

@@ -1,5 +1,6 @@
 import type { Versus } from "./types";
 import { moreVersus } from "./versus-more";
+import { nextVersus } from "./versus-next";
 
 const UPDATED = "2026-12-13";
 
@@ -17,6 +18,7 @@ export const versus: Versus[] = [
     title: "Privyr alternative for teams that share leads",
     description:
       "LUME and Privyr compared fairly: solo phone app or shared team workspace, WhatsApp and AI replies, data on your own server, and when Privyr is the better pick.",
+    keyword: "Privyr alternative",
     h1: "Looking for a Privyr alternative?",
     lede: "Privyr is a light, phone-first way to message new leads from your own WhatsApp. LUME is for the point after that, when several people share the leads and replies have to happen even while everyone is busy.",
     updated: UPDATED,
@@ -107,6 +109,10 @@ export const versus: Versus[] = [
     ],
     faq: [
       [
+        "When is it worth looking for a Privyr alternative?",
+        "Look for a Privyr alternative when several people share the same leads, when you want the WhatsApp conversation itself kept on the lead, or when the data has to sit on your own server. If you work alone from your phone and alerts are all you need, staying is sensible.",
+      ],
+      [
         "Is LUME cheaper than Privyr?",
         "Privyr has a free plan, so for one person it costs less. LUME is priced for a team and discussed on the demo, because it depends on how many people will use it.",
       ],
@@ -139,6 +145,7 @@ export const versus: Versus[] = [
     title: "TeleCRM alternative for WhatsApp-first teams",
     description:
       "LUME and TeleCRM side by side: calling floor or WhatsApp conversations, what each one includes, where data sits, published prices, and who should pick which.",
+    keyword: "TeleCRM alternative",
     h1: "Looking for a TeleCRM alternative?",
     lede: "TeleCRM is built for people who sell by phone, with a dialler and call recording at its centre. LUME is built for people who sell in messages. The right one depends on what your team does for most of the day.",
     updated: UPDATED,
@@ -221,6 +228,10 @@ export const versus: Versus[] = [
     ],
     faq: [
       [
+        "Who should look for a TeleCRM alternative?",
+        "Teams whose customers would rather write than talk. If your day is a hundred calls, a TeleCRM alternative without a dialler will slow you down. If your day is WhatsApp messages, booked calls and follow-ups, you're paying for a dialler you don't use.",
+      ],
+      [
         "Can LUME record calls?",
         "No. You can log a call, its outcome and a note on the lead, and set what happens next. If recordings are essential, TeleCRM is the better fit.",
       ],
@@ -250,6 +261,7 @@ export const versus: Versus[] = [
     title: "WATI alternative for following up leads",
     description:
       "LUME and WATI compared: a WhatsApp platform for support and campaigns, or a lead list with WhatsApp inside. Published prices, strengths and who should pick which.",
+    keyword: "WATI alternative",
     h1: "Looking for a WATI alternative?",
     lede: "WATI is a WhatsApp platform: a team inbox, campaigns, bots and AI agents across channels. LUME starts from the other end, with the lead. Every person has an owner, a stage and a next step, and WhatsApp is where the conversation happens.",
     updated: UPDATED,
@@ -332,6 +344,10 @@ export const versus: Versus[] = [
     ],
     faq: [
       [
+        "What should I check before choosing a WATI alternative?",
+        "Check three things in any WATI alternative: what happens to your WhatsApp number while you move, whether Meta's message charges carry a mark-up, and how the tool brings back someone who stopped replying. Ask to see all three on your own leads, not in a slide.",
+      ],
+      [
         "Is LUME a WhatsApp Business API provider?",
         "LUME connects your number through Meta's official connection, but it isn't sold as an API or a bulk sender. It's the place your leads and their follow-ups live.",
       ],
@@ -361,6 +377,7 @@ export const versus: Versus[] = [
     title: "AiSensy alternative for one-to-one selling",
     description:
       "LUME and AiSensy compared: WhatsApp marketing and chatbots, or lead follow-up with AI inside your rules. What each is for, add-on prices, and an honest verdict.",
+    keyword: "AiSensy alternative",
     h1: "Looking for an AiSensy alternative?",
     lede: "AiSensy is built for WhatsApp marketing: campaigns, chatbots and automation on the WhatsApp Business API. LUME is built for what comes after someone replies, when a real person has a question and a decision to make.",
     updated: UPDATED,
@@ -446,6 +463,10 @@ export const versus: Versus[] = [
     ],
     faq: [
       [
+        "Is there an AiSensy alternative for small service teams?",
+        "Yes. If you sell appointments, courses or projects, you need an AiSensy alternative that starts with the person and not with the campaign: an owner, a stage and a date for the next message. LUME is built that way. For broadcasts to a large list, AiSensy remains the better fit.",
+      ],
+      [
         "Can LUME send a WhatsApp campaign?",
         "You can start a run on leads you choose, with your approved templates, paced and inside your hours. It's meant for hundreds of warm leads, not a cold list of lakhs.",
       ],
@@ -476,6 +497,7 @@ export const versus: Versus[] = [
     title: "Interakt alternative for service businesses",
     description:
       "LUME and Interakt compared: WhatsApp and Instagram automation for online stores, or lead follow-up for service businesses. Published prices and honest advice.",
+    keyword: "Interakt alternative",
     h1: "Looking for an Interakt alternative?",
     lede: "Interakt does a lot for online stores: WhatsApp and Instagram automation, order messages and plenty of integrations. LUME is for businesses where nobody adds to cart, because they want to talk to someone first.",
     updated: UPDATED,
@@ -561,6 +583,10 @@ export const versus: Versus[] = [
     ],
     faq: [
       [
+        "What's a good Interakt alternative if I don't run a shop?",
+        "Look for an Interakt alternative that has follow-ups and stages at its centre, instead of carts and order updates. A clinic, an institute or a designer needs to know who to write to today. LUME is made for that, and so are some of the other tools in [LUME's comparisons](/compare).",
+      ],
+      [
         "Can LUME reply to Instagram comments?",
         "That isn't something to choose LUME for today. LUME's work starts when a person has asked you something and needs a reply and a follow-up.",
       ],
@@ -583,4 +609,5 @@ export const versus: Versus[] = [
     demo: "See your own leads in LUME.",
   },
   ...moreVersus,
+  ...nextVersus,
 ];

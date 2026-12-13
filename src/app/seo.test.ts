@@ -20,7 +20,7 @@ const ev = { waitUntil: () => undefined } as never;
 describe("search and sharing (website spec §8; SEO foundation 2026-12-12)", () => {
   it("says what LUME is, for whom, in the title and description", () => {
     expect(metadata.title).toMatchObject({
-      default: "LUME — lead management for teams that sell on WhatsApp",
+      default: "LUME: lead management software with WhatsApp built in",
     });
     expect(String(metadata.description)).toMatch(/WhatsApp/);
     expect(metadata.openGraph?.siteName).toBe("LUME");

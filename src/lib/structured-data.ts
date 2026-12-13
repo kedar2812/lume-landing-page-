@@ -26,6 +26,7 @@ export function structuredData(): Record<string, unknown>[] {
       "@type": "WebSite",
       "@id": `${SITE}/#website`,
       name: "LUME",
+      alternateName: ["LUME CRM", "lumecrm.in"],
       url: SITE,
       inLanguage: "en-IN",
       publisher: { "@id": `${SITE}/#organization` },

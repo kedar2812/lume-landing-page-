@@ -6,7 +6,9 @@ test("the homepage names its one address and its sharing picture", async ({ page
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://lumecrm.in");
   const og = await page.locator('meta[property="og:image"]').getAttribute("content");
   expect(og).toMatch(/opengraph-image/);
-  await expect(page.getByText("Lead management with WhatsApp built in")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Lead management software with WhatsApp built in",
+  );
   const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join();
   expect(ld).toContain('"FAQPage"');
 });

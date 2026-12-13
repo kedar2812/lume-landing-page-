@@ -11,6 +11,8 @@ export const moreIndustries: Industry[] = [
     title: "CRM for marketing agencies and their leads",
     description:
       "For marketing, web and creative agencies: win your own clients with proper follow-up, and show the clients you run ads for what happened to every lead you sent.",
+    keyword: "CRM for marketing agencies",
+    topic: "CRM for marketing agencies",
     h1: "You bring the leads. Show what happened to them.",
     lede: "Agencies lose accounts over a sentence: “the leads weren't good.” Often they were, and nobody called. LUME keeps your own pipeline in order, and gives a client their own LUME where every lead you bring has an owner, a reply and an outcome.",
     updated: UPDATED,
@@ -32,10 +34,10 @@ export const moreIndustries: Industry[] = [
     story: {
       lead: "Jatin Mehra",
       initials: "JM",
-      from: "Website form, furniture showroom",
+      from: "WhatsApp, furniture showroom",
       beats: [
         { from: "lead", at: "3:02 pm", text: "Can you run ads for our showroom? What do you charge?" },
-        { from: "note", at: "3:15 pm", text: "The week's website leads, handed to LUME AI" },
+        { from: "note", at: "3:15 pm", text: "Added as a lead and handed to LUME AI" },
         {
           from: "ai",
           at: "3:16 pm",
@@ -59,7 +61,7 @@ export const moreIndustries: Industry[] = [
         },
       ],
       states: [
-        { from: 0, pill: "New", line: "From your website form" },
+        { from: 0, pill: "New", line: "From the WhatsApp button on your website" },
         { from: 3, pill: "Talking", line: "Spends ₹80,000 a month" },
         { from: 6, pill: "Ready for you", line: "Call tomorrow, 4:30 pm" },
       ],
@@ -99,6 +101,10 @@ export const moreIndustries: Industry[] = [
     ],
     faq: [
       [
+        "What should a CRM for marketing agencies do?",
+        "Two jobs. A CRM for marketing agencies should move your own proposals along, and it should show what happened to the leads you bring to clients: who was answered, how quickly, and who bought. Campaign reporting and billing sit in other tools.",
+      ],
+      [
         "Can an agency see its client's leads in LUME?",
         "If the client gives you a login. Their admin picks your role, so you might see sources and outcomes without seeing phone numbers, and they can end the access at any time.",
       ],
@@ -128,9 +134,11 @@ export const moreIndustries: Industry[] = [
     kind: "industry",
     path: "/for/travel-agencies",
     name: "Travel agencies",
-    title: "CRM for travel agencies and tour planners",
+    title: "Travel agency CRM: enquiries, quotes, follow-up",
     description:
       "For travel agents and tour operators: trip enquiries with dates, travellers and budget in one list, quotes followed up on WhatsApp before the fares change.",
+    keyword: "travel agency CRM",
+    topic: "Travel agency CRM",
     h1: "They asked three agents for Bali. Follow up first.",
     lede: "A trip enquiry is worth the most in its first few hours and is usually buried under the next one. LUME keeps the dates, the travellers and the budget on each lead, and reminds someone before the quote goes cold.",
     updated: UPDATED,
@@ -220,6 +228,10 @@ export const moreIndustries: Industry[] = [
     ],
     faq: [
       [
+        "What does a travel agency CRM need?",
+        "A travel agency CRM needs the dates, the number of travellers, the destination and the budget on each enquiry, a reminder before the quote expires, and the whole chat in one place. Bookings, tickets and supplier payments belong in your booking system.",
+      ],
+      [
         "Can LUME AI quote flights?",
         "No, fares change by the hour and LUME AI only quotes amounts on the list you gave it. It can share package starting prices and pass the rest to a planner.",
       ],
@@ -251,6 +263,8 @@ export const moreIndustries: Industry[] = [
     title: "Gym CRM: from trial enquiry to membership",
     description:
       "For gyms, yoga, dance and martial arts studios: every trial enquiry from WhatsApp, Instagram and the front desk in one list, followed up until they join.",
+    keyword: "gym CRM",
+    topic: "Gym CRM, for studios too",
     h1: "The trial was free. Forgetting to follow up wasn't.",
     lede: "Most people who ask about a membership mean it that day. LUME helps you answer that evening, keeps track of who's coming for a trial, and reminds somebody to write the morning after.",
     updated: UPDATED,
@@ -331,6 +345,10 @@ export const moreIndustries: Industry[] = [
     ],
     faq: [
       [
+        "Is a gym CRM the same as gym management software?",
+        "No. A gym CRM looks after people who haven't joined yet: enquiries, trials and follow-ups. Gym management software looks after members: attendance, renewals and payments. Many gyms need both, and it's worth knowing which one you're short of before you pay for either.",
+      ],
+      [
         "Can LUME AI book a trial class?",
         "It books one-to-one visits and calls, in the hours you've opened. For a group class, where many people share one time, it finds out which day they want and your desk adds the name.",
       ],
@@ -362,6 +380,8 @@ export const moreIndustries: Industry[] = [
     title: "CRM for salons, spas and bridal studios",
     description:
       "For salons, spas and make-up artists: bridal and package enquiries from Instagram and WhatsApp in one list, dates checked, deposits followed up, no one missed.",
+    keyword: "CRM for salons",
+    topic: "CRM for salons and spas",
     h1: "A bride asked on Sunday. Somebody should have answered.",
     lede: "Walk-ins look after themselves. It's the bridal trial, the keratin package and the group booking that need a proper reply and a second message. LUME keeps those from slipping away between appointments.",
     updated: UPDATED,
@@ -442,6 +462,10 @@ export const moreIndustries: Industry[] = [
     ],
     faq: [
       [
+        "What's the difference between a CRM for salons and booking software?",
+        "Booking software fills chairs with people who know what they want. A CRM for salons follows the ones still deciding: the bride comparing three artists, or the client asking about a package. If most of your bookings are walk-ins and repeat haircuts, start with booking software.",
+      ],
+      [
         "Can LUME AI confirm a wedding date?",
         "Not unless you've opened that time for booking. A date it wasn't given goes to you, because only you know whether you can take it.",
       ],
@@ -473,6 +497,8 @@ export const moreIndustries: Industry[] = [
     title: "CRM for wedding planners, venues and events",
     description:
       "For wedding planners, venues, caterers and photographers: date, guests and budget on every enquiry, quotes followed up on WhatsApp, and no couple left waiting.",
+    keyword: "CRM for wedding planners",
+    topic: "CRM for wedding planners and venues",
     h1: "One couple, eleven messages, one chance.",
     lede: "Couples shortlist quickly and compare everyone's reply. LUME keeps the date, the guest count and the budget beside each enquiry, and tells your team exactly who to write to this morning.",
     updated: UPDATED,
@@ -494,10 +520,10 @@ export const moreIndustries: Industry[] = [
     story: {
       lead: "Arjun Talwar",
       initials: "AT",
-      from: "Website form, reception",
+      from: "WhatsApp, reception",
       beats: [
         { from: "lead", at: "12:05 pm", text: "Is your lawn free on 22 November? Around 400 guests" },
-        { from: "note", at: "12:18 pm", text: "New website enquiries, handed to LUME AI" },
+        { from: "note", at: "12:18 pm", text: "Today's new enquiries, handed to LUME AI" },
         {
           from: "ai",
           at: "12:19 pm",
@@ -557,6 +583,10 @@ export const moreIndustries: Industry[] = [
       "Your bookings come from one planner who handles every couple for you.",
     ],
     faq: [
+      [
+        "What should a CRM for wedding planners keep?",
+        "A CRM for wedding planners should keep the date, the venue, the guest count, the budget and who in the family is deciding, with every quote and message beside them. Then it should say who to write to today, because couples compare replies within a few days.",
+      ],
       [
         "Can LUME show who asked first for a date?",
         "Yes. Add the event date as a field and filter by it. Each enquiry keeps the day and time it came in, so the order is never an argument.",

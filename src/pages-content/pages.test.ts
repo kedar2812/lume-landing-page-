@@ -51,6 +51,35 @@ describe("every written page", () => {
     expect(words).not.toMatch(/every open lead has a next|is never answered by LUME AI/i);
   });
 
+  it.each(ALL.map((p) => [p.path, p] as const))(
+    "%s says what people search for, without stuffing",
+    (_, p) => {
+      const flat = (s: string) =>
+        s
+          .toLowerCase()
+          .replace(/\*\*|\]\([^)]*\)|\[/g, "")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      const key = flat(p.keyword);
+      const times = (s: string) => ` ${flat(s)} `.split(` ${key} `).length - 1;
+      // In the result's title and in the page's own heading: a slogan alone tells a searcher nothing.
+      for (const w of key.split(" ")) expect(flat(p.title).split(" "), `title: ${w}`).toContain(w);
+      expect(times(`${p.topic ?? ""} ${p.h1}`), "heading").toBe(1);
+      // And in what the page says, as often as a person would: at least once, never for the count.
+      const body = flat(wordsOf(p));
+      const said = ` ${body} `.split(` ${key} `).length - 1;
+      expect(said, "said").toBeGreaterThanOrEqual(3);
+      expect((said * key.split(" ").length) / body.split(" ").length, "share of the words").toBeLessThan(
+        0.035,
+      );
+    },
+  );
+
+  it("goes after a different search on every page", () => {
+    const all = ALL.map((p) => p.keyword.toLowerCase());
+    expect(new Set(all).size).toBe(all.length);
+  });
+
   it.each(ALL.map((p) => [p.path, p] as const))("%s has questions answered in full", (_, p) => {
     expect(p.faq.length).toBeGreaterThanOrEqual(3);
     for (const [q, a] of p.faq) {
@@ -85,6 +114,12 @@ describe("use cases", () => {
         i.path,
       ).toBe(true);
     }
+  });
+  it("only have LUME AI write freely to someone who wrote on WhatsApp", () => {
+    // Someone who filled in a form gets an approved template first (WhatsApp's rule, and LUME's).
+    for (const i of industries)
+      if (i.story.beats.some((b) => b.from === "ai"))
+        expect(i.story.from, i.path).not.toMatch(/form|portal|sheet/i);
   });
   it("never have LUME AI repeat a price or a date only a person could give", () => {
     for (const i of industries)

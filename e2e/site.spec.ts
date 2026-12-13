@@ -71,7 +71,7 @@ test("the keyboard: skip link first, then the menu", async ({ page, browserName 
 test("reduced motion: the headline is there and nothing loops", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your leads are going cold.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your leads are going cold.");
   const running = await page.evaluate(
     () =>
       document
@@ -199,7 +199,7 @@ test.describe("without JavaScript", () => {
 
   test("every section reads in its finished state, and the FAQ opens", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your leads are going cold.");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Your leads are going cold.");
     for (const h of [
       "Leads come in from everywhere. Replies go out when someone remembers.",
       "Now do the sum on your own leads.",

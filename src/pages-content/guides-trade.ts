@@ -11,7 +11,8 @@ export const tradeGuides: Article[] = [
     title: "Admission enquiry follow-up: a 21-day plan",
     description:
       "A follow-up plan for coaching classes and institutes: what to send parents on day 0, 1, 3, 7, 14 and 21, ready-made messages, and five numbers worth tracking.",
-    h1: "Admission enquiries: a 21-day follow-up plan",
+    keyword: "admission enquiry follow-up",
+    h1: "Admission enquiry follow-up, planned for 21 days",
     lede: "Parents rarely decide on the first call. They ask, compare, talk at home, and then choose the institute that stayed in touch without pestering. Here's a plan a team of two can keep up.",
     published: UPDATED,
     updated: UPDATED,
@@ -121,6 +122,10 @@ export const tradeGuides: Article[] = [
     ],
     faq: [
       [
+        "How many times should you follow up an admission enquiry?",
+        "Six times over three weeks is enough for most courses: the same day, then days 1, 3, 7, 14 and 21. A good admission enquiry follow-up brings something new each time, such as a demo class, a timetable or a fee date, and stops the moment a family says no.",
+      ],
+      [
         "How many times should you follow up with a parent?",
         "Five to seven useful messages over three weeks is reasonable when they asked first. Space them out, and stop the moment they say they've decided.",
       ],
@@ -152,6 +157,7 @@ export const tradeGuides: Article[] = [
     title: "WhatsApp replies for clinics: 18 to copy",
     description:
       "WhatsApp replies for a clinic's front desk: prices, bookings, reminders, medical questions you shouldn't answer in chat, and follow-up after a consultation.",
+    keyword: "WhatsApp replies for clinics",
     h1: "WhatsApp replies for clinics, ready to copy",
     lede: "The front desk answers the same eight questions all day, usually with a patient standing in front of them. Save these once, and keep the medical questions where they belong: with the doctor.",
     published: UPDATED,
@@ -271,6 +277,10 @@ export const tradeGuides: Article[] = [
     ],
     faq: [
       [
+        "Can a receptionist use the same WhatsApp replies for clinics every time?",
+        "Yes, as a start. Save these as quick replies, then change the name and one detail before sending. Anything about symptoms, results or medicines shouldn't have a saved reply at all. It goes to the doctor.",
+      ],
+      [
         "Can a clinic give medical advice on WhatsApp?",
         "A front desk shouldn't. India has guidelines for registered doctors who practise telemedicine, with their own rules on identity, consent and records. A casual chat with the desk isn't that, so send medical questions to a consultation.",
       ],
@@ -302,6 +312,7 @@ export const tradeGuides: Article[] = [
     title: "WhatsApp Business app setup for sales: 45 minutes",
     description:
       "Set up the WhatsApp Business app so it works for sales: greeting and away messages, quick replies, labels, catalogue and a link for your bio, with words to copy.",
+    keyword: "WhatsApp Business app",
     h1: "Set up the WhatsApp Business app for sales",
     lede: "The free app does more than most businesses ask of it. Give it 45 minutes and it will greet new people, cover your evenings, answer the usual questions in two taps, and show which chats are worth money.",
     published: UPDATED,
@@ -439,7 +450,8 @@ export const tradeGuides: Article[] = [
     title: "Facebook lead ads to WhatsApp: what works",
     description:
       "Two ways to get Facebook and Instagram ad leads talking on WhatsApp: lead forms or click-to-WhatsApp ads. What each costs you, what to send first, and when.",
-    h1: "From a Facebook ad to a WhatsApp conversation",
+    keyword: "Facebook lead ads to WhatsApp",
+    h1: "Facebook lead ads to WhatsApp: the two ways that work",
     lede: "You pay for the lead the moment the form is sent. Whether it was worth it is decided in the hours after, and that's the part most campaigns leave to chance.",
     published: UPDATED,
     updated: UPDATED,
@@ -539,6 +551,10 @@ export const tradeGuides: Article[] = [
       },
     ],
     faq: [
+      [
+        "Is there a free way to send Facebook lead ads to WhatsApp?",
+        "There's a manual one. Download the new leads each morning and message them from your phone. It costs nothing but the minutes. Sending Facebook lead ads to WhatsApp automatically needs a connector and usually a WhatsApp Business Platform number, and both have a cost.",
+      ],
       [
         "How fast should I message a Facebook lead?",
         "While they still remember filling in the form, which means minutes if you can. There's [research on reply speed](/guides/how-fast-to-reply-to-a-lead), with its limits explained.",
