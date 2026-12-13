@@ -16,6 +16,7 @@ import { waLink, hello } from "@/site/whatsapp-link";
 import { Blocks, Crumbs, dated, Questions, Related, slug, Sources, Table, Tile } from "./parts";
 import { PageShell } from "./PageShell";
 import { Rich } from "./Rich";
+import { WithAi } from "@/site/AiName";
 import { hubLd, jsonLd } from "./search";
 import { Story } from "./Story";
 import { Waiting } from "./Waiting";
@@ -58,7 +59,12 @@ function Hero({
         <div className={`${s.heroIn} ${side ? "" : s.one}`}>
           <div>
             <h1 className={`${s.h1} ${read ? s.h1Read : ""}`}>
-              {page.topic && <span className={s.topic}>{page.topic}</span>} {page.h1}
+              {page.topic && (
+                <span className={s.topic}>
+                  <WithAi text={page.topic} />
+                </span>
+              )}{" "}
+              <WithAi text={page.h1} />
             </h1>
             {page.lede && (
               <p className={s.lede}>

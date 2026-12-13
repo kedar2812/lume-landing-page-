@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { Rise, Scrub } from "@/motion/scroll";
 import { INSTAGRAM_NOTE } from "./instagram";
+import { WithAi } from "./AiName";
 import { AiMark } from "./Stage";
 import s from "./inside.module.css";
 import x from "./section.module.css";
@@ -42,7 +43,9 @@ function Tile({
   return (
     <div ref={ref} className={`${s.tile} ${className}`} onPointerMove={lit}>
       <div className={s.words}>
-        <h3>{name}</h3>
+        <h3>
+          <WithAi text={name} chip={name === "LUME AI"} />
+        </h3>
         <p>{line}</p>
         {note && <small className={s.note}>{note}</small>}
       </div>

@@ -1,9 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- both themes' captures are plain <img> pairs, swapped by CSS */
 "use client";
 import { useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { SCREENS, srcOf, type ScreenName } from "@/lib/screens";
 import { useReducedMotion } from "@/motion/useReducedMotion";
+import { WithAi } from "./AiName";
 import { INSTAGRAM_NOTE } from "./instagram";
 import s from "./product.module.css";
 import x from "./section.module.css";
@@ -79,6 +80,16 @@ export function Product() {
     window.scrollTo({ top: top + ((i + 0.5) / TABS.length) * room, behavior: "smooth" });
   };
   const tab = TABS[n]!;
+  // On a phone the detail shows first; a tap shows the whole screen. A new screen starts on its detail again.
+  const [wholeAt, setWholeAt] = useState<number | null>(null);
+  const whole = wholeAt === n;
+  const look = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    e.currentTarget.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    e.currentTarget.setAttribute("data-look", "");
+  };
   // On a phone the names are a strip: keep the one in view in view.
   const names = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -103,16 +114,30 @@ export function Product() {
             <div ref={names} className={s.tabs} role="group" aria-label="Choose a LUME screen">
               {TABS.map((t, i) => (
                 <button key={t.id} type="button" aria-pressed={i === n} onClick={() => go(i)}>
-                  <span>{t.label}</span>
+                  <span>
+                    <WithAi text={t.label} />
+                  </span>
                 </button>
               ))}
             </div>
             <p className={s.line} aria-live="polite" key={tab.id}>
-              {tab.line}
+              <WithAi text={tab.line} />
               {tab.note && <small>{tab.note}</small>}
             </p>
           </div>
-          <div className={s.frame} role="img" aria-label={`LUME's ${tab.label} screen`}>
+          <div
+            className={s.frame}
+            role="img"
+            aria-label={`LUME's ${tab.label} screen`}
+            data-whole={whole ? "" : undefined}
+            onPointerMove={look}
+            onPointerLeave={(e) => e.currentTarget.removeAttribute("data-look")}
+            onClick={() => setWholeAt((w) => (w === n ? null : n))}
+          >
+            <span className={s.hint} aria-hidden="true">
+              <span data-computer="">Point anywhere to look closer</span>
+              <span data-phone="">{whole ? "Tap to look closer" : "Tap for the whole screen"}</span>
+            </span>
             {TABS.map((t, i) => {
               const shot = SCREENS[t.id];
               const size = { width: shot.width / 2, height: shot.height / 2 };

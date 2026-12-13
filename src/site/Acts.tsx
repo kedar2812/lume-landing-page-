@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { WithAi } from "./AiName";
 import s from "./acts.module.css";
 import u from "./ui.module.css";
 
@@ -153,7 +154,9 @@ export function Acts() {
                   {a.word}
                 </button>
               </h3>
-              <p className={s.line}>{a.line}</p>
+              <p className={s.line}>
+                <WithAi text={a.line} />
+              </p>
               <div className={s.stage} aria-hidden="true">
                 <Image
                   className={s.art}

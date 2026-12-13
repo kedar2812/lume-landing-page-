@@ -3,7 +3,8 @@
   position: fixed;
   z-index: 60;
   right: max(18px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom));
+  /* Above the WhatsApp button in the corner. */
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 74px);
   width: min(360px, calc(100vw - 24px));
   padding: 22px 20px 20px;
   border-radius: 26px;

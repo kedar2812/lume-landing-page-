@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Rise, Scrub } from "@/motion/scroll";
+import { WithAi } from "./AiName";
 import s from "./whatsapp.module.css";
 import x from "./section.module.css";
 import u from "./ui.module.css";
@@ -112,7 +113,9 @@ export function Whatsapp() {
             {FACTS.map(([t, d], i) => (
               <Rise key={t} delay={i * 0.08}>
                 <dt>{t}</dt>
-                <dd>{d}</dd>
+                <dd>
+                  <WithAi text={d} />
+                </dd>
               </Rise>
             ))}
           </dl>

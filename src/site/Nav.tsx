@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/theme/ThemeProvider";
+import { WithAi } from "./AiName";
 import s from "./nav.module.css";
 
 const LINKS = [
@@ -54,7 +55,7 @@ export function Nav() {
       <nav aria-label="LUME" className={s.links} id="site-menu">
         {LINKS.map(([href, label]) => (
           <Link key={href} href={href} aria-current={here(href)} onClick={() => setOpen(false)}>
-            {label}
+            <WithAi text={label} />
           </Link>
         ))}
       </nav>

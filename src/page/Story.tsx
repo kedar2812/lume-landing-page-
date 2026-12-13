@@ -1,4 +1,5 @@
 "use client";
+import { WithAi } from "@/site/AiName";
 import Image from "next/image";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -66,7 +67,7 @@ export function Story({ story, title }: { story: Told; title: string }) {
               </ol>
             </div>
             <p className={s.example}>
-              An example, with a made-up name. LUME AI talks to the leads a person hands it.
+              An example, with a made-up name. <WithAi text="LUME AI" /> talks to the leads a person hands it.
             </p>
           </div>
 

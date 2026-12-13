@@ -26,9 +26,34 @@ const leave = (page: Page) =>
     document.dispatchEvent(new Event("visibilitychange"));
   });
 
+test.describe("a first visit", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("the page waits, blurred and still, until the choice is made", async ({ page }) => {
+    await page.goto("/");
+    const card = page.getByRole("dialog", { name: "Cookie choices" });
+    await expect(card).toBeVisible();
+    await expect(card.getByRole("button", { name: "Essential only" })).toBeFocused();
+    // Behind it nothing can be reached.
+    expect(await page.locator(".site").evaluate((e) => e.closest("[inert]") !== null)).toBe(true);
+    const y = await page.evaluate(() => scrollY);
+    await page.mouse.wheel(0, 1200);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => scrollY)).toBe(y);
+    await card.getByRole("button", { name: "Essential only" }).click();
+    await expect(card).toBeHidden();
+    expect(await page.locator(".site").evaluate((e) => e.closest("[inert]") === null)).toBe(true);
+    await page.mouse.wheel(0, 1200);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y);
+  });
+});
+
 test("the cookie card: asked once, Allow is kept, and the footer opens it again", async ({ page }) => {
+  await page.evaluate(() => localStorage.clear()).catch(() => undefined);
   await page.goto("/");
-  const card = page.getByRole("region", { name: "Cookie choices" });
+  await page.evaluate(() => localStorage.removeItem("lume-consent"));
+  await page.reload();
+  const card = page.getByRole("dialog", { name: "Cookie choices" });
   await expect(card).toBeVisible();
   await card.getByRole("button", { name: "Allow" }).click();
   await expect(card).toBeHidden();

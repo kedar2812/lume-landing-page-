@@ -145,14 +145,46 @@
   height: 100%;
   object-fit: cover;
   object-position: top left;
-  transform-origin: var(--to);
 }
-/* The picture arrives whole, then moves in on the part worth reading. */
-@media (prefers-reduced-motion: no-preference) {
-  .shot[data-on="true"] img {
-    transform: scale(var(--zoom));
-    transition: transform 2600ms cubic-bezier(0.3, 0, 0.1, 1) 700ms;
+/* A computer: the screen looks closer wherever the pointer is, and settles back when it leaves. */
+@media (hover: hover) and (pointer: fine) {
+  .frame {
+    cursor: zoom-in;
   }
+  .shot img {
+    transform-origin: var(--mx, 50%) var(--my, 50%);
+    transition:
+      transform 520ms var(--ease),
+      transform-origin 160ms linear;
+  }
+  .frame[data-look] .shot[data-on="true"] img {
+    transform: scale(1.85);
+  }
+}
+.hint {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 12, 20, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+.frame[data-look] .hint {
+  opacity: 0;
+}
+.hint [data-phone] {
+  display: none;
 }
 .shot img[data-shot="dark"] {
   display: none;
@@ -221,7 +253,30 @@
     font-size: 0.98rem;
   }
 }
+/* A phone: the part worth reading, large enough to read; a tap shows the whole screen, and back. */
+@media (max-width: 900px), (hover: none) {
+  .frame {
+    cursor: pointer;
+  }
+  .shot img {
+    transform: scale(calc(var(--zoom) * 1.35));
+    transform-origin: var(--to);
+    transition: transform 560ms var(--ease);
+  }
+  .frame[data-whole] .shot img {
+    transform: none;
+  }
+  .hint [data-computer] {
+    display: none;
+  }
+  .hint [data-phone] {
+    display: inline;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .shot img {
+    transition: none;
+  }
   .shot,
   .line {
     transition: none;

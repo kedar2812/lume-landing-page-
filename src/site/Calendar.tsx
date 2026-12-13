@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Rise, Scrub, Tilt } from "@/motion/scroll";
+import { WithAi } from "./AiName";
 import { AiMark } from "./Stage";
 import s from "./calendar.module.css";
 import x from "./section.module.css";
@@ -68,7 +69,8 @@ export function Calendar() {
         <div className={x.head}>
           <Scrub id="cal-h" className={x.h2} text="Calls get booked inside LUME, on the times you give it." />
           <p className={x.lede}>
-            Tell LUME the days and hours you take calls. When a lead asks for one of them on WhatsApp, LUME AI
+            Tell LUME the days and hours you take calls. When a lead asks for one of them on WhatsApp,{" "}
+            <WithAi text="LUME AI" />
             says yes and the call is on the calendar as its reply goes out, with a Google Meet link if you
             want one.
           </p>
@@ -149,7 +151,9 @@ export function Calendar() {
                 </div>
               </div>
               <div className={`${u.window} ${s.times2}`} aria-hidden="true">
-                <b>Calls LUME AI may say yes to</b>
+                <b>
+                  <WithAi text="Calls LUME AI may say yes to" />
+                </b>
                 <dl>
                   <div>
                     <dt>Days</dt>
@@ -182,7 +186,7 @@ export function Calendar() {
             Calendly bookings and the meetings on your Google Calendar sit on the same week.
           </Rise>
           <Rise as="li" delay={0.18}>
-            A time you didn’t offer is never booked. LUME AI offers the free ones instead.
+            A time you didn’t offer is never booked. <WithAi text="LUME AI" /> offers the free ones instead.
           </Rise>
         </ul>
       </div>

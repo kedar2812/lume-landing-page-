@@ -299,6 +299,13 @@
   }
 }
 
+/* On a short screen the buttons reach the bottom: the hint would sit on them. */
+@media (max-height: 820px) {
+  .hint {
+    display: none;
+  }
+}
+
 /* Reduced motion: no pinning, no field; the two beats one after the other. */
 .flat {
   height: auto;

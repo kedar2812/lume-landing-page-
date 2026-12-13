@@ -6,6 +6,7 @@ import { Rise } from "@/motion/scroll";
 import { byPath, type Block, type Page, type QA, type Source } from "@/pages-content";
 import { artOf } from "@/lib/art";
 import { SCREENS, srcOf, type ScreenName } from "@/lib/screens";
+import { WithAi } from "@/site/AiName";
 import { Copy } from "./Copy";
 import { Rich } from "./Rich";
 import { trail } from "./search";
@@ -112,8 +113,18 @@ export function Table({ head, rows, note }: { head: string[]; rows: string[][]; 
 }
 
 function One({ b }: { b: Block }): ReactNode {
-  if ("h2" in b) return <h2 id={slug(b.h2)}>{b.h2}</h2>;
-  if ("h3" in b) return <h3>{b.h3}</h3>;
+  if ("h2" in b)
+    return (
+      <h2 id={slug(b.h2)}>
+        <WithAi text={b.h2} />
+      </h2>
+    );
+  if ("h3" in b)
+    return (
+      <h3>
+        <WithAi text={b.h3} />
+      </h3>
+    );
   if ("p" in b)
     return (
       <p>
@@ -212,7 +223,9 @@ export function Questions({ faq }: { faq: QA[] }) {
           {faq.map(([q, a]) => (
             <details key={q} className={s.q}>
               <summary>
-                <span>{q}</span>
+                <span>
+                  <WithAi text={q} />
+                </span>
                 <svg
                   viewBox="0 0 24 24"
                   width="22"
@@ -251,7 +264,9 @@ export function Tile({ page, delay = 0 }: { page: Page; delay?: number }) {
       <Link href={page.path} className={art ? `night ${s.withArt}` : undefined}>
         {art && <Image src={art} alt="" width={800} height={1067} sizes="(max-width: 700px) 92vw, 420px" />}
         <span className={s.kind}>{KIND[page.kind]}</span>
-        <b>{page.name}</b>
+        <b>
+          <WithAi text={page.name} />
+        </b>
         {/* A lit card says its name; a use case adds the message that starts it. */}
         {(page.kind === "industry" || !art) && (
           <span className={s.tileLine}>

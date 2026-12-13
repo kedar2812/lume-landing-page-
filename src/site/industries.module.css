@@ -138,6 +138,9 @@
   .pin {
     position: sticky;
     top: 0;
+    /* Clear of the header bar, so the heading is never under it. */
+    padding-top: 76px;
+    box-sizing: border-box;
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -146,5 +149,9 @@
   }
   .window {
     overflow: visible;
+  }
+  /* The heading and a whole card always fit the window, on a laptop's short screen too. */
+  .card {
+    height: clamp(240px, calc(100svh - 390px), 452px);
   }
 }

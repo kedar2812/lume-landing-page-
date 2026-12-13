@@ -17,8 +17,8 @@
 .word {
   font-size: clamp(3.2rem, 1rem + 8.4vw, 9rem);
   font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.95;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
 }
 .word button {
   padding: 0;
@@ -207,7 +207,8 @@
   .word {
     grid-column: 1;
     grid-row: var(--row);
-    color: rgba(255, 255, 255, 0.13);
+    /* Solid, never see-through: where two letters met, a see-through grey drew a darker seam. */
+    color: #22252e;
     transform: translateX(0);
     transition:
       color 500ms ease,

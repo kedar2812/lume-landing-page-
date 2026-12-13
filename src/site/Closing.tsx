@@ -5,6 +5,7 @@ import { Rise, Scrub } from "@/motion/scroll";
 import { Band, Lift } from "./ClosingMotion";
 import s from "./closing.module.css";
 import x from "./section.module.css";
+import { AiName, WithAi } from "./AiName";
 import { QA } from "./faq";
 import { guides, industries, products, versus } from "@/pages-content";
 
@@ -43,7 +44,9 @@ export function Faq() {
           {QA.map(([q, a]) => (
             <details key={q} name="faq" className={s.item}>
               <summary>
-                <span>{q}</span>
+                <span>
+                  <WithAi text={q} />
+                </span>
                 <svg
                   viewBox="0 0 24 24"
                   width="22"
@@ -56,7 +59,9 @@ export function Faq() {
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               </summary>
-              <p>{a}</p>
+              <p>
+                <WithAi text={a} />
+              </p>
             </details>
           ))}
         </div>
@@ -82,7 +87,7 @@ export function Footer() {
           <p className={s.google}>
             Continue with Google is optional. It lets you import the Google Sheets you pick in Google’s own
             picker, and shows your meetings with leads from calendars you own. Only if you switch on Google
-            Meet links does LUME add the calls LUME AI books to a “LUME calls” calendar of its own, with a
+            Meet links does LUME add the calls <AiName /> books to a “LUME calls” calendar of its own, with a
             Meet link; it never changes your own calendars or events. See the{" "}
             <Link href="/privacy">privacy policy</Link> for exactly what LUME reads and adds. LUME’s use of
             information received from Google APIs adheres to the{" "}
@@ -105,7 +110,9 @@ export function Footer() {
               <ul>
                 {list.map((p) => (
                   <li key={p.path}>
-                    <Link href={p.path}>{p.name}</Link>
+                    <Link href={p.path}>
+                      <WithAi text={p.name} />
+                    </Link>
                   </li>
                 ))}
               </ul>

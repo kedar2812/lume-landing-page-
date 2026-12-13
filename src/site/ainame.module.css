@@ -1,0 +1,25 @@
+.name {
+  white-space: nowrap;
+}
+.mark,
+.chip {
+  display: inline-grid;
+  place-items: center;
+  margin-right: 0.24em;
+  vertical-align: -0.13em;
+}
+.mark img {
+  width: 0.98em;
+  height: 0.98em;
+}
+.chip {
+  width: 1.22em;
+  height: 1.22em;
+  vertical-align: -0.24em;
+  border-radius: 0.32em;
+  background: #fff;
+}
+.chip img {
+  width: 0.82em;
+  height: 0.82em;
+}

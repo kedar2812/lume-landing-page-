@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { withAi } from "@/site/AiName";
 
 const PART = /\*\*([^*]+)\*\*|\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+)\)/g;
 
@@ -8,9 +9,9 @@ export function Rich({ text }: { text: string }) {
   const out: ReactNode[] = [];
   let at = 0;
   for (const m of text.matchAll(PART)) {
-    if (m.index > at) out.push(text.slice(at, m.index));
-    if (m[1]) out.push(<strong>{m[1]}</strong>);
-    else if (m[3]!.startsWith("/")) out.push(<Link href={m[3]!}>{m[2]}</Link>);
+    if (m.index > at) out.push(withAi(text.slice(at, m.index)));
+    if (m[1]) out.push(<strong>{withAi(m[1])}</strong>);
+    else if (m[3]!.startsWith("/")) out.push(<Link href={m[3]!}>{withAi(m[2]!)}</Link>);
     else
       out.push(
         <a href={m[3]} target="_blank" rel="noopener">
@@ -19,7 +20,7 @@ export function Rich({ text }: { text: string }) {
       );
     at = m.index + m[0].length;
   }
-  if (at < text.length) out.push(text.slice(at));
+  if (at < text.length) out.push(withAi(text.slice(at)));
   return (
     <>
       {out.map((n, i) => (

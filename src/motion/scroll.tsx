@@ -2,6 +2,9 @@
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { useReducedMotion } from "./useReducedMotion";
+import { WithAi } from "@/site/AiName";
+import aim from "@/site/ainame.module.css";
+import Image from "next/image";
 
 /**
  * The page's scroll language, in three pieces used everywhere: a heading whose words light up as it's read down
@@ -14,14 +17,26 @@ function Word({
   p,
   from,
   to,
+  ai,
 }: {
   children: string;
   p: MotionValue<number>;
   from: number;
   to: number;
+  /** "LUME" of "LUME AI": the feature's mark goes in front of it. */
+  ai?: boolean;
 }) {
   const opacity = useTransform(p, [from, to], [0.16, 1]);
-  return <motion.span style={{ opacity }}>{children} </motion.span>;
+  return (
+    <motion.span style={{ opacity }}>
+      {ai && (
+        <span className={aim.mark}>
+          <Image src="/brand/lume-ai-mark.svg" alt="" width={20} height={20} />
+        </span>
+      )}
+      {children}{" "}
+    </motion.span>
+  );
 }
 
 export function Scrub({
@@ -43,7 +58,7 @@ export function Scrub({
   if (still)
     return (
       <Tag id={id} className={className}>
-        {text}
+        <WithAi text={text} />
       </Tag>
     );
   return (
@@ -54,6 +69,7 @@ export function Scrub({
           p={scrollYProgress}
           from={i / (words.length + 0.6)}
           to={(i + 1.6) / (words.length + 0.6)}
+          ai={w === "LUME" && /^AI\b/.test(words[i + 1] ?? "")}
         >
           {w}
         </Word>
