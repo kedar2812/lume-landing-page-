@@ -6,3 +6,4 @@ playwright-report/
 e2e/__review__/
 .lighthouseci/
 public/screens/
+public/google*.html
