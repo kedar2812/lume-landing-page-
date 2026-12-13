@@ -33,6 +33,8 @@ const OF: Record<string, string> = {
   "/guides/real-estate-lead-follow-up": "real-estate",
   "/guides/admission-enquiry-form": "clipboard",
   "/guides/wati-vs-aisensy-vs-interakt": "balance",
+  "/guides/whatsapp-business-quick-replies": "phones",
+  "/guides/whatsapp-business-labels": "manage",
 };
 /** The picture's name, or null for a page that has none. */
 export function artName(path: string): string | null {

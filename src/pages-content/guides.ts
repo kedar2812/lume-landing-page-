@@ -1,4 +1,5 @@
 import { moreGuides } from "./guides-more";
+import { appGuides } from "./guides-app";
 import { nextGuides } from "./guides-next";
 import { salesGuides } from "./guides-sales";
 import { tradeGuides } from "./guides-trade";
@@ -547,4 +548,5 @@ export const guides: Article[] = [
   ...tradeGuides,
   ...nextGuides,
   ...salesGuides,
+  ...appGuides,
 ];
