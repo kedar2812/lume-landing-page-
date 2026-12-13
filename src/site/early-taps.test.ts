@@ -51,7 +51,8 @@ describe("taps made before the page's code is ready", () => {
     el("menu").click();
     const t = early().taps[0]!;
     expect(owed(t, t.at + FRESH_MS - 1)).toBe(true);
-    expect(owed(t, t.at + FRESH_MS)).toBe(false);
+    // A hair past it: a tap's time has decimals, and adding then taking away a round number can land just short.
+    expect(owed(t, t.at + FRESH_MS + 0.01)).toBe(false);
   });
   it("a button with nothing to show is pressed only if React can't have heard it", () => {
     el("copy").click();
