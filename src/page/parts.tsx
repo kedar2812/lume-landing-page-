@@ -1,8 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- both themes' captures are plain <img> pairs, swapped by CSS */
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Rise } from "@/motion/scroll";
 import { byPath, type Block, type Page, type QA, type Source } from "@/pages-content";
+import { artOf } from "@/lib/art";
 import { SCREENS, srcOf, type ScreenName } from "@/lib/screens";
 import { Copy } from "./Copy";
 import { Rich } from "./Rich";
@@ -243,9 +245,11 @@ const KIND: Record<Page["kind"], string> = {
 };
 /** A page as a card in a list. */
 export function Tile({ page, delay = 0 }: { page: Page; delay?: number }) {
+  const art = artOf(page.path);
   return (
     <Rise as="li" delay={delay} className={s.tile}>
-      <Link href={page.path}>
+      <Link href={page.path} className={art ? `night ${s.withArt}` : undefined}>
+        {art && <Image src={art} alt="" width={800} height={1067} sizes="(max-width: 700px) 92vw, 420px" />}
         <span className={s.kind}>{KIND[page.kind]}</span>
         <b>{page.name}</b>
         <span className={s.tileLine}>{page.kind === "industry" ? `“${page.first}”` : page.description}</span>

@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <noscript>
           <style>
             {
-              "[data-rise]{animation:none!important}[data-scrub] span{opacity:1!important}[data-tilt]{transform:none!important;opacity:1!important}[data-story],[data-story] *{height:auto!important;max-height:none!important}[data-story]>*{position:static!important}[data-rail]{height:auto!important}[data-rail]>*{position:static!important;height:auto!important;padding-block:60px}[data-rail]>*>*{overflow-x:auto!important}"
+              "[data-rise]{animation:none!important}[data-scrub] span{opacity:1!important}[data-tilt]{transform:none!important;opacity:1!important}[data-story],[data-story] *{height:auto!important;max-height:none!important}[data-story]>*{position:static!important}[data-rail]{height:auto!important}[data-rail]>*{position:static!important;height:auto!important;padding-block:60px}[data-rail]>*>*{overflow-x:auto!important}[data-acts],[data-acts]>*{height:auto!important;position:static!important}[data-acts] *{opacity:1!important;visibility:visible!important;transform:none!important}[data-acts] .wrap,[data-acts] article{display:grid!important;grid-template:none!important;height:auto!important}[data-acts] article>*{grid-area:auto!important}"
             }
           </style>
         </noscript>

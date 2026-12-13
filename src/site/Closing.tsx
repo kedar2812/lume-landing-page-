@@ -9,15 +9,16 @@ import { QA } from "./faq";
 import { guides, industries, products, versus } from "@/pages-content";
 
 const OWN = [
-  "Every business runs its own LUME. Nothing is shared with any other.",
-  "Google Sheets, Calendly, Google Calendar and WhatsApp stay off until you switch them on.",
-  "Your leads leave your server only for the integrations you chose.",
+  "One business, one LUME. Nothing shared.",
+  "Integrations stay off until you switch them on.",
+  "Leads leave only for the ones you chose.",
 ];
 
 /** Where the data lives, said once and large: it's the question every owner asks before the demo. */
 export function Own() {
   return (
-    <Band className={`${x.section} ${s.own}`} labelledBy="own-h">
+    <Band className={`night ${x.section} ${s.own}`} labelledBy="own-h">
+      <Image className={s.server} src="/art/server.webp" alt="" width={1536} height={1024} sizes="100vw" />
       <div className="wrap">
         <Scrub id="own-h" className={s.statement} text="Your own LUME, on your own server." />
         <ul className={s.ownList}>

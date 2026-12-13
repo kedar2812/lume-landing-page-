@@ -1,7 +1,7 @@
 /* Six screens of scroll for six screens of LUME. */
 .section {
   position: relative;
-  height: 560vh;
+  height: 400vh;
   margin-top: calc(var(--space-section) / 2);
 }
 .pin {

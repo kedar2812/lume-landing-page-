@@ -4,13 +4,14 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { Scrub } from "@/motion/scroll";
+import { artOf } from "@/lib/art";
 import { useReducedMotion } from "@/motion/useReducedMotion";
 import s from "./industries.module.css";
 
 type Card = { path: string; name: string; first: string };
 
 /**
- * The same first message, in ten trades: a rail that travels sideways as the page scrolls down (computers), or by
+ * The same first message, in every trade: a rail that travels sideways as the page scrolls down (computers), or by
  * a swipe (phones, reduced motion, no script). Each card leads to that trade's own page.
  */
 export function Industries({ cards }: { cards: Card[] }) {
@@ -71,7 +72,15 @@ export function Industries({ cards }: { cards: Card[] }) {
           <motion.ul ref={rail} className={s.rail} style={held ? { x } : undefined}>
             {cards.map((c) => (
               <li key={c.path} onFocus={follow}>
-                <Link href={c.path} className={s.card}>
+                <Link href={c.path} className={`night ${s.card}`}>
+                  <Image
+                    className={s.art}
+                    src={artOf(c.path)!}
+                    alt=""
+                    width={800}
+                    height={1067}
+                    sizes="340px"
+                  />
                   <span className={s.name}>{c.name}</span>
                   <span className={s.bubble}>
                     {c.first}
@@ -79,7 +88,6 @@ export function Industries({ cards }: { cards: Card[] }) {
                       <Image src="/brand/whatsapp-glyph-green.svg" alt="" width={13} height={13} /> WhatsApp
                     </small>
                   </span>
-                  <span className={s.see}>See how LUME answers</span>
                 </Link>
               </li>
             ))}

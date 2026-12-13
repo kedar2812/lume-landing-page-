@@ -14,7 +14,7 @@ export const moreProducts: Article[] = [
     keyword: "WhatsApp AI agent",
     topic: "LUME AI, a WhatsApp AI agent for follow-up",
     h1: "An AI that follows up, and knows when to stop.",
-    lede: "You pick the leads and the goal. LUME AI writes to them on WhatsApp, answers from what you've told it, follows up on your days and books the call. When a question needs a person, it stops and tells you.",
+    lede: "You pick the leads and the goal. LUME AI writes, answers, follows up and books. When it needs a person, it stops.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [
@@ -124,7 +124,7 @@ export const moreProducts: Article[] = [
     keyword: "CRM for Dubai",
     topic: "CRM for Dubai and UAE businesses",
     h1: "For UAE teams whose customers write on WhatsApp.",
-    lede: "Your customers write in two languages, at all hours, and they may be asking others too. LUME puts every enquiry in one list, gives it an owner, and brings it back on the day you promised to write.",
+    lede: "Two languages, all hours, one list. Every enquiry gets an owner and a day to write back.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [

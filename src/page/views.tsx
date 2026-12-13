@@ -1,6 +1,14 @@
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
+import { Acts as ThreeActs } from "@/site/Acts";
+import { Ai } from "@/site/Ai";
+import { Calendar } from "@/site/Calendar";
+import { Own } from "@/site/Closing";
 import { Cost } from "@/site/Cost";
+import { Inside } from "@/site/Inside";
+import { Whatsapp } from "@/site/Whatsapp";
+import Image from "next/image";
+import { artOf } from "@/lib/art";
 import { Rise, Scrub, Tilt } from "@/motion/scroll";
 import type { Article, Industry, Page, Versus } from "@/pages-content";
 import u from "@/site/ui.module.css";
@@ -16,6 +24,16 @@ import s from "./page.module.css";
 /** Each tool's own code loads on its own page only. */
 const WaLink = dynamic(() => import("./WaLink").then((m) => m.WaLink));
 const WaCost = dynamic(() => import("./WaCost").then((m) => m.WaCost));
+/** What a product page shows before it says anything: the product, moving. */
+const SCENES: Record<string, () => ReactNode> = {
+  "/lume-ai": () => <Ai />,
+  "/whatsapp-lead-management": () => <Whatsapp />,
+  "/whatsapp-crm": () => <Inside />,
+  "/lead-management-software": () => <ThreeActs />,
+  "/crm-for-small-business": () => <Inside />,
+  "/own-server": () => <Own />,
+  "/uae": () => <Calendar />,
+};
 const TOOLS: Record<string, () => ReactNode> = {
   "/tools/missed-lead-calculator": () => <Cost bare />,
   "/tools/whatsapp-link-generator": () => <WaLink />,
@@ -71,7 +89,22 @@ export function IndustryView({ page: p }: { page: Industry }) {
   const about = `LUME for ${p.name.toLowerCase()}`;
   return (
     <PageShell demo={p.demo} about={about} ld={jsonLd(p)}>
-      <Hero page={p} side={<Waiting text={p.first} />}>
+      <Hero
+        page={p}
+        side={
+          <div className={`night ${s.lit}`}>
+            <Image
+              src={artOf(p.path)!}
+              alt=""
+              width={800}
+              height={1067}
+              sizes="(max-width: 820px) 92vw, 420px"
+              priority
+            />
+            <Waiting text={p.first} />
+          </div>
+        }
+      >
         <Acts about={about} />
       </Hero>
 
@@ -292,6 +325,7 @@ export function ArticleView({ page: p }: { page: Article }) {
         )}
       </Hero>
       {tool && <div className={s.tool}>{tool}</div>}
+      {SCENES[p.path]?.()}
       <div className={`wrap ${s.read}`}>
         <nav className={s.toc} aria-label="On this page">
           <b>On this page</b>

@@ -14,7 +14,7 @@ export const nextProducts: Article[] = [
     keyword: "CRM for small business",
     topic: "CRM for small business in India",
     h1: "You don't need a big system. You need nobody forgotten.",
-    lede: "Most CRMs were designed for companies with a sales department and somebody to run the software. A team of five selling on WhatsApp needs far less, and needs it to work from the first morning.",
+    lede: "A team of five selling on WhatsApp needs far less than a big CRM, and needs it to work from the first morning.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [

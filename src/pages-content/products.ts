@@ -16,7 +16,7 @@ export const products: Article[] = [
     keyword: "WhatsApp lead management",
     topic: "WhatsApp lead management software",
     h1: "Your WhatsApp is full of customers you haven't answered.",
-    lede: "WhatsApp is a wonderful place to talk and a terrible place to keep a list. LUME puts the list around it: who each person is, what they want, who's looking after them, and when to write next.",
+    lede: "WhatsApp is a wonderful place to talk and a terrible place to keep a list. LUME puts the list around it.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [
@@ -117,7 +117,7 @@ export const products: Article[] = [
       "What a WhatsApp CRM does, the three kinds sold in India, what to check before you choose, and how LUME works for teams that sell in conversations.",
     keyword: "WhatsApp CRM",
     h1: "A WhatsApp CRM should remember people, not just send messages.",
-    lede: "Search for a WhatsApp CRM and you'll find campaign tools, chatbots and contact managers under one name. Here's how to tell them apart, what to check, and where LUME fits.",
+    lede: "Campaign tools, chatbots and contact lists all use the name. Here's how to tell them apart.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [
@@ -220,7 +220,7 @@ export const products: Article[] = [
     keyword: "lead management software",
     topic: "Lead management software",
     h1: "Somebody asked. Who's answering, and when?",
-    lede: "Lead management is that one question, asked about every person, every day. LUME answers it for teams whose enquiries come from ads, Instagram, forms and referrals, and who close on WhatsApp.",
+    lede: "One question, asked about every person, every day. LUME answers it.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [
@@ -311,7 +311,7 @@ export const products: Article[] = [
     keyword: "self-hosted CRM",
     topic: "A self-hosted CRM, installed for you",
     h1: "Your customer list shouldn't live in someone else's house.",
-    lede: "Most CRMs keep every customer's data together in one big system. Each business that uses LUME gets a LUME of its own, on its own server, with its own database. Nobody else's leads are in there.",
+    lede: "Each business gets a LUME of its own, on its own server. Nobody else's leads are in there.",
     published: UPDATED,
     updated: UPDATED,
     blocks: [

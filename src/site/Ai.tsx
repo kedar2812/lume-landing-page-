@@ -96,22 +96,10 @@ const CASES: Case[] = [
 ];
 
 const RULES = [
-  [
-    "Only your prices",
-    "LUME AI quotes from your price list. An amount that isn't on the list is held back before it can be sent.",
-  ],
-  [
-    "Only your times",
-    "It says yes to a call inside the days and hours you give it, and checks the calendar again as it books.",
-  ],
-  [
-    "A person when it matters",
-    "Questions about someone's health, treatment or investments go to your team, with the chat ready to pick up.",
-  ],
-  [
-    "Inside your working hours",
-    "Messages go out in the hours you set. Change the hours and the leads that are waiting move with them.",
-  ],
+  "Only your prices",
+  "Only your times",
+  "A person when it matters",
+  "Inside your working hours",
 ];
 
 export function Ai() {
@@ -127,8 +115,7 @@ export function Ai() {
             text="LUME AI replies to your leads, and knows when to hand over."
           />
           <p className={x.lede}>
-            Start a run on the leads you choose and LUME AI talks to them on WhatsApp towards the goal you
-            set. Every conversation ends in one of four places, and you can see which at a glance.{" "}
+            Pick the leads and the goal. Every chat ends in one of four places.{" "}
             <Link href="/lume-ai">How LUME AI works</Link>
           </p>
         </div>
@@ -183,14 +170,26 @@ export function Ai() {
             </div>
           </div>
         </Tilt>
-        <dl className={s.rules}>
-          {RULES.map(([t, d], i) => (
-            <Rise key={t} delay={i * 0.09}>
-              <dt>{t}</dt>
-              <dd>{d}</dd>
+        <ul className={s.rules}>
+          {RULES.map((t, i) => (
+            <Rise as="li" key={t} delay={i * 0.09}>
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+              {t}
             </Rise>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

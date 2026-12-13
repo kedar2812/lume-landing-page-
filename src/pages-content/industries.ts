@@ -19,7 +19,7 @@ export const industries: Industry[] = [
     keyword: "CRM for clinics",
     topic: "CRM for clinics",
     h1: "Every patient enquiry answered, and the medical ones left to you.",
-    lede: "LUME puts every enquiry your clinic gets into one list, with the next follow-up on the right person's screen. Hand the leads you choose to LUME AI, and it answers fees and timings on WhatsApp and books the consultation. Questions about someone's health are left to your team.",
+    lede: "Every enquiry in one list. LUME AI answers fees and timings for the leads you hand it. Health questions stay with your team.",
     updated: UPDATED,
     first: "Hi, how much is laser hair removal for full arms?",
     pains: [
@@ -142,7 +142,7 @@ export const industries: Industry[] = [
     keyword: "CRM for coaching institutes",
     topic: "CRM for coaching institutes",
     h1: "From “what are the fees?” to a seat in the batch.",
-    lede: "Admission season brings hundreds of enquiries in a few weeks, and most need three or four messages before anyone enrols. LUME keeps every parent and student in one list, gives each counsellor their own day, and lets LUME AI answer fees, dates and batch timings for the enquiries you hand it.",
+    lede: "Hundreds of enquiries in a few weeks. LUME gives every parent an owner, a next date and an answer.",
     updated: UPDATED,
     first: "What are the fees for the NEET weekend batch?",
     pains: [
@@ -268,7 +268,7 @@ export const industries: Industry[] = [
     keyword: "CRM for coaches",
     topic: "CRM for coaches and nutritionists",
     h1: "Your programme sells in the follow-up, not the first message.",
-    lede: "People rarely join a programme the day they ask about it. LUME keeps everyone who asked, tells your team who to write to today, and lets LUME AI answer the questions and book the call for the leads you hand it.",
+    lede: "People rarely join the day they ask. LUME remembers everyone, and tells you who to write to today.",
     updated: UPDATED,
     first: "I saw your reel. How does the 12-week plan work?",
     pains: [
@@ -385,7 +385,7 @@ export const industries: Industry[] = [
     keyword: "real estate CRM",
     topic: "Real estate CRM with WhatsApp",
     h1: "The buyer asked five brokers. Be the one who answered.",
-    lede: "A property lead has usually messaged several people by the time you see it. LUME brings portal, ad and referral leads into one list, gives each one to somebody, and lets LUME AI write to the ones you choose, answer, and arrange the visit.",
+    lede: "Portal, ad and referral leads in one list. Each buyer has an owner, and a site visit on the calendar.",
     updated: UPDATED,
     first: "Is the 2 BHK in Baner still available?",
     pains: [
@@ -508,7 +508,7 @@ export const industries: Industry[] = [
     keyword: "CRM for interior designers",
     topic: "CRM for interior designers",
     h1: "Design the home. Let LUME remember who asked.",
-    lede: "One interior project can be worth a year of small ones, and it often starts with a one-line message. LUME keeps every enquiry with its brief, budget and next step, so a good project never depends on who saw the message first.",
+    lede: "One project can be worth a year of small ones. LUME keeps each brief, budget and next step.",
     updated: UPDATED,
     first: "Do you take up 3 BHK projects in Thane?",
     pains: [

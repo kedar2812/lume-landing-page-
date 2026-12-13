@@ -28,7 +28,7 @@
   --warn-ink: #8a5a00;
   --warn-soft: #fef4dd;
   --stop-ink: #b0222a;
-  --glass: rgba(255, 255, 255, 0.72);
+  --glass: rgba(255, 255, 255, 0.88);
   --glass-line: rgba(12, 18, 32, 0.08);
   --glow: rgba(42, 91, 255, 0.18);
   --scrim: rgba(8, 10, 14, 0.24);
@@ -43,6 +43,40 @@
   --ground-2: #18191c;
   --surface: #212328;
   --surface-2: #2a2c32;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --text: #f4f5f7;
+  --text-2: #a9aeb8;
+  --text-3: #959aa4;
+  --accent: #2a5bff;
+  --accent-rgb: 42, 91, 255;
+  --accent-ink: #8fa8ff;
+  --accent-soft: rgba(42, 91, 255, 0.2);
+  --on-accent: #ffffff;
+  --sky: #5ab8ff;
+  --ok: #2fbf7a;
+  --ok-ink: #7fe0a8;
+  --ok-soft: rgba(47, 191, 122, 0.14);
+  --warn: #f2a20c;
+  --warn-ink: #ffcf73;
+  --warn-soft: rgba(242, 162, 12, 0.14);
+  --stop-ink: #ff9a9e;
+  --glass: rgba(16, 18, 24, 0.62);
+  --glass-line: rgba(255, 255, 255, 0.1);
+  --glow: rgba(42, 91, 255, 0.45);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --shadow-shot: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 50px 140px -30px rgba(0, 0, 0, 0.75);
+  --shadow-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 20px 60px -10px rgba(0, 0, 0, 0.6);
+  --grid: rgba(143, 168, 255, 0.05);
+}
+
+/* A part of the page that is dark in both looks: LUME lit on its own stage. */
+.night {
+  color-scheme: dark;
+  --ground: #0b0d14;
+  --ground-2: #1a1e29;
+  --surface: #14171f;
+  --surface-2: #1d212c;
   --line: rgba(255, 255, 255, 0.08);
   --line-2: rgba(255, 255, 255, 0.14);
   --text: #f4f5f7;

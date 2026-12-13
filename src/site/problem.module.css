@@ -49,7 +49,7 @@
 /* The day, pinned: five screens of scroll for one lead's twenty-five hours. */
 .cold {
   position: relative;
-  height: 520vh;
+  height: 330vh;
   margin-top: clamp(56px, 8vw, 120px);
 }
 .pin {

@@ -11,32 +11,32 @@ const TABS: { id: ScreenName; label: string; line: string }[] = [
   {
     id: "today",
     label: "Today",
-    line: "Each person opens LUME to their own day: who to follow up, who replied, what’s booked and what’s slipping.",
+    line: "Who to write to, who replied, what’s booked.",
   },
   {
     id: "leads",
     label: "Leads",
-    line: "One list for every source. Import a CSV or a Google Sheet and LUME matches the columns, catches duplicates and fixes phone numbers.",
+    line: "Every source in one list. Duplicates caught, numbers fixed.",
   },
   {
     id: "pipeline",
     label: "Pipeline",
-    line: "Your own stages, as a board. Drag a lead forward, or move a hundred at once.",
+    line: "Your own stages. Move one, or a hundred.",
   },
   {
     id: "overview",
     label: "Analytics",
-    line: "Where leads come from, where they stall and who’s closing, with every number one click from the leads behind it.",
+    line: "Every number opens the leads behind it.",
   },
   {
     id: "team",
     label: "Team",
-    line: "Roles decide what each person sees. When someone leaves, their leads and follow-ups move in one step.",
+    line: "Someone leaves? Their leads move in one step.",
   },
   {
     id: "security",
     label: "Security",
-    line: "Two-step sign-in, sign-in limits by role, and a record of every export and who made it.",
+    line: "Who signed in, and who exported what.",
   },
 ];
 

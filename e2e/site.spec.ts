@@ -203,12 +203,15 @@ test.describe("without JavaScript", () => {
     for (const h of [
       "Leads come in from everywhere. Replies go out when someone remembers.",
       "Now do the sum on your own leads.",
-      "Your WhatsApp Business number, working inside LUME.",
-      "Calls get booked inside LUME, on the times you give it.",
+      "Capture",
+      "Manage",
+      "Engage",
+      "Take a look inside.",
+      "Flow builder",
       "Asked before every demo.",
       "See LUME on your own leads.",
     ]) {
-      const head = page.getByRole("heading", { name: h });
+      const head = page.getByRole("heading", { name: h, exact: true });
       await expect(head).toBeVisible();
       const faint = await head.evaluate((e) =>
         [e, ...e.querySelectorAll("*")].some((n) => Number(getComputedStyle(n).opacity) < 1),
@@ -259,4 +262,47 @@ test.describe("without JavaScript", () => {
       .toMatch(/wa\.me\/919764256655\?text=|whatsapp\.com\/send\/\?phone=919764256655&text=/);
     expect(decodeURIComponent(to.replace(/\+/g, " "))).toContain("Petal & Plate Studio");
   });
+});
+
+test.describe("capture, manage, engage", () => {
+  const stage = (page: Page, word: string) =>
+    page
+      .locator("[data-acts] article")
+      .filter({ has: page.getByRole("heading", { name: word, exact: true }) });
+
+  test("the scroll turns from one act to the next, and a press goes straight to it", async ({ page }) => {
+    await page.goto("/");
+    await page
+      .locator("[data-acts]")
+      .evaluate((e) =>
+        window.scrollTo({ top: e.getBoundingClientRect().top + scrollY + 20, behavior: "instant" }),
+      );
+    await expect(stage(page, "Capture")).toHaveAttribute("data-on", "true");
+    await expect(stage(page, "Manage")).toHaveAttribute("data-on", "false");
+    await page.getByRole("button", { name: "Engage", exact: true }).click();
+    await expect(stage(page, "Engage")).toHaveAttribute("data-on", "true");
+    await expect(page.getByText("Reply, follow up, book. You, or LUME AI.")).toBeVisible();
+  });
+
+  test("with reduced motion the three acts follow each other, all of them there", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    for (const line of [
+      "Every enquiry lands in one list.",
+      "Everyone knows who to write to today.",
+      "Reply, follow up, book. You, or LUME AI.",
+    ]) {
+      const p = page.getByText(line);
+      await p.scrollIntoViewIfNeeded();
+      await expect(p).toBeVisible();
+      expect(await p.evaluate((e) => Number(getComputedStyle(e).opacity))).toBe(1);
+    }
+  });
+});
+
+test("Instagram is shown with where it stands at Meta, until they approve it", async ({ page }) => {
+  await page.goto("/");
+  const note = page.locator("#inside").getByText("Waiting for Meta’s approval");
+  await note.scrollIntoViewIfNeeded();
+  await expect(note).toBeVisible();
 });

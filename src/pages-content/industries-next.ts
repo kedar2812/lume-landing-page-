@@ -14,7 +14,7 @@ export const nextIndustries: Industry[] = [
     keyword: "CRM for insurance agents",
     topic: "CRM for insurance agents and loan DSAs",
     h1: "They said “call me after the 5th.” Who will?",
-    lede: "Nobody buys a policy or a loan in one message. They ask, compare, look for papers and go quiet. LUME keeps each enquiry with its owner, what's missing and the day you promised to write, so “after the 5th” really happens.",
+    lede: "Every “later” gets a date, and comes back to the right person that morning.",
     updated: UPDATED,
     first: "What's the premium for a family of four?",
     pains: [
@@ -132,7 +132,7 @@ export const nextIndustries: Industry[] = [
     keyword: "CRM for education consultants",
     topic: "CRM for education consultants",
     h1: "One student, nine months, a hundred small promises.",
-    lede: "A student asks in December and flies in September. In between come tests, shortlists, offers and a worried parent. LUME keeps the dates and the conversation in one place, and tells each counsellor who needs a message today.",
+    lede: "Tests, shortlists, offers and a worried parent. LUME tells each counsellor who needs a message today.",
     updated: UPDATED,
     first: "Which country is best for MS with 7.8 CGPA?",
     pains: [

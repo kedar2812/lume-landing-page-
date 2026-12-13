@@ -14,7 +14,7 @@ export const moreIndustries: Industry[] = [
     keyword: "CRM for marketing agencies",
     topic: "CRM for marketing agencies",
     h1: "You bring the leads. Show what happened to them.",
-    lede: "Agencies lose accounts over a sentence: “the leads weren't good.” Often they were, and nobody called. LUME keeps your own pipeline in order, and gives a client their own LUME where every lead you bring has an owner, a reply and an outcome.",
+    lede: "Every lead you bring gets an owner, a reply and an outcome your client can see.",
     updated: UPDATED,
     first: "Can you run ads for our showroom? What do you charge?",
     pains: [
@@ -140,7 +140,7 @@ export const moreIndustries: Industry[] = [
     keyword: "travel agency CRM",
     topic: "Travel agency CRM",
     h1: "They asked three agents for Bali. Follow up first.",
-    lede: "A trip enquiry is worth the most in its first few hours and is usually buried under the next one. LUME keeps the dates, the travellers and the budget on each lead, and reminds someone before the quote goes cold.",
+    lede: "Dates, travellers and budget on every enquiry. And a nudge before the quote goes cold.",
     updated: UPDATED,
     first: "Bali for 4 in January, what would it cost?",
     pains: [
@@ -266,7 +266,7 @@ export const moreIndustries: Industry[] = [
     keyword: "gym CRM",
     topic: "Gym CRM, for studios too",
     h1: "The trial was free. Forgetting to follow up wasn't.",
-    lede: "Most people who ask about a membership mean it that day. LUME helps you answer that evening, keeps track of who's coming for a trial, and reminds somebody to write the morning after.",
+    lede: "Answer tonight, book the trial, write the morning after. LUME keeps count.",
     updated: UPDATED,
     first: "Do you have evening yoga? Can I try one class?",
     pains: [
@@ -383,7 +383,7 @@ export const moreIndustries: Industry[] = [
     keyword: "CRM for salons",
     topic: "CRM for salons and spas",
     h1: "A bride asked on Sunday. Somebody should have answered.",
-    lede: "Walk-ins look after themselves. It's the bridal trial, the keratin package and the group booking that need a proper reply and a second message. LUME keeps those from slipping away between appointments.",
+    lede: "Bridal trials, packages, group bookings. LUME keeps them from slipping between appointments.",
     updated: UPDATED,
     first: "Are you free on 14 February for bridal make-up?",
     pains: [
@@ -500,7 +500,7 @@ export const moreIndustries: Industry[] = [
     keyword: "CRM for wedding planners",
     topic: "CRM for wedding planners and venues",
     h1: "One couple, eleven messages, one chance.",
-    lede: "Couples shortlist quickly and compare everyone's reply. LUME keeps the date, the guest count and the budget beside each enquiry, and tells your team exactly who to write to this morning.",
+    lede: "Date, guests and budget beside every chat. And a list of who to write to this morning.",
     updated: UPDATED,
     first: "Is your lawn free on 22 November? Around 400 guests",
     pains: [

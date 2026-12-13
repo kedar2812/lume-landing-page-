@@ -3,11 +3,11 @@
  * and the time decides what has happened. Riya writes at 10:02 am; the reply goes out at 11:40 the next morning.
  */
 export const BEATS = [
-  { at: 0, mins: 0, say: "Riya writes in. She wants to book with someone this week." },
-  { at: 0.16, mins: 38, say: "You see it between two meetings. You’ll reply properly later." },
-  { at: 0.38, mins: 193, say: "She asks again at lunch. The afternoon runs away from you." },
-  { at: 0.6, mins: 528, say: "She books with someone else. Nobody on your team knows." },
-  { at: 0.82, mins: 1538, say: "You reply. It’s a good reply. It’s a day late." },
+  { at: 0, mins: 0, say: "Riya writes in." },
+  { at: 0.16, mins: 38, say: "You’ll reply later." },
+  { at: 0.38, mins: 193, say: "She asks again." },
+  { at: 0.6, mins: 528, say: "She books with someone else." },
+  { at: 0.82, mins: 1538, say: "You reply. A day late." },
 ] as const;
 
 const START = 10 * 60 + 2;

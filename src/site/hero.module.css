@@ -1,7 +1,7 @@
 /* Three screens tall: the first holds the problem, the scroll through the rest gathers it into LUME. */
 .hero {
   position: relative;
-  height: 320vh;
+  height: 270vh;
 }
 .sticky {
   position: sticky;
